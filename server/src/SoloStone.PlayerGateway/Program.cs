@@ -24,6 +24,7 @@ public static class PlayerGateway
             ?? throw new InvalidDataException("invalid_gateway");
         var gateway = WebSocketMatchTransport.Site(cfg.Host);
         if (gateway.Host != cfg.Host || cfg.Port is < 1024 or > 65535 ||
+            cfg.DownloadKibPerSecond is < 0 or > 102400 or (> 0 and < 64) ||
             !IPAddress.TryParse(cfg.RealmAddress, out var host) || !NetworkScope.IsPrivate(host) ||
             cfg.RealmPort is < 1024 or > 65535 or 17889 or 17891 or 17892 || cfg.RealmPort == cfg.Port ||
             !Path.IsPathFullyQualified(cfg.TicketFile) || !Path.IsPathFullyQualified(cfg.PlayerFile) ||
@@ -49,6 +50,7 @@ public static class PlayerGateway
         var sessions = new Sessions();
         var players = new SemaphoreSlim(64, 64);
         var downloads = new SemaphoreSlim(6, 6);
+        var budget = new DownloadBudget(cfg.DownloadKibPerSecond);
         var builder = WebApplication.CreateSlimBuilder();
         builder.Logging.ClearProviders();
         builder.WebHost.ConfigureKestrel(k =>
@@ -130,7 +132,9 @@ public static class PlayerGateway
                 var file = new FileInfo(release.FullName);
                 if (!file.Exists || file.LinkTarget != null || file.Length != length || file.LastWriteTimeUtc != stamp)
                 { Console.Error.WriteLine("Player installation file changed."); c.Response.StatusCode = 503; return; }
-                await using var stream = file.OpenRead();
+                await using var stream = budget.Apply(file.Open(new FileStreamOptions {
+                    Mode = FileMode.Open, Access = FileAccess.Read, Share = FileShare.Read,
+                    Options = FileOptions.Asynchronous | FileOptions.SequentialScan }));
                 await Results.File(stream, "application/octet-stream", release.Name, lastModified: stamp,
                     entityTag: new Microsoft.Net.Http.Headers.EntityTagHeaderValue("\"" + cfg.PlayerDigest + "\""),
                     enableRangeProcessing: true).ExecuteAsync(c);
@@ -200,7 +204,8 @@ public static class PlayerGateway
 
 }
 
-internal sealed record Settings(string Host, int Port, string RealmAddress, int RealmPort, string TicketFile, string PlayerFile, string PlayerDigest);
+internal sealed record Settings(string Host, int Port, string RealmAddress, int RealmPort, string TicketFile, string PlayerFile, string PlayerDigest,
+    int DownloadKibPerSecond = 0);
 
 internal sealed class Sessions
 {

@@ -48,6 +48,7 @@ bash .ci/lan.sh tester platform-v0.9.0-preview.7
 {
   "host": "play.example.org",
   "port": 17893,
+  "download_kib_per_second": 800,
   "realm_address": "127.0.0.1",
   "realm_port": 17890,
   "ticket_file": "/srv/players/config/tester-pass",
@@ -56,7 +57,7 @@ bash .ci/lan.sh tester platform-v0.9.0-preview.7
 }
 ```
 
-3. 设置环境变量 `HOU_GATEWAY_CONFIG` 指向私有配置文件，使用独立低权限进程运行 `SoloStone.PlayerGateway`。仅监听 `127.0.0.1`，不要给网关管理密钥。将网关纳入服务管理器，配置自动重启和资源限制。
+3. `download_kib_per_second` 是所有下载共享的速率上限，单位为 KiB/s。可设为 64 至 102400，省略或设为 0 时不限制。小带宽出口应给对战预留余量。设置环境变量 `HOU_GATEWAY_CONFIG` 指向私有配置文件，使用独立低权限进程运行 `SoloStone.PlayerGateway`。仅监听 `127.0.0.1`，不要给网关管理密钥。将网关纳入服务管理器，配置自动重启和资源限制。
 4. 在 HTTPS 网站上只代理下表路径。反向代理必须覆盖 `Host`、`X-Forwarded-Proto`（固定为 `https`）和 `X-Hou-Client`（客户端 IP），将 `housession` Cookie 值单独写到 `X-Hou-Session`。只传递必要的请求头，保留原始 `Origin`、表单类型、Range、If-Range、WebSocket 握手头和 `X-Hou-Access`。不要信任外部提供的内部会话头。关闭下载缓存和磁盘缓冲，不记录凭证、Cookie、表单内容和 WebSocket 载荷。
 5. 启动后验证登录前下载和联机均返回 401，未列出的路径返回 404。用正确测试码登录，核对下载摘要及 Range 返回 206，最后从外部网络完成一局，比较双方记录与管理台回放。
 

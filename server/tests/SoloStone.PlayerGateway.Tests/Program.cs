@@ -32,7 +32,8 @@ try
     var config = Path.Combine(dir.FullName, "config.json");
     File.WriteAllText(secret, ticket);
     if (!OperatingSystem.IsWindows()) File.SetUnixFileMode(secret, UnixFileMode.UserRead | UnixFileMode.UserWrite);
-    File.WriteAllText(program, "MZ Test-only installer");
+    var payload = Encoding.ASCII.GetBytes("MZ" + new string('a', 131070));
+    File.WriteAllBytes(program, payload);
     int port;
     using (var bind = new TcpListener(IPAddress.Loopback, 0))
     {
@@ -40,7 +41,7 @@ try
         port = ((IPEndPoint)bind.LocalEndpoint).Port;
     }
     var settings = new { host = "players.example.org", port, realm_address = realm.Address.ToString(),
-        realm_port = realm.Port, player_file = program, ticket_file = secret,
+        realm_port = realm.Port, player_file = program, ticket_file = secret, download_kib_per_second = 256,
         player_digest = Convert.ToHexStringLower(SHA256.HashData(File.ReadAllBytes(program))) };
     File.WriteAllText(config, JsonSerializer.Serialize(settings));
     await using var gateway = PlayerGateway.Create(config);
@@ -86,7 +87,16 @@ try
         using var file = await Get("/hs/download", 206);
         Check((await file.Content.ReadAsStringAsync(ct)) == "MZ", "download range");
         http.DefaultRequestHeaders.Range = null;
-        await Get("/hs/download", 200);
+        var timer = System.Diagnostics.Stopwatch.StartNew();
+        var copies = await Task.WhenAll(http.GetByteArrayAsync("/hs/download", ct), http.GetByteArrayAsync("/hs/download", ct));
+        Check(copies.All(copy => copy.SequenceEqual(payload)), "download differs");
+        Check(timer.ElapsedMilliseconds >= 800, "simultaneous downloads did not share one budget");
+        using var partial = new HttpRequestMessage(HttpMethod.Get, "/hs/download");
+        partial.Headers.Range = new(payload.Length - 8111, null);
+        using var tail = await http.SendAsync(partial, ct);
+        Check(tail.StatusCode == HttpStatusCode.PartialContent &&
+            (await tail.Content.ReadAsByteArrayAsync(ct)).SequenceEqual(payload.TakeLast(8111)), "resumed bytes");
+        Console.WriteLine("PASS shared download budget and resumed range");
         File.AppendAllText(program, "changed");
         await Get("/hs/download", 503);
         using var ws = new ClientWebSocket();
