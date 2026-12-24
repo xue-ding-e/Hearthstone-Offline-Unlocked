@@ -1,5 +1,4 @@
 using SabberStoneCore.Actions;
-using SabberStoneCore.Enums;
 using SabberStoneCore.Model;
 using SoloStone.Server.Core;
 using SoloStone.Server.Protocol;
@@ -24,7 +23,7 @@ public static class DeckCodes
         if (data.Cards.Sum(p => (long)p.qty) is < 1 or > 40 || data.Sideboards.Sum(p => (long)p.qty) > 12)
             throw new MatchException("invalid_deck_code");
         var card = Cards.FromAssetId(data.Hero);
-        if (card == null || card.Type != CardType.HERO || !Cards.HeroClasses.Contains(card.Class))
+        if (card == null || !RulesetCatalog.IsPlayableHero(card))
             throw new MatchException("invalid_hero");
         string hero = Cards.HeroCard(card.Class).Id;
         var pool = RulesetCatalog.CardPool(mode, hero, new()).ToArray();

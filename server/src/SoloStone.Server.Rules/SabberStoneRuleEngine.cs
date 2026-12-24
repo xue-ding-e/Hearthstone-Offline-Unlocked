@@ -121,7 +121,11 @@ public sealed class SabberStoneRuleEngine : IRuleEngine
         if (decision?.Kind == DecisionKind.Mulligan)
         {
             actions.Add(new(ClientActionKind.Mulligan));
-            mulligan.AddRange(decision.Options.Select(o => o.EntityId));
+            // ChoiceMulligan always retains the Coin. Keep it in hand, but never
+            // offer it as a replacement in a desktop, native or mobile player view.
+            // The underlying keep-list stays compatible with older match journals.
+            mulligan.AddRange(decision.Options.Select(o => o.EntityId)
+                .Where(id => game.IdEntityDic[id].Card.Id != "GAME_005"));
         }
         else if (decision?.Kind == DecisionKind.Options)
         {

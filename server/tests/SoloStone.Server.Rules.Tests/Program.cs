@@ -9,12 +9,38 @@ static void Check(bool condition, string message)
 
 var catalog = new RulesetCatalog();
 if (args is ["--deck-vectors", var path]) { DeckCompatibility.Write(path, catalog); return; }
+var modern = new[] { "HERO_10", "HERO_11" };
+Check(RulesetCatalog.Heroes(MatchMode.ClassicCasual).Count() == 9 &&
+    !RulesetCatalog.Heroes(MatchMode.ClassicCasual).Intersect(modern).Any(), "Classic must preserve nine classes");
+foreach (var id in modern)
+{
+    try { RulesetCatalog.Hero(MatchMode.ClassicCasual, id); throw new Exception("modern hero in Classic"); }
+    catch (MatchException e) when (e.Code == "hero_not_in_format") { }
+}
 foreach (var mode in Enum.GetValues<MatchMode>())
 {
     if (!catalog.Supported.Contains(RulesetIdentity.IdFor(mode))) continue;
     var decks = catalog.Presets(mode).ToArray();
     Console.WriteLine($"{mode}: {decks.Length} playable presets, {string.Join(", ", decks.Select(d => d.Id).Take(7))}");
     Check(decks.Length >= 4, "ban/pick needs at least four legal decks");
+    if (mode != MatchMode.ClassicCasual)
+    {
+        var selectable = RulesetCatalog.Heroes(mode).ToArray();
+        Check(selectable.Length == 11 && modern.All(selectable.Contains), "modern classes missing from hero draft");
+        if (mode != MatchMode.WildRanked)
+            Check(decks.Any(d => d.Id == "npc-recipe-egg-death-knight"), "first unlocked collection deck must work online");
+        foreach (string hero in modern)
+        {
+            var current = decks.First(d => d.HeroId == hero);
+            var decoded = DeckCodes.Decode(mode, DeckCodes.Encode(mode, current));
+            Check(decoded.HeroId == hero && RulesetCatalog.CardPool(mode, hero, new()).Any(), "missing modern card pool");
+            var policy = RoomPolicy.Normalize(new RoomRulesDto(BannedHeroes: [hero]));
+            catalog.ValidateBans(mode, policy);
+            Check(catalog.Eligible(mode, policy).All(d => d.HeroId != hero), "banned modern preset");
+            try { catalog.CheckBans(mode, policy, DeckDraftEditor.Player(decoded)); throw new Exception("modern hero ban ignored"); }
+            catch (MatchException e) when (e.Code == "banned_hero") { }
+        }
+    }
     foreach (var deck in decks)
     {
         var code = DeckCodes.Encode(mode, deck);
@@ -46,6 +72,11 @@ foreach (var mode in Enum.GetValues<MatchMode>())
     session.Join(b);
     var opening = session.BuildSnapshot(1);
     Check(opening.Phase == "mulligan" && opening.PlayerView!.MulliganOffer.Count is 3 or 4, "missing mulligan");
+    var hands = new[] { opening.PlayerView!, session.BuildSnapshot(2).PlayerView! };
+    var secondHand = hands.Single(hand => hand.Hand.Any(card => card.CardId == "GAME_005"));
+    var coinId = secondHand.Hand.Single(card => card.CardId == "GAME_005").EntityId;
+    Check(!secondHand.MulliganOffer.Contains(coinId) && secondHand.MulliganOffer.Count == 4 &&
+        hands.Single(hand => hand != secondHand).MulliganOffer.Count == 3, "Coin cannot be marked for exchange");
     Check(opening.OpeningProofs?.Count == 3, "missing setup receipts");
     Check(opening.PublicHash == session.BuildSnapshot(2).PublicHash, "public hashes diverged");
     var result = session.ApplyAction(2, "m", 0, new() { Kind = ClientActionKind.Mulligan });
@@ -59,6 +90,7 @@ foreach (var mode in Enum.GetValues<MatchMode>())
     Check(result.Accepted && session.Version == 1 && session.Phase == MatchPhase.MainTurn, "mulligan " + result.RejectionCode);
     Check(!result.Snapshot!.PlayerView!.Hand.Any(e => e.EntityId == offered[0]), "returned card still in opening hand");
     Check(result.Snapshot.PlayerView.Hand.Any(e => e.EntityId == offered[1]), "kept card disappeared");
+    Check(session.BuildSnapshot(secondHand.Seat).PlayerView!.Hand.Any(e => e.EntityId == coinId), "Coin left hand during mulligan");
     var turn = result.Snapshot;
     var end = new ClientActionDto { Kind = ClientActionKind.EndTurn };
     Check(!session.ApplyAction(3 - turn.ActiveSeat, "not-me", 1, end).Accepted, "wrong seat ended a turn");

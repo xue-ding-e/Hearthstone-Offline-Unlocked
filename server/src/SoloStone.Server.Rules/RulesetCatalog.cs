@@ -45,17 +45,24 @@ public sealed class RulesetCatalog : IRuleFactory
     public RulesetIdentity Identity(MatchMode mode) =>
         new(RulesetIdentity.IdFor(mode), Format(mode).DataVersion, Build, ProtocolConstants.CurrentVersion);
 
+    // Cards.HeroClasses deliberately retains the nine-class legacy random pool.
+    // Constructed decks, imports and bans must share the modern selectable classes instead.
+    private static readonly IReadOnlySet<CardClass> ConstructedClasses = PoolRequirement.PlayableClasses
+        .Select(name => Enum.Parse<CardClass>(name)).ToHashSet();
+
+    internal static bool IsPlayableHero(Card card) => card.Type == CardType.HERO && ConstructedClasses.Contains(card.Class);
+
     public static Card Hero(MatchMode mode, string id)
     {
-        if (string.IsNullOrEmpty(id) || !Cards.TryFromId(id, out var hero) || hero.Type != CardType.HERO
-            || !Cards.HeroClasses.Contains(hero.Class) || Cards.HeroCard(hero.Class).Id != hero.Id)
+        if (string.IsNullOrEmpty(id) || !Cards.TryFromId(id, out var hero) || !IsPlayableHero(hero)
+            || Cards.HeroCard(hero.Class).Id != hero.Id)
             throw new MatchException("invalid_hero");
         if (mode == MatchMode.ClassicCasual && hero.Class is CardClass.DEATHKNIGHT or CardClass.DEMONHUNTER)
             throw new MatchException("hero_not_in_format");
         return hero;
     }
 
-    public static IEnumerable<string> Heroes(MatchMode mode) => Cards.HeroClasses
+    public static IEnumerable<string> Heroes(MatchMode mode) => ConstructedClasses
         .Where(cls => mode != MatchMode.ClassicCasual || cls is not (CardClass.DEATHKNIGHT or CardClass.DEMONHUNTER))
         .Select(cls => Cards.HeroCard(cls).Id).Order(StringComparer.Ordinal);
 
@@ -188,8 +195,8 @@ public sealed class RulesetCatalog : IRuleFactory
     public void ValidateBans(MatchMode mode, RoomRulesDto rules)
     {
         if (rules.BannedCards!.Any(id => !Cards.TryFromId(id, out _))) throw new MatchException("unknown_banned_card");
-        if (rules.BannedHeroes!.Any(id => !Cards.TryFromId(id, out var card) || card.Type != CardType.HERO
-            || !Cards.HeroClasses.Contains(card.Class) || Cards.HeroCard(card.Class).Id != id))
+        if (rules.BannedHeroes!.Any(id => !Cards.TryFromId(id, out var card) || !IsPlayableHero(card)
+            || Cards.HeroCard(card.Class).Id != id))
             throw new MatchException("unknown_banned_hero");
         // A platform file can list decks from several formats. Unknown ids are rejected at host startup.
         if (rules.BanPick && Eligible(mode, rules).Count < 4) throw new MatchException("not_enough_decks");

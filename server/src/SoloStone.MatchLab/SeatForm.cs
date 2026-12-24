@@ -144,6 +144,9 @@ internal sealed partial class SeatForm : Form
         string guide = pair ? joining ? "A 创建后这里会自动填好房间号。选好套牌后加入。"
             : "选好模式和套牌，按需设置房规。创建后邀请会自动填入 B 窗口。"
             : joining ? "确认模式与房主一致，再粘贴对方的房间号。" : "将本机地址、模式和房间号告诉对方。";
+        if (gateway != null && !pair)
+            guide = joining ? "在大厅选择房间，或粘贴房主发来的房间号。双方须选择相同模式。"
+                : "选好模式和套牌，在「好友约战」选择对手。也可以创建房间，只需发送房间号。";
         if (offline) guide = "选择一套牌或自由组牌，对手在本机运行。无需网络，不计入天梯。";
         if (!offline) ConfigureFriends();
         lobby.Controls.Add(Column(Label(guide), Row(Label("昵称"), nickname, Label("模式"), mode),
