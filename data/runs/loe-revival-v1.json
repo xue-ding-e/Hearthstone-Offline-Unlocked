@@ -1,0 +1,781 @@
+{
+  "schema": "solostone.run/1",
+  "id": "loe-revival",
+  "requiresFullAdmission": true,
+  "singletonBundles": true,
+  "version": 1,
+  "name": "The League of Explorers: Revived!",
+  "source": "https://hearthstone.wiki.gg/wiki/The_League_of_Explorers:_Revived!",
+  "client": {
+    "adventure": 581,
+    "mode": 5,
+    "scenario": 3458,
+    "wing": 2318,
+    "serverKey": 398,
+    "clientKey": 399,
+    "board": 79,
+    "bossCardBack": 36,
+    "skipHeroSelect": true,
+    "chooserSortOrder": 4,
+    "chooserTemplateAdventure": 8,
+    "chooserTemplateMode": 1,
+    "chooserTitle": "League of Explorers: Revived!",
+    "chooserDescription": "Follow Elise across Uldum to reunite the League of Explorers and defeat Dark Pharaoh Tekahn.",
+    "completeBanner": "Uldum Saved!"
+  },
+  "playerHealth": {
+    "base": 30,
+    "perWin": 5
+  },
+  "fight": {
+    "playerFirst": true,
+    "bossCoin": false
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "rewards": [
+        "passiveTreasure",
+        "loot"
+      ]
+    },
+    {
+      "round": 2,
+      "rewards": [
+        "loot"
+      ],
+      "deckGrants": [
+        "ULD_500"
+      ]
+    },
+    {
+      "round": 3,
+      "rewards": [
+        "loot"
+      ],
+      "deckGrants": [
+        "ULD_156"
+      ]
+    },
+    {
+      "round": 4,
+      "rewards": [
+        "activeTreasure",
+        "loot"
+      ],
+      "deckGrants": [
+        "ULD_238"
+      ]
+    },
+    {
+      "round": 5,
+      "rewards": []
+    }
+  ],
+  "classes": [
+    {
+      "class": "DRUID",
+      "hero": "TB_LEAGUE_REVIVAL_Elise",
+      "deck": [
+        "UNG_108",
+        "DAL_354",
+        "DAL_733",
+        "UNG_078",
+        "LOOT_413",
+        "OG_313",
+        "DAL_351",
+        "LOOT_309",
+        "LOOT_056",
+        "CS2_012",
+        "GIL_553",
+        "BOT_219",
+        "TRL_258",
+        "ICC_213",
+        "CFM_604",
+        "DAL_558",
+        "GIL_188",
+        "ULD_265",
+        "ULD_268",
+        "ULD_136"
+      ]
+    }
+  ],
+  "bosses": [
+    {
+      "id": "terraviss",
+      "hero": "TB_LEAGUE_REVIVAL_Terraviss",
+      "heroPower": "TB_LEAGUE_REVIVAL_TerravisHp",
+      "health": 30,
+      "portraitFallback": "ULDA_BOSS_10h",
+      "boardId": 79,
+      "rounds": [
+        1
+      ],
+      "source": "https://hearthstone.wiki.gg/wiki/The_League_of_Explorers:_Revived!#Terraviss",
+      "deck": [
+        {
+          "id": "TRL_074",
+          "count": 1
+        },
+        {
+          "id": "EX1_182",
+          "count": 1
+        },
+        {
+          "id": "OG_072",
+          "count": 1
+        },
+        {
+          "id": "BOT_084",
+          "count": 1
+        },
+        {
+          "id": "LOE_012",
+          "count": 1
+        },
+        {
+          "id": "DAL_416",
+          "count": 1
+        },
+        {
+          "id": "OG_267",
+          "count": 1
+        },
+        {
+          "id": "CS2_188",
+          "count": 1
+        },
+        {
+          "id": "DAL_415",
+          "count": 1
+        },
+        {
+          "id": "DAL_400",
+          "count": 1
+        },
+        {
+          "id": "CS2_146",
+          "count": 1
+        },
+        {
+          "id": "KAR_069",
+          "count": 1
+        },
+        {
+          "id": "AT_029",
+          "count": 1
+        },
+        {
+          "id": "NEW1_022",
+          "count": 1
+        },
+        {
+          "id": "ULD_328",
+          "count": 1
+        },
+        {
+          "id": "ULD_282",
+          "count": 1
+        },
+        {
+          "id": "GIL_506",
+          "count": 1
+        },
+        {
+          "id": "OG_176",
+          "count": 1
+        },
+        {
+          "id": "CS2_073",
+          "count": 1
+        },
+        {
+          "id": "TRL_157",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "buried-finley",
+      "hero": "TB_LEAGUE_REVIVAL_FinleySandHero",
+      "heroPower": "TB_LEAGUE_REVIVAL_FinleySandHP",
+      "health": 40,
+      "boardId": 73,
+      "board": [
+        "TB_LEAGUE_REVIVAL_FinleySandPile"
+      ],
+      "rounds": [
+        2
+      ],
+      "source": "https://hearthstone.wiki.gg/wiki/The_League_of_Explorers:_Revived!#Buried_Finley",
+      "deck": []
+    },
+    {
+      "id": "brann-bronzebeard",
+      "hero": "TB_LEAGUE_REVIVAL_BrannAIHero",
+      "heroPower": "TB_LEAGUE_REVIVAL_BrannAIHp",
+      "health": 30,
+      "boardId": 26,
+      "coop": true,
+      "board": [
+        "TB_LEAGUE_REVIVAL_BrannBoss"
+      ],
+      "rounds": [
+        3
+      ],
+      "source": "https://hearthstone.wiki.gg/wiki/The_League_of_Explorers:_Revived!#Brann_Bronzebeard",
+      "deck": [
+        {
+          "id": "ULD_186",
+          "count": 2
+        },
+        {
+          "id": "DAL_587",
+          "count": 2
+        },
+        {
+          "id": "TRL_348",
+          "count": 2
+        },
+        {
+          "id": "DS1_175",
+          "count": 2
+        },
+        {
+          "id": "ULD_155",
+          "count": 1
+        },
+        {
+          "id": "EX1_162",
+          "count": 2
+        },
+        {
+          "id": "DAL_743",
+          "count": 2
+        },
+        {
+          "id": "EX1_531",
+          "count": 2
+        },
+        {
+          "id": "NEW1_031",
+          "count": 2
+        },
+        {
+          "id": "TRL_339",
+          "count": 2
+        },
+        {
+          "id": "EX1_538",
+          "count": 2
+        },
+        {
+          "id": "TRL_900",
+          "count": 1
+        },
+        {
+          "id": "ULD_713",
+          "count": 2
+        },
+        {
+          "id": "GVG_046",
+          "count": 1
+        },
+        {
+          "id": "UNG_912",
+          "count": 1
+        },
+        {
+          "id": "TRL_405",
+          "count": 1
+        },
+        {
+          "id": "AT_040",
+          "count": 1
+        },
+        {
+          "id": "CFM_334",
+          "count": 1
+        },
+        {
+          "id": "ULD_151",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "reno-jackson",
+      "hero": "TB_LEAGUE_REVIVAL_RenoAIHero",
+      "heroPower": "TB_LEAGUE_REVIVAL_RenoAIHp",
+      "health": 50,
+      "boardId": 75,
+      "rounds": [
+        4
+      ],
+      "source": "https://hearthstone.wiki.gg/wiki/The_League_of_Explorers:_Revived!#Reno_Jackson",
+      "deck": [
+        {
+          "id": "TRL_310",
+          "count": 2
+        },
+        {
+          "id": "EX1_277",
+          "count": 2
+        },
+        {
+          "id": "DAL_608",
+          "count": 2
+        },
+        {
+          "id": "DAL_577",
+          "count": 2
+        },
+        {
+          "id": "BOT_453",
+          "count": 2
+        },
+        {
+          "id": "EX1_012",
+          "count": 1
+        },
+        {
+          "id": "CS2_024",
+          "count": 2
+        },
+        {
+          "id": "DAL_182",
+          "count": 2
+        },
+        {
+          "id": "DAL_603",
+          "count": 2
+        },
+        {
+          "id": "EX1_608",
+          "count": 2
+        },
+        {
+          "id": "CS2_023",
+          "count": 2
+        },
+        {
+          "id": "GIL_147",
+          "count": 1
+        },
+        {
+          "id": "BOT_103",
+          "count": 1
+        },
+        {
+          "id": "BOT_604",
+          "count": 2
+        },
+        {
+          "id": "CS2_029",
+          "count": 2
+        },
+        {
+          "id": "EX1_559",
+          "count": 1
+        },
+        {
+          "id": "TRL_312",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "id": "dark-pharaoh-tekahn",
+      "hero": "TB_LEAGUE_REVIVAL_TekahnAIHero",
+      "heroPower": "TB_LEAGUE_REVIVAL_TekahnAIHp",
+      "health": 70,
+      "boardId": 79,
+      "rounds": [
+        5
+      ],
+      "source": "https://hearthstone.wiki.gg/wiki/The_League_of_Explorers:_Revived!#Dark_Pharaoh_Tekahn",
+      "deck": [
+        {
+          "id": "EX1_319",
+          "count": 2
+        },
+        {
+          "id": "EX1_308",
+          "count": 2
+        },
+        {
+          "id": "CS2_065",
+          "count": 2
+        },
+        {
+          "id": "NEW1_019",
+          "count": 2
+        },
+        {
+          "id": "BOT_443",
+          "count": 2
+        },
+        {
+          "id": "BOT_224",
+          "count": 2
+        },
+        {
+          "id": "DAL_007",
+          "count": 2
+        },
+        {
+          "id": "GIL_191",
+          "count": 2
+        },
+        {
+          "id": "DAL_605",
+          "count": 2
+        },
+        {
+          "id": "EX1_586",
+          "count": 2
+        },
+        {
+          "id": "DAL_561",
+          "count": 2
+        },
+        {
+          "id": "DAL_087",
+          "count": 2
+        },
+        {
+          "id": "EX1_162",
+          "count": 2
+        },
+        {
+          "id": "GIL_608",
+          "count": 2
+        },
+        {
+          "id": "CS2_059",
+          "count": 2
+        }
+      ]
+    }
+  ],
+  "buckets": [
+    {
+      "id": "druid-all-bark",
+      "class": "DRUID",
+      "title": "TB_LEAGUE_REVIVAL_Druid_04",
+      "source": "https://hearthstone.wiki.gg/wiki/The_League_of_Explorers:_Revived!#Card_bundles",
+      "cards": [
+        "BOT_419",
+        "GIL_663",
+        "BOT_420",
+        "AT_044",
+        "ULD_137",
+        "FP1_019",
+        "EX1_158",
+        "LOOT_392",
+        "EX1_571",
+        "UNG_111",
+        "TRL_341",
+        "BOT_422",
+        "NEW1_008",
+        "EX1_178",
+        "DAL_256",
+        "EX1_573",
+        "BOT_523"
+      ]
+    },
+    {
+      "id": "druid-beasts-and-buffs",
+      "class": "DRUID",
+      "title": "TB_LEAGUE_REVIVAL_Druid_10",
+      "source": "https://hearthstone.wiki.gg/wiki/The_League_of_Explorers:_Revived!#Card_bundles",
+      "cards": [
+        "LOOT_258",
+        "KAR_300",
+        "TRL_505",
+        "GIL_558",
+        "FP1_002",
+        "LOE_029",
+        "CS2_009",
+        "OG_048",
+        "GIL_143",
+        "ULD_188",
+        "EX1_155",
+        "UNG_075",
+        "UNG_103",
+        "TRL_254",
+        "AT_040",
+        "ULD_292",
+        "CFM_816",
+        "GVG_041"
+      ]
+    },
+    {
+      "id": "druid-choices-choices",
+      "class": "DRUID",
+      "title": "TB_LEAGUE_REVIVAL_Druid_03",
+      "source": "https://hearthstone.wiki.gg/wiki/The_League_of_Explorers:_Revived!#Card_bundles",
+      "cards": [
+        "DAL_350",
+        "CFM_602",
+        "AT_037",
+        "LOE_115",
+        "AT_042",
+        "ICC_051",
+        "DAL_732",
+        "EX1_154",
+        "TRL_343",
+        "OG_044",
+        "EX1_165",
+        "GVG_041",
+        "EX1_178",
+        "ICC_832",
+        "OG_195",
+        "CFM_308"
+      ]
+    },
+    {
+      "id": "druid-nurture-and-grow",
+      "class": "DRUID",
+      "title": "TB_LEAGUE_REVIVAL_Druid_07",
+      "source": "https://hearthstone.wiki.gg/wiki/The_League_of_Explorers:_Revived!#Card_bundles",
+      "cards": [
+        "BOT_054",
+        "BOT_444",
+        "ULD_131",
+        "ULD_133",
+        "AT_038",
+        "EX1_096",
+        "ULD_134",
+        "EX1_050",
+        "LOOT_351",
+        "GVG_032",
+        "CFM_713",
+        "GIL_833",
+        "EX1_284",
+        "EX1_164",
+        "NEW1_008",
+        "BRM_031",
+        "ICC_085"
+      ]
+    },
+    {
+      "id": "druid-recovery",
+      "class": "DRUID",
+      "title": "TB_LEAGUE_REVIVAL_Druid_02",
+      "source": "https://hearthstone.wiki.gg/wiki/The_League_of_Explorers:_Revived!#Card_bundles",
+      "cards": [
+        "DAL_350",
+        "CFM_120",
+        "DAL_544",
+        "CS2_117",
+        "LOOT_388",
+        "CS2_007",
+        "DAL_355",
+        "GIL_622",
+        "GVG_069",
+        "DAL_799",
+        "GIL_667",
+        "ULD_135",
+        "ULD_208",
+        "KAR_075",
+        "NEW1_008",
+        "ULD_273",
+        "DAL_357",
+        "GVG_033"
+      ]
+    },
+    {
+      "id": "druid-swarm",
+      "class": "DRUID",
+      "title": "TB_LEAGUE_REVIVAL_Druid_01",
+      "source": "https://hearthstone.wiki.gg/wiki/The_League_of_Explorers:_Revived!#Card_bundles",
+      "cards": [
+        "CS2_188",
+        "AT_037",
+        "CFM_614",
+        "ULD_712",
+        "FP1_003",
+        "FP1_002",
+        "EX1_160",
+        "ULD_134",
+        "ICC_808",
+        "GVG_104",
+        "EX1_597",
+        "KAR_044",
+        "CS2_011",
+        "ULD_137",
+        "OG_195",
+        "DAL_256"
+      ]
+    },
+    {
+      "id": "priest-afterlife",
+      "class": "DRUID",
+      "title": "DALA_Priest_02",
+      "source": "https://hearthstone.wiki.gg/wiki/The_League_of_Explorers:_Revived!#Card_bundles",
+      "cards": [
+        "BOT_509",
+        "DAL_413",
+        "ULD_266",
+        "LOE_006",
+        "DAL_030",
+        "LOOT_534",
+        "LOOT_187",
+        "DAL_040",
+        "UNG_900",
+        "UNG_037",
+        "DAL_039",
+        "BOT_566",
+        "GIL_805",
+        "ULD_208",
+        "EX1_016",
+        "DAL_775",
+        "TRL_537",
+        "GVG_114",
+        "ICC_214",
+        "OG_133"
+      ]
+    },
+    {
+      "id": "priest-miracles",
+      "class": "DRUID",
+      "title": "DALA_Priest_11",
+      "source": "https://hearthstone.wiki.gg/wiki/The_League_of_Explorers:_Revived!#Card_bundles",
+      "cards": [
+        "CS2_004",
+        "BOT_558",
+        "EX1_055",
+        "UNG_034",
+        "UNG_029",
+        "ICC_802",
+        "NEW1_020",
+        "ULD_003",
+        "LOOT_209",
+        "EX1_044",
+        "TRL_131",
+        "LOOT_278",
+        "KAR_035",
+        "NEW1_026",
+        "UNG_963",
+        "BOT_529",
+        "EX1_095",
+        "BOT_258",
+        "TRL_408"
+      ]
+    },
+    {
+      "id": "priest-shadows",
+      "class": "DRUID",
+      "title": "DALA_Priest_04",
+      "source": "https://hearthstone.wiki.gg/wiki/The_League_of_Explorers:_Revived!#Card_bundles",
+      "cards": [
+        "DAL_723",
+        "DAL_011",
+        "CFM_603",
+        "GVG_009",
+        "TRL_501",
+        "DS1_233",
+        "ULD_714",
+        "ICC_210",
+        "ICC_212",
+        "EX1_622",
+        "AT_014",
+        "TRL_500",
+        "EX1_591",
+        "EX1_334",
+        "ICC_235",
+        "ICC_830",
+        "ULD_718"
+      ]
+    },
+    {
+      "id": "priest-whats-mind-is-mine",
+      "class": "DRUID",
+      "title": "DALA_Priest_05",
+      "source": "https://hearthstone.wiki.gg/wiki/The_League_of_Explorers:_Revived!#Card_bundles",
+      "cards": [
+        "GIL_142",
+        "BOT_435",
+        "UNG_032",
+        "CS2_003",
+        "LOOT_353",
+        "TRL_097",
+        "DAL_729",
+        "EX1_339",
+        "EX1_345",
+        "EX1_334",
+        "OG_335",
+        "ICC_207",
+        "GIL_134",
+        "EX1_091",
+        "EX1_016",
+        "ICC_215",
+        "TRL_259",
+        "CS1_113"
+      ]
+    }
+  ],
+  "treasures": {
+    "doubleStartingHealth": [
+      "LOOTA_800"
+    ],
+    "repeatablePassives": [
+      "LOOTA_800",
+      "LOOTA_825",
+      "LOOTA_828",
+      "LOOTA_804",
+      "LOOTA_831"
+    ],
+    "passive": [
+      "LOOTA_846",
+      "LOOTA_828",
+      "LOOTA_832",
+      "LOOTA_801",
+      "LOOTA_831",
+      "LOOTA_818",
+      "LOOTA_802",
+      "LOOTA_824",
+      "LOOTA_833",
+      "LOOTA_800",
+      "LOOTA_825",
+      "LOOTA_803",
+      "LOOTA_804",
+      "LOOTA_845"
+    ],
+    "active": [
+      "LOOTA_819",
+      "LOOTA_836",
+      "LOOTA_839",
+      "LOOTA_823",
+      "LOOTA_842a",
+      "LOOTA_812",
+      "LOOTA_834",
+      "LOOTA_842b",
+      "LOOTA_829",
+      "LOOTA_813",
+      "LOOTA_847",
+      "LOOTA_816",
+      "LOOTA_841",
+      "LOOTA_826",
+      "LOOTA_843",
+      "LOOTA_820",
+      "LOOTA_805",
+      "LOOTA_835",
+      "LOOTA_837",
+      "LOOTA_821",
+      "LOOTA_827",
+      "LOOT_998k",
+      "LOOTA_811",
+      "LOOTA_806",
+      "LOOTA_840",
+      "LOOT_998l",
+      "LOOTA_838",
+      "LOOTA_817",
+      "LOOTA_830",
+      "LOOTA_822",
+      "LOOTA_814"
+    ]
+  },
+  "cardBackRewards": []
+}

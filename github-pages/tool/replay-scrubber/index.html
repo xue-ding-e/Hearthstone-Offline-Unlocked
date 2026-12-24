@@ -1,0 +1,1912 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-BlozKJPIaoRsVDJtioh0TwGZMWD1jsH3OzJ1rq+tRVg='; script-src 'sha256-5UxEa6bhP8l4CN2EVu6qiKzZMdmGUOI83JXT3h5MJDw='; img-src data:; connect-src 'none'; font-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none';">
+  <title>SoloStone · Replay Scrubber</title>
+  <style>
+    :root {
+      --bg: #0c0d10;
+      --panel: #14161c;
+      --panel-hover: #1a1d26;
+      --border: rgba(255, 255, 255, 0.09);
+      --border-strong: rgba(255, 255, 255, 0.18);
+      --text: #f2f4f8;
+      --muted: #9aa2b2;
+      --dim: #6f7787;
+      --gold: #e2b466;
+      --gold-hover: #ecc37c;
+      --gold-soft: rgba(226, 180, 102, 0.12);
+      --green: #4ade80;
+      --green-soft: rgba(74, 222, 128, 0.12);
+      --red: #f87171;
+      --red-soft: rgba(248, 113, 113, 0.11);
+      --discord: #5865f2;
+      --discord-hover: #6975f5;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(680px 360px at 50% -70px, rgba(226, 180, 102, 0.08), transparent 70%),
+        var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.55;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 72px 24px 56px;
+    }
+
+    main {
+      width: 100%;
+      max-width: 740px;
+    }
+
+    [hidden] { display: none !important; }
+
+    @keyframes viewIn {
+      from { opacity: 0; transform: translateY(10px) scale(0.99); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes badgePop {
+      0% { opacity: 0; transform: scale(0.6); }
+      65% { opacity: 1; transform: scale(1.08); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    @keyframes ringPulse {
+      0% { transform: scale(0.9); opacity: 0.7; }
+      100% { transform: scale(1.55); opacity: 0; }
+    }
+
+    .view-enter {
+      animation: viewIn 0.28s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    }
+
+    header {
+      margin-bottom: 28px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 9px rgba(74, 222, 128, 0.65);
+      flex-shrink: 0;
+    }
+
+    .dot.err {
+      background: var(--red);
+      box-shadow: 0 0 9px rgba(248, 113, 113, 0.65);
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 34px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+      color: var(--text);
+    }
+
+    .subtitle {
+      margin: 0;
+      font-size: 16px;
+      color: var(--muted);
+    }
+
+    .steps-box {
+      margin: 0 0 16px;
+      padding: 14px 18px;
+      border-radius: 13px;
+      background: rgba(20, 22, 28, 0.75);
+      border: 1px solid var(--border);
+    }
+
+    .steps-title {
+      font-size: 12px;
+      font-weight: 650;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 10px;
+      opacity: 0.92;
+    }
+
+    .steps {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin: 0;
+      padding: 0;
+      font-size: 14.5px;
+      color: var(--muted);
+      list-style: none;
+    }
+
+    .steps li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .steps strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .steps a {
+      color: var(--text);
+      font-weight: 600;
+      text-decoration: underline;
+      text-decoration-color: rgba(226, 180, 102, 0.5);
+      text-underline-offset: 3px;
+      transition: color 0.14s ease, text-decoration-color 0.14s ease;
+    }
+
+    .steps a:hover {
+      color: var(--gold);
+      text-decoration-color: var(--gold);
+    }
+
+    .step-n {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--gold-soft);
+      color: var(--gold);
+      font-size: 12px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .dropzone {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 52px 28px;
+      border-radius: 16px;
+      background: var(--panel);
+      border: 1.5px dashed var(--border-strong);
+      cursor: pointer;
+      text-align: center;
+      transition: border-color 0.16s ease, background 0.16s ease, transform 0.12s ease;
+    }
+
+    .dropzone:hover,
+    .dropzone:focus-visible {
+      outline: none;
+      border-color: rgba(226, 180, 102, 0.6);
+      background: var(--panel-hover);
+    }
+
+    .dropzone.dragover {
+      border-color: var(--gold);
+      background: var(--gold-soft);
+      transform: scale(1.006);
+    }
+
+    .drop-icon {
+      width: 28px;
+      height: 28px;
+      color: var(--gold);
+      margin-bottom: 4px;
+      opacity: 0.92;
+    }
+
+    .drop-title {
+      font-size: 17.5px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .drop-hint {
+      font-size: 14.5px;
+      color: var(--muted);
+    }
+
+    nav.info-bar {
+      width: 100%;
+      margin-top: 18px;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .nav-left { justify-self: start; }
+    .nav-center { justify-self: center; }
+    .nav-right { justify-self: end; }
+
+    .nav-pill {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: rgba(20, 22, 28, 0.85);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-family: var(--sans);
+      font-size: 14px;
+      font-weight: 550;
+      cursor: pointer;
+      transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease, transform 0.12s ease;
+    }
+
+    .nav-pill:hover {
+      color: var(--text);
+      border-color: rgba(226, 180, 102, 0.45);
+      background: var(--panel-hover);
+      transform: translateY(-1px);
+    }
+
+    .nav-pill:focus-visible {
+      outline: 1.5px solid var(--gold);
+      outline-offset: 2px;
+    }
+
+    .nav-pill svg {
+      width: 15px;
+      height: 15px;
+      color: var(--gold);
+      opacity: 0.9;
+      flex-shrink: 0;
+    }
+
+    .btn {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      color: var(--text);
+      font-family: var(--sans);
+      font-size: 14px;
+      font-weight: 550;
+      padding: 8px 14px;
+      border-radius: 9px;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease, transform 0.12s ease;
+    }
+
+    .btn:hover {
+      background: var(--panel-hover);
+      border-color: var(--border-strong);
+    }
+
+    .btn-primary {
+      background: var(--gold);
+      border-color: transparent;
+      color: #120f0a;
+      font-weight: 650;
+    }
+
+    .btn-primary:hover {
+      background: var(--gold-hover);
+      border-color: transparent;
+      transform: translateY(-1px);
+    }
+
+    .btn-discord {
+      background: var(--discord);
+      border-color: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      font-weight: 650;
+    }
+
+    .btn-discord:hover {
+      background: var(--discord-hover);
+      border-color: rgba(255, 255, 255, 0.22);
+      transform: translateY(-1px);
+    }
+
+    .btn-lg {
+      font-size: 15.5px;
+      padding: 12px 22px;
+      border-radius: 11px;
+    }
+
+    .btn-ghost {
+      border-color: transparent;
+      background: transparent;
+      color: var(--muted);
+      padding: 8px 10px;
+    }
+
+    .btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: transparent;
+      color: var(--text);
+    }
+
+    .done-hero {
+      text-align: center;
+      padding: 8px 0 24px;
+    }
+
+    .check-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: var(--green-soft);
+      border: 1.5px solid rgba(74, 222, 128, 0.45);
+      color: var(--green);
+      margin-bottom: 18px;
+      animation: badgePop 0.45s cubic-bezier(0.2, 0.9, 0.2, 1.1) both;
+    }
+
+    .check-wrap::after {
+      content: "";
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(74, 222, 128, 0.5);
+      animation: ringPulse 0.9s ease-out 0.12s both;
+      pointer-events: none;
+    }
+
+    .check-wrap svg {
+      width: 30px;
+      height: 30px;
+    }
+
+    .done-hero h2 {
+      margin: 0 0 8px;
+      font-size: 32px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+    }
+
+    .done-hero h2:focus {
+      outline: none;
+    }
+
+    .done-hero p {
+      margin: 0 auto;
+      max-width: 540px;
+      font-size: 16px;
+      color: var(--muted);
+    }
+
+    .done-hero strong {
+      color: var(--text);
+    }
+
+    .share-card {
+      background: linear-gradient(135deg, rgba(74, 222, 128, 0.08), rgba(226, 180, 102, 0.07));
+      border: 1px solid rgba(74, 222, 128, 0.28);
+      border-radius: 16px;
+      padding: 20px 22px;
+      margin-bottom: 22px;
+    }
+
+    .share-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin: 0 0 18px;
+      padding: 0;
+      list-style: none;
+      font-size: 15px;
+      color: var(--muted);
+    }
+
+    .share-steps li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .share-steps strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .share-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 26px 0 12px;
+      padding: 0 2px;
+    }
+
+    .section-label {
+      font-size: 13px;
+      font-weight: 650;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .section-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .results {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .item {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 16px 18px;
+      transition: border-color 0.14s ease;
+    }
+
+    .item:hover {
+      border-color: var(--border-strong);
+    }
+
+    .item.error {
+      border-color: rgba(248, 113, 113, 0.35);
+      background: var(--red-soft);
+    }
+
+    .item-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .item-id {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .filename {
+      font-family: var(--mono);
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .item-sub {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      margin-top: 8px;
+      padding-left: 17px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .warn {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 9px;
+      background: var(--red-soft);
+      color: #fecaca;
+      font-size: 14px;
+    }
+
+    details.inspect {
+      margin-top: 10px;
+      padding-left: 17px;
+    }
+
+    details.inspect > summary {
+      display: inline-block;
+      list-style: none;
+      cursor: pointer;
+      font-size: 13.5px;
+      color: var(--dim);
+      user-select: none;
+      transition: color 0.14s ease;
+    }
+
+    details.inspect > summary::-webkit-details-marker { display: none; }
+    details.inspect > summary:focus { outline: none; }
+    details.inspect > summary:focus-visible {
+      outline: 1px solid var(--gold);
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+    details.inspect > summary:hover,
+    details.inspect[open] > summary { color: var(--text); }
+
+    pre {
+      margin: 10px 0 0;
+      padding: 12px 14px;
+      border-radius: 9px;
+      background: #090a0d;
+      border: 1px solid var(--border);
+      font-family: var(--mono);
+      font-size: 13px;
+      line-height: 1.55;
+      color: #c2cce0;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .scrub-more-wrap {
+      margin-top: 28px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .btn-scrub-more {
+      width: 100%;
+      padding: 15px 24px;
+      font-size: 16px;
+      font-weight: 650;
+      border-radius: 13px;
+      background: var(--panel);
+      border: 1.5px solid var(--border-strong);
+      color: var(--text);
+    }
+
+    .btn-scrub-more:hover {
+      border-color: rgba(226, 180, 102, 0.65);
+      background: var(--panel-hover);
+      color: var(--gold);
+      transform: translateY(-1px);
+    }
+
+    .home-errors {
+      margin-top: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .history-section {
+      margin-top: 34px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border);
+    }
+
+    .history-section .section-head {
+      margin-top: 0;
+    }
+
+    #fxCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 999;
+    }
+
+    dialog {
+      width: min(520px, calc(100vw - 32px));
+      padding: 0;
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      background: #14171f;
+      color: var(--text);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.6);
+    }
+
+    dialog::backdrop {
+      background: rgba(6, 7, 10, 0.72);
+      backdrop-filter: blur(5px);
+    }
+
+    .modal-inner {
+      padding: 24px 26px 22px;
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .modal-head h2 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 650;
+      letter-spacing: -0.015em;
+    }
+
+    .modal-close {
+      appearance: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      font-size: 20px;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-close:hover {
+      background: rgba(255, 255, 255, 0.07);
+      color: var(--text);
+    }
+
+    .modal-body {
+      font-size: 15px;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    .modal-body p { margin: 0 0 12px; }
+    .modal-body p:last-child { margin-bottom: 0; }
+    .modal-body strong { color: var(--text); }
+    .modal-body ul { margin: 0 0 12px; padding-left: 20px; }
+    .modal-body li { margin: 5px 0; }
+
+    .modal-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      margin-top: 8px;
+    }
+
+    .modal-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--gold);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .modal-link:hover {
+      color: var(--gold-hover);
+      text-decoration: underline;
+    }
+
+    code {
+      font-family: var(--mono);
+      font-size: 0.9em;
+      color: #d6ddf0;
+      background: rgba(255, 255, 255, 0.05);
+      padding: 1px 5px;
+      border-radius: 5px;
+      white-space: nowrap;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .view-enter, .check-wrap, .check-wrap::after { animation: none; }
+    }
+
+    @media (max-width: 640px) {
+      body { padding: 36px 16px 36px; }
+      h1, .done-hero h2 { font-size: 28px; }
+      .item-head { flex-wrap: wrap; }
+      nav.info-bar {
+        grid-template-columns: 1fr;
+        justify-items: center;
+        gap: 10px;
+      }
+      .nav-left, .nav-center, .nav-right { justify-self: center; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <!-- STATE 1: HOME / UPLOAD -->
+    <section id="homeView" class="view-enter">
+      <header>
+        <div class="eyebrow"><span class="dot"></span>SoloStone · Local Only · Zero Network</div>
+        <h1>Replay Scrubber</h1>
+        <p class="subtitle">Drop HSReplay <code>.xml</code> files to strip BattleTags, account IDs, timestamps, and replay links before sharing.</p>
+      </header>
+
+      <section class="steps-box" aria-label="How to get logs">
+        <div class="steps-title">How to get logs</div>
+        <ol class="steps">
+          <li><span class="step-n">1</span><span>Record Wild games with free <a href="https://hsreplay.net/downloads/" target="_blank" rel="noopener noreferrer">Hearthstone Deck Tracker</a> (no Premium needed) or <a href="https://www.firestoneapp.com/" target="_blank" rel="noopener noreferrer">Firestone</a></span></li>
+          <li><span class="step-n">2</span><span>Open a match in <a href="https://hsreplay.net/games/mine/" target="_blank" rel="noopener noreferrer">HSReplay My Replays</a> and click <strong>Download XML</strong> (if it opens in a tab, press <code>Ctrl+S</code> / <code>Cmd+S</code>)</span></li>
+          <li><span class="step-n">3</span><span>Drop the <code>.xml</code> below and share the scrubbed file</span></li>
+        </ol>
+      </section>
+
+      <div id="dropzone" class="dropzone" role="button" tabindex="0" aria-label="Drop HSReplay XML files or click to browse">
+        <svg class="drop-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 16V4m0 0-4 4m4-4 4 4"/>
+          <path d="M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>
+        </svg>
+        <div class="drop-title">Drop HSReplay .xml files</div>
+        <div class="drop-hint">or click to browse · batch &amp; .xml.gz supported</div>
+        <input type="file" id="fileInput" multiple accept=".xml,.hsreplay,.gz,application/xml,text/xml" hidden>
+      </div>
+
+      <nav class="info-bar" aria-label="About and privacy">
+        <button type="button" class="nav-pill nav-left" data-modal="modal-solostone">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4m0-4h.01"/></svg>
+          What's SoloStone?
+        </button>
+        <button type="button" class="nav-pill nav-center" data-modal="modal-logs">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z"/></svg>
+          Why we need logs?
+        </button>
+        <button type="button" class="nav-pill nav-right" data-modal="modal-scrub">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 7v5c0 5 3.4 8.5 8 9 4.6-.5 8-4 8-9V7l-8-4z"/></svg>
+          Why scrub?
+        </button>
+      </nav>
+
+      <div id="homeErrors" class="home-errors" role="alert" aria-live="assertive" hidden></div>
+
+      <section id="historySection" class="history-section" hidden>
+        <div class="section-head">
+          <span id="historySummary" class="section-label">Session history</span>
+          <div class="section-actions">
+            <button type="button" id="historyZipBtn" class="btn btn-primary" hidden>Download all (.zip)</button>
+            <button type="button" id="clearHistoryBtn" class="btn btn-ghost">Clear</button>
+          </div>
+        </div>
+        <div id="historyList" class="results"></div>
+      </section>
+    </section>
+
+    <!-- STATE 2: CELEBRATORY UPLOADED & SHARE STATE -->
+    <section id="doneView" class="view-enter" hidden>
+      <div class="done-hero">
+        <div class="check-wrap" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 13l4 4L19 7"/>
+          </svg>
+        </div>
+        <h2 id="doneTitle" tabindex="-1">Clean &amp; ready to share!</h2>
+        <p id="doneSubtitle">Every BattleTag, account ID, real timestamp, timezone, and replay link was stripped locally.</p>
+      </div>
+
+      <div class="share-card">
+        <ol class="share-steps">
+          <li><span class="step-n">1</span><span>Download your scrubbed file(s) below</span></li>
+          <li><span class="step-n">2</span><span>Drop them in <strong id="channelLabel">#retail-animation-logs</strong> on the SoloStone Discord (no description needed!)</span></li>
+          <li><span class="step-n">3</span><span>Avoid posting raw HSReplay links - you can, just know you're letting the world know your account contributed</span></li>
+        </ol>
+        <div class="share-actions">
+          <button type="button" id="donePrimaryDownloadBtn" class="btn btn-primary btn-lg">Download scrubbed XML</button>
+          <a class="btn btn-discord btn-lg" href="https://discord.gg/e45QgKHmC2" target="_blank" rel="noopener noreferrer">Open Discord &rarr;</a>
+        </div>
+      </div>
+
+      <div class="section-head">
+        <span id="batchSummary" class="section-label">Scrubbed in this take</span>
+      </div>
+      <div id="batchList" class="results" aria-live="polite"></div>
+
+      <div class="scrub-more-wrap">
+        <button type="button" id="scrubMoreBtn" class="btn btn-scrub-more">Scrub more?</button>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="modal-solostone" aria-labelledby="modal-solostone-title">
+    <div class="modal-inner">
+      <div class="modal-head">
+        <h2 id="modal-solostone-title">What's SoloStone?</h2>
+        <button type="button" class="modal-close" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p><strong>SoloStone</strong> is an open-source, fully offline single-player mod for Hearthstone - no servers, no multiplayer, no monetization.</p>
+        <p>It lets you play classic, Wild, and custom solo matchups against local AI directly inside your own Hearthstone client.</p>
+        <div class="modal-links">
+          <a class="modal-link" href="https://github.com/KeyStarr/SoloStone" target="_blank" rel="noopener noreferrer">GitHub &rarr;</a>
+          <a class="modal-link" href="https://discord.gg/e45QgKHmC2" target="_blank" rel="noopener noreferrer">Discord &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="modal-logs" aria-labelledby="modal-logs-title">
+    <div class="modal-inner">
+      <div class="modal-head">
+        <h2 id="modal-logs-title">Why we need logs?</h2>
+        <button type="button" class="modal-close" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p>Hearthstone animations, VFX, and pacing rely on exact event sequences (<code>&lt;Block&gt;</code>s and <code>&lt;SubSpell&gt;</code>s) sent during a match.</p>
+        <p>Guessing those sequences by hand for thousands of Wild cards means missing effects, weird pauses, and slow card development.</p>
+        <p><strong>Even one Wild HSReplay XML</strong> gives us the exact retail sequences for dozens of cards at once - dramatically speeding up animation fixes and new card support.</p>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="modal-scrub" aria-labelledby="modal-scrub-title">
+    <div class="modal-inner">
+      <div class="modal-head">
+        <h2 id="modal-scrub-title">Why scrub?</h2>
+        <button type="button" class="modal-close" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p>Raw HSReplay XMLs contain personal account data we never want shared publicly in Discord:</p>
+        <ul>
+          <li><strong>Stripped:</strong> BattleTags (<code>Player 1</code> / <code>Player 2</code>), Battle.net IDs (<code>accountHi</code> / <code>accountLo</code>), ranks, cardbacks, server <code>&lt;Game id&gt;</code>, embedded <code>hsreplay.net/replay/...</code> XML comments, real dates, local timezones, and replay-ID filenames.</li>
+          <li><strong>Kept:</strong> every card ID, entity, <code>&lt;Block&gt;</code>, <code>&lt;SubSpell&gt;</code>, format/build, and microsecond-exact relative timing (shifted to <code>2000-01-01T00:00:00Z</code>).</li>
+        </ul>
+        <p>This page runs <strong>100% locally in your browser</strong> with a strict hash-pinned Content-Security-Policy blocking all network requests. Avoid posting raw HSReplay links - you can, just know you're letting the whole world know your account contributed.</p>
+      </div>
+    </div>
+  </dialog>
+
+  <canvas id="fxCanvas" aria-hidden="true"></canvas>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const DISCORD_CHANNEL = "#retail-animation-logs";
+      const EPOCH_2000_US = 946684800000000n;
+      const DAY_US = 86400000000n;
+      const MAX_BYTES = 64 * 1024 * 1024; // 64 MB safety cap (raw & decompressed)
+      const MAX_ZIP_ENTRIES = 65535;
+      const MAX_UINT32 = 0xffffffff;
+
+      const SAFE_ROOT_ATTRS = new Set(["version", "build"]);
+      const SAFE_GAME_ATTRS = new Set(["id", "format", "type", "scenarioID", "ts"]);
+      const SAFE_PLAYER_ATTRS = new Set(["id", "playerID", "accountHi", "accountLo", "name"]);
+      const ENTITY_REF_ATTRS = ["entity", "target", "source", "player", "controller"];
+      const SAFE_TOKEN_RE = /^[0-9A-Za-z._-]{1,32}$/;
+      const DIGITS_RE = /^\d{1,12}$/;
+
+      // Modal wiring
+      document.querySelectorAll("[data-modal]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const dlg = document.getElementById(btn.getAttribute("data-modal"));
+          if (dlg && typeof dlg.showModal === "function") dlg.showModal();
+        });
+      });
+
+      document.querySelectorAll("dialog").forEach(dlg => {
+        const closeBtn = dlg.querySelector(".modal-close");
+        if (closeBtn) closeBtn.addEventListener("click", () => dlg.close());
+        dlg.addEventListener("click", e => {
+          if (e.target === dlg) dlg.close();
+        });
+      });
+
+      // Pure-JS SHA-256 (works over file://, localhost, and https://; safe arithmetic padding)
+      const SHA256_K = new Uint32Array([
+        0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
+        0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
+        0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
+        0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,
+        0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85,
+        0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
+        0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
+        0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2
+      ]);
+
+      function sha256Hex(bytes) {
+        let h0 = 0x6a09e667, h1 = 0xbb67ae85, h2 = 0x3c6ef372, h3 = 0xa54ff53a;
+        let h4 = 0x510e527f, h5 = 0x9b05688c, h6 = 0x1f83d9ab, h7 = 0x5be0cd19;
+
+        const bitLenHi = Math.floor((bytes.length * 8) / 0x100000000);
+        const bitLenLo = (bytes.length * 8) >>> 0;
+        const padLen = Math.ceil((bytes.length + 9) / 64) * 64;
+        const msg = new Uint8Array(padLen);
+        msg.set(bytes);
+        msg[bytes.length] = 0x80;
+        const view = new DataView(msg.buffer);
+        view.setUint32(padLen - 8, bitLenHi, false);
+        view.setUint32(padLen - 4, bitLenLo, false);
+
+        const w = new Uint32Array(64);
+        for (let off = 0; off < padLen; off += 64) {
+          for (let i = 0; i < 16; i++) w[i] = view.getUint32(off + i * 4, false);
+          for (let i = 16; i < 64; i++) {
+            const s0 = ((w[i - 15] >>> 7) | (w[i - 15] << 25)) ^ ((w[i - 15] >>> 18) | (w[i - 15] << 14)) ^ (w[i - 15] >>> 3);
+            const s1 = ((w[i - 2] >>> 17) | (w[i - 2] << 15)) ^ ((w[i - 2] >>> 19) | (w[i - 2] << 13)) ^ (w[i - 2] >>> 10);
+            w[i] = (w[i - 16] + s0 + w[i - 7] + s1) >>> 0;
+          }
+          let a = h0, b = h1, c = h2, d = h3, e = h4, f = h5, g = h6, h = h7;
+          for (let i = 0; i < 64; i++) {
+            const S1 = ((e >>> 6) | (e << 26)) ^ ((e >>> 11) | (e << 21)) ^ ((e >>> 25) | (e << 7));
+            const ch = (e & f) ^ ((~e) & g);
+            const temp1 = (h + S1 + ch + SHA256_K[i] + w[i]) >>> 0;
+            const S0 = ((a >>> 2) | (a << 30)) ^ ((a >>> 13) | (a << 19)) ^ ((a >>> 22) | (a << 10));
+            const maj = (a & b) ^ (a & c) ^ (b & c);
+            const temp2 = (S0 + maj) >>> 0;
+            h = g; g = f; f = e; e = (d + temp1) >>> 0;
+            d = c; c = b; b = a; a = (temp1 + temp2) >>> 0;
+          }
+          h0 = (h0 + a) >>> 0; h1 = (h1 + b) >>> 0; h2 = (h2 + c) >>> 0; h3 = (h3 + d) >>> 0;
+          h4 = (h4 + e) >>> 0; h5 = (h5 + f) >>> 0; h6 = (h6 + g) >>> 0; h7 = (h7 + h) >>> 0;
+        }
+        return [h0, h1, h2, h3, h4, h5, h6, h7].map(x => x.toString(16).padStart(8, "0")).join("");
+      }
+
+      // Pure-JS STORE ZIP builder with CRC-32 and 32-bit preflight limits
+      const CRC_TABLE = new Uint32Array(256);
+      for (let i = 0; i < 256; i++) {
+        let c = i;
+        for (let k = 0; k < 8; k++) c = (c & 1) ? (0xedb88320 ^ (c >>> 1)) : (c >>> 1);
+        CRC_TABLE[i] = c >>> 0;
+      }
+
+      function crc32(bytes) {
+        let c = 0xffffffff;
+        for (let i = 0; i < bytes.length; i++) c = CRC_TABLE[(c ^ bytes[i]) & 0xff] ^ (c >>> 8);
+        return (c ^ 0xffffffff) >>> 0;
+      }
+
+      function buildZip(entries) {
+        if (entries.length > MAX_ZIP_ENTRIES) {
+          throw new Error("Too many files for a single ZIP archive.");
+        }
+        const encoder = new TextEncoder();
+        const prepared = [];
+        let projectedOffset = 0;
+        let projectedCentral = 0;
+
+        for (const entry of entries) {
+          const nameBytes = encoder.encode(entry.name);
+          const dataBytes = entry.bytes instanceof Uint8Array ? entry.bytes : encoder.encode(entry.text);
+          if (nameBytes.length > 0xffff || dataBytes.length > MAX_UINT32) {
+            throw new Error("ZIP entry exceeds format size limits.");
+          }
+          if (projectedOffset > MAX_UINT32) {
+            throw new Error("ZIP archive exceeds 4 GiB standard ZIP limit.");
+          }
+          projectedOffset += 30 + nameBytes.length + dataBytes.length;
+          projectedCentral += 46 + nameBytes.length;
+          if (projectedOffset > MAX_UINT32 || projectedCentral > MAX_UINT32) {
+            throw new Error("ZIP archive exceeds 4 GiB standard ZIP limit.");
+          }
+          prepared.push({ nameBytes, dataBytes });
+        }
+
+        const localParts = [];
+        const centralParts = [];
+        let offset = 0;
+        const dosTime = 0x0000;
+        const dosDate = ((2000 - 1980) << 9) | (1 << 5) | 1;
+
+        for (const { nameBytes, dataBytes } of prepared) {
+          const crc = crc32(dataBytes);
+          const size = dataBytes.length;
+
+          const lh = new Uint8Array(30 + nameBytes.length);
+          const lhv = new DataView(lh.buffer);
+          lhv.setUint32(0, 0x04034b50, true);
+          lhv.setUint16(4, 20, true);
+          lhv.setUint16(6, 0x0800, true);
+          lhv.setUint16(8, 0, true);
+          lhv.setUint16(10, dosTime, true);
+          lhv.setUint16(12, dosDate, true);
+          lhv.setUint32(14, crc, true);
+          lhv.setUint32(18, size, true);
+          lhv.setUint32(22, size, true);
+          lhv.setUint16(26, nameBytes.length, true);
+          lhv.setUint16(28, 0, true);
+          lh.set(nameBytes, 30);
+          localParts.push(lh, dataBytes);
+
+          const ch = new Uint8Array(46 + nameBytes.length);
+          const chv = new DataView(ch.buffer);
+          chv.setUint32(0, 0x02014b50, true);
+          chv.setUint16(4, 20, true);
+          chv.setUint16(6, 20, true);
+          chv.setUint16(8, 0x0800, true);
+          chv.setUint16(10, 0, true);
+          chv.setUint16(12, dosTime, true);
+          chv.setUint16(14, dosDate, true);
+          chv.setUint32(16, crc, true);
+          chv.setUint32(20, size, true);
+          chv.setUint32(24, size, true);
+          chv.setUint16(28, nameBytes.length, true);
+          chv.setUint16(30, 0, true);
+          chv.setUint16(32, 0, true);
+          chv.setUint16(34, 0, true);
+          chv.setUint16(36, 0, true);
+          chv.setUint32(38, 0, true);
+          chv.setUint32(42, offset, true);
+          ch.set(nameBytes, 46);
+          centralParts.push(ch);
+
+          offset += lh.length + dataBytes.length;
+        }
+
+        const eocd = new Uint8Array(22);
+        const ev = new DataView(eocd.buffer);
+        ev.setUint32(0, 0x06054b50, true);
+        ev.setUint16(4, 0, true);
+        ev.setUint16(6, 0, true);
+        ev.setUint16(8, prepared.length, true);
+        ev.setUint16(10, prepared.length, true);
+        ev.setUint32(12, projectedCentral, true);
+        ev.setUint32(16, offset, true);
+        ev.setUint16(20, 0, true);
+
+        const out = new Uint8Array(offset + projectedCentral + 22);
+        let pos = 0;
+        for (const p of localParts) { out.set(p, pos); pos += p.length; }
+        for (const p of centralParts) { out.set(p, pos); pos += p.length; }
+        out.set(eocd, pos);
+        return out;
+      }
+
+      // Microsecond-exact timestamp parser & per-game epoch shifter
+      const ISO_RE = /^(\d{4})-(\d{2})-(\d{2})[T ](\d{2}):(\d{2}):(\d{2})(?:\.(\d{1,9}))?(Z|[+-]\d{2}:?\d{2})?$/;
+      const TIME_ONLY_RE = /^(\d{2}):(\d{2}):(\d{2})(?:\.(\d{1,9}))?(Z|[+-]\d{2}:?\d{2})?$/;
+
+      function parseFractionToUs(frac) {
+        return frac ? BigInt(frac.slice(0, 6).padEnd(6, "0")) : 0n;
+      }
+
+      function parseTzOffsetUs(tz) {
+        if (!tz || tz === "Z") return 0n;
+        const sign = tz[0] === "-" ? -1n : 1n;
+        const digits = tz.slice(1).replace(":", "");
+        const tzH = BigInt(digits.slice(0, 2));
+        const tzM = BigInt(digits.slice(2, 4));
+        if (tzH > 23n || tzM > 59n) return null;
+        return sign * ((tzH * 60n + tzM) * 60000000n);
+      }
+
+      function parseTimestamp(raw) {
+        const s = raw.trim();
+        let m = ISO_RE.exec(s);
+        if (m) {
+          const year = Number(m[1]), month = Number(m[2]), day = Number(m[3]);
+          const hour = Number(m[4]), min = Number(m[5]), sec = Number(m[6]);
+          if (month < 1 || month > 12 || day < 1 || day > 31 || hour > 23 || min > 59 || sec > 60) return null;
+          const ms = Date.UTC(year, month - 1, day, hour, min, sec);
+          if (Number.isNaN(ms)) return null;
+          const tzOffsetUs = parseTzOffsetUs(m[8]);
+          if (tzOffsetUs === null) return null;
+          const dayStartUs = BigInt(Date.UTC(year, month - 1, day, 0, 0, 0)) * 1000n;
+          const timeOfDayUs = ((BigInt(hour) * 3600n) + (BigInt(min) * 60n) + BigInt(sec)) * 1000000n + parseFractionToUs(m[7]);
+          return {
+            kind: "iso",
+            us: BigInt(ms) * 1000n + parseFractionToUs(m[7]) - tzOffsetUs,
+            dayStartUs,
+            timeOfDayUs,
+            tzOffsetUs,
+            datePart: `${m[1]}-${m[2]}-${m[3]}`,
+            hadTzOffset: Boolean(m[8] && m[8] !== "Z")
+          };
+        }
+        m = TIME_ONLY_RE.exec(s);
+        if (m) {
+          const hour = BigInt(m[1]), min = BigInt(m[2]), sec = BigInt(m[3]);
+          if (hour > 23n || min > 59n || sec > 60n) return null;
+          const tzOffsetUs = parseTzOffsetUs(m[5]);
+          if (tzOffsetUs === null) return null;
+          const timeOfDayUs = ((hour * 3600n) + (min * 60n) + sec) * 1000000n + parseFractionToUs(m[4]);
+          return {
+            kind: "time",
+            us: timeOfDayUs - tzOffsetUs,
+            timeOfDayUs,
+            tzOffsetUs,
+            hasExplicitTz: Boolean(m[5]),
+            datePart: null,
+            hadTzOffset: Boolean(m[5] && m[5] !== "Z")
+          };
+        }
+        return null;
+      }
+
+      function formatShiftedUtcUs(deltaUs) {
+        const totalUs = EPOCH_2000_US + (deltaUs < 0n ? 0n : deltaUs);
+        const d = new Date(Number(totalUs / 1000n));
+        const pad2 = n => String(n).padStart(2, "0");
+        const frac = String(d.getUTCMilliseconds() * 1000 + Number(totalUs % 1000n)).padStart(6, "0");
+        return `${String(d.getUTCFullYear()).padStart(4, "0")}-${pad2(d.getUTCMonth() + 1)}-${pad2(d.getUTCDate())}T${pad2(d.getUTCHours())}:${pad2(d.getUTCMinutes())}:${pad2(d.getUTCSeconds())}.${frac}Z`;
+      }
+
+      function rebaseGameTimestamps(gameEl, stats, sensitiveDates) {
+        const elements = [gameEl, ...Array.from(gameEl.getElementsByTagName("*"))];
+        let anchor = null; // ISO anchor from <Game ts> or first ISO element
+        const rawRecords = [];
+
+        for (const el of elements) {
+          if (!el.hasAttribute("ts")) continue;
+          const parsed = parseTimestamp(el.getAttribute("ts"));
+          if (!parsed) {
+            el.removeAttribute("ts");
+            stats.unparsedTimestampsRemoved++;
+            continue;
+          }
+          if (parsed.datePart && parsed.datePart !== "2000-01-01") sensitiveDates.add(parsed.datePart);
+          if (parsed.hadTzOffset) stats.timezoneStripped = true;
+          if (parsed.kind === "iso" && anchor === null) anchor = parsed;
+          rawRecords.push({ el, parsed });
+        }
+
+        if (rawRecords.length === 0) return;
+
+        // Convert every record in this game onto one unified microsecond timeline
+        let lastTimeOfDayUs = anchor ? anchor.timeOfDayUs : null;
+        let rolloverUs = 0n;
+        const resolved = [];
+
+        for (const { el, parsed } of rawRecords) {
+          let us;
+          if (parsed.kind === "iso") {
+            us = parsed.us;
+            lastTimeOfDayUs = parsed.timeOfDayUs;
+            rolloverUs = 0n;
+          } else {
+            if (lastTimeOfDayUs !== null && parsed.timeOfDayUs < lastTimeOfDayUs - 3600000000n) {
+              rolloverUs += DAY_US;
+            }
+            lastTimeOfDayUs = parsed.timeOfDayUs;
+            if (anchor) {
+              const effTz = parsed.hasExplicitTz ? parsed.tzOffsetUs : anchor.tzOffsetUs;
+              us = anchor.dayStartUs + parsed.timeOfDayUs + rolloverUs - effTz;
+            } else {
+              us = parsed.us + rolloverUs;
+            }
+          }
+          resolved.push({ el, us });
+        }
+
+        let minUs = resolved[0].us;
+        for (const r of resolved) {
+          if (r.us < minUs) minUs = r.us;
+        }
+        for (const r of resolved) {
+          r.el.setAttribute("ts", formatShiftedUtcUs(r.us - minUs));
+          stats.timestampsShifted++;
+        }
+      }
+
+      function scrubXml(xmlText) {
+        if (typeof xmlText !== "string" || xmlText.length === 0) {
+          throw new Error("File is empty.");
+        }
+        // Reject custom DTD entity declarations before parsing
+        if (/<!\s*ENTITY\b/i.test(xmlText)) {
+          throw new Error("Unsupported XML entity declarations are rejected.");
+        }
+
+        const doc = new DOMParser().parseFromString(xmlText, "application/xml");
+        if (doc.querySelector("parsererror")) {
+          throw new Error("Invalid XML syntax.");
+        }
+
+        const root = doc.documentElement;
+        if (!root || root.tagName !== "HSReplay") {
+          throw new Error("Not a valid HSReplay XML file.");
+        }
+
+        const stats = {
+          version: "",
+          build: "",
+          format: "",
+          formatLabel: "Replay",
+          playersAnonymized: 0,
+          accountIdsZeroed: 0,
+          entityNamesResolved: 0,
+          extraAttrsRemoved: [],
+          commentsRemoved: 0,
+          gameIdsReset: 0,
+          timestampsShifted: 0,
+          unparsedTimestampsRemoved: 0,
+          timezoneStripped: false,
+          blocksPreserved: 0,
+          subSpellsPreserved: 0
+        };
+
+        const sensitiveValues = [];
+        const sensitiveDates = new Set();
+
+        // 1. Strip all comments, processing instructions, CDATA sections, and non-whitespace text nodes inside <HSReplay>
+        const nodesToRemove = [];
+        const walker = doc.createTreeWalker(
+          root,
+          NodeFilter.SHOW_COMMENT | NodeFilter.SHOW_PROCESSING_INSTRUCTION | NodeFilter.SHOW_CDATA_SECTION | NodeFilter.SHOW_TEXT,
+          null
+        );
+        let n;
+        while ((n = walker.nextNode())) {
+          if (n.nodeType === Node.COMMENT_NODE) {
+            nodesToRemove.push(n);
+            stats.commentsRemoved++;
+          } else if (n.nodeType === Node.PROCESSING_INSTRUCTION_NODE || n.nodeType === Node.CDATA_SECTION_NODE) {
+            nodesToRemove.push(n);
+          } else if (n.nodeType === Node.TEXT_NODE && n.nodeValue && n.nodeValue.trim().length > 0) {
+            nodesToRemove.push(n);
+          }
+        }
+        for (const rem of nodesToRemove) {
+          if (rem.parentNode) rem.parentNode.removeChild(rem);
+        }
+
+        // 2. Strict allowlist on root <HSReplay>
+        for (const attr of Array.from(root.attributes)) {
+          if (!SAFE_ROOT_ATTRS.has(attr.name) || !SAFE_TOKEN_RE.test(attr.value.trim())) {
+            root.removeAttribute(attr.name);
+            if (!stats.extraAttrsRemoved.includes(attr.name)) stats.extraAttrsRemoved.push(attr.name);
+          } else {
+            root.setAttribute(attr.name, attr.value.trim());
+          }
+        }
+        stats.version = root.getAttribute("version") || "";
+        stats.build = root.getAttribute("build") || "";
+
+        // 3. Process each <Game> independently (strict allowlists + player name resolution + per-game timeline)
+        const games = Array.from(root.getElementsByTagName("Game"));
+        let gameIndex = 0;
+
+        for (const game of games) {
+          gameIndex++;
+          for (const attr of Array.from(game.attributes)) {
+            if (!SAFE_GAME_ATTRS.has(attr.name)) {
+              game.removeAttribute(attr.name);
+              if (!stats.extraAttrsRemoved.includes(attr.name)) stats.extraAttrsRemoved.push(attr.name);
+            } else if (attr.name === "id") {
+              game.setAttribute("id", String(gameIndex));
+              stats.gameIdsReset++;
+            } else if (attr.name !== "ts") {
+              const v = attr.value.trim();
+              if (!DIGITS_RE.test(v)) {
+                game.removeAttribute(attr.name);
+              } else {
+                game.setAttribute(attr.name, v);
+              }
+            }
+          }
+          if (!stats.format) {
+            stats.format = game.getAttribute("format") || "";
+            const labels = { "1": "Wild", "2": "Standard", "3": "Classic", "4": "Twist" };
+            stats.formatLabel = labels[stats.format] || "Replay";
+          }
+
+          // Strict allowlist on <Player> elements inside this game + build name->entityId map
+          const players = Array.from(game.getElementsByTagName("Player"));
+          const nameToEntityId = new Map();
+          let playerIndex = 0;
+
+          for (const player of players) {
+            playerIndex++;
+            const rawId = (player.getAttribute("id") || "").trim();
+            const safeId = DIGITS_RE.test(rawId) ? rawId : "";
+            const rawPid = (player.getAttribute("playerID") || "").trim();
+            const safePid = DIGITS_RE.test(rawPid) ? rawPid : String(playerIndex);
+            const origName = (player.getAttribute("name") || "").trim();
+            const refId = safeId || safePid;
+
+            if (origName && origName !== `Player ${safePid}`) {
+              nameToEntityId.set(origName, refId);
+              if (origName.includes("#")) {
+                const bare = origName.slice(0, origName.indexOf("#")).trim();
+                if (bare && !DIGITS_RE.test(bare) && !nameToEntityId.has(bare)) {
+                  nameToEntityId.set(bare, refId);
+                }
+                sensitiveValues.push({ category: "BattleTag", value: origName });
+              } else if (origName.length >= 3) {
+                sensitiveValues.push({ category: "player name", value: origName });
+              }
+            }
+
+            for (const attr of Array.from(player.attributes)) {
+              if (attr.name === "accountHi" || attr.name === "accountLo") {
+                const v = attr.value.trim();
+                if (v && v !== "0") {
+                  if (v.length > 3) sensitiveValues.push({ category: "account ID", value: v });
+                  stats.accountIdsZeroed++;
+                }
+                player.setAttribute(attr.name, "0");
+              } else if (attr.name === "id") {
+                if (safeId) player.setAttribute("id", safeId);
+                else player.removeAttribute("id");
+              } else if (attr.name === "playerID") {
+                player.setAttribute("playerID", safePid);
+              } else if (attr.name === "name") {
+                player.setAttribute("name", `Player ${safePid}`);
+              } else if (!SAFE_PLAYER_ATTRS.has(attr.name)) {
+                player.removeAttribute(attr.name);
+                if (!stats.extraAttrsRemoved.includes(attr.name)) stats.extraAttrsRemoved.push(attr.name);
+              }
+            }
+            if (!player.hasAttribute("name")) player.setAttribute("name", `Player ${safePid}`);
+            if (!player.hasAttribute("playerID")) player.setAttribute("playerID", safePid);
+            stats.playersAnonymized++;
+          }
+
+          // Resolve any player-name references inside entity attributes & count preserved animation blocks
+          const gameEls = game.getElementsByTagName("*");
+          for (let i = 0; i < gameEls.length; i++) {
+            const el = gameEls[i];
+            const tag = el.tagName;
+            if (tag === "Block") stats.blocksPreserved++;
+            else if (tag === "SubSpell") stats.subSpellsPreserved++;
+
+            if (nameToEntityId.size > 0) {
+              for (const attrName of ENTITY_REF_ATTRS) {
+                if (!el.hasAttribute(attrName)) continue;
+                const val = el.getAttribute(attrName).trim();
+                if (val && !DIGITS_RE.test(val) && nameToEntityId.has(val)) {
+                  el.setAttribute(attrName, nameToEntityId.get(val));
+                  stats.entityNamesResolved++;
+                }
+              }
+            }
+          }
+
+          // Rebase all timestamps in this game onto one unified epoch timeline
+          rebaseGameTimestamps(game, stats, sensitiveDates);
+        }
+
+        // Strip any stray ts attributes outside <Game>
+        for (const el of Array.from(root.getElementsByTagName("*"))) {
+          if (el.hasAttribute("ts") && !el.closest("Game")) {
+            el.removeAttribute("ts");
+            stats.unparsedTimestampsRemoved++;
+          }
+        }
+
+        // 4. Serialize ONLY the scrubbed <HSReplay> root element (drops any DOCTYPE / prolog PIs)
+        const outputXml = '<?xml version="1.0" encoding="utf-8"?>\n' + new XMLSerializer().serializeToString(root);
+
+        // 5. Post-scrub structural + value audit (no raw sensitive values ever stored in messages)
+        const auditCategories = new Set();
+        for (const el of [root, ...Array.from(root.getElementsByTagName("*"))]) {
+          for (const attr of Array.from(el.attributes)) {
+            const val = attr.value;
+            if (/hsreplay\.net\/replay\//i.test(val)) {
+              auditCategories.add("HSReplay replay URL");
+            }
+            for (const item of sensitiveValues) {
+              if (item.category === "player name" && (attr.name === "cardID" || attr.name === "effectCardId" || attr.name === "spellPrefabGuid")) {
+                continue;
+              }
+              if (val === item.value || (item.value.length >= 4 && val.includes(item.value))) {
+                auditCategories.add(item.category);
+              }
+            }
+            for (const d of sensitiveDates) {
+              if (val.includes(d)) auditCategories.add("original date");
+            }
+          }
+        }
+        if (/hsreplay\.net\/replay\//i.test(outputXml)) {
+          auditCategories.add("HSReplay replay URL");
+        }
+        const auditLeaks = Array.from(auditCategories);
+
+        // 6. Compute full SHA-256 digest & anonymous filename from scrubbed bytes only
+        const outputBytes = new TextEncoder().encode(outputXml);
+        const fullHash = sha256Hex(outputBytes);
+        const hash8 = fullHash.slice(0, 8);
+        const prefix = stats.format === "1" ? "wild" : stats.format === "2" ? "standard" : "replay";
+        const buildPart = /^\d+$/.test(stats.build) ? `-b${stats.build}` : "";
+        const outputFilename = `${prefix}${buildPart}-${hash8}.xml`;
+
+        // 7. Build validated scrubbed header preview
+        const preview = [];
+        const fmtAttrs = el => Array.from(el.attributes).map(a => `${a.name}="${a.value}"`).join(" ");
+        preview.push(`<HSReplay ${fmtAttrs(root)}>`);
+        for (let i = 0; i < Math.min(games.length, 2); i++) {
+          preview.push(`  <Game ${fmtAttrs(games[i])}>`);
+          const ps = games[i].getElementsByTagName("Player");
+          for (let j = 0; j < ps.length; j++) {
+            preview.push(`    <Player ${fmtAttrs(ps[j])}>...</Player>`);
+          }
+          preview.push("    ...");
+          preview.push("  </Game>");
+        }
+        preview.push("</HSReplay>");
+
+        return {
+          outputXml,
+          outputBytes,
+          fullHash,
+          outputFilename,
+          stats,
+          auditClean: auditLeaks.length === 0,
+          auditLeaks,
+          headerPreview: preview.join("\n")
+        };
+      }
+
+      window.__solostoneScrubber = { scrubXml, buildZip, sha256Hex };
+
+      // UI refs
+      const homeView = document.getElementById("homeView");
+      const doneView = document.getElementById("doneView");
+      const dropzone = document.getElementById("dropzone");
+      const fileInput = document.getElementById("fileInput");
+      const homeErrors = document.getElementById("homeErrors");
+      const historySection = document.getElementById("historySection");
+      const historySummary = document.getElementById("historySummary");
+      const historyZipBtn = document.getElementById("historyZipBtn");
+      const clearHistoryBtn = document.getElementById("clearHistoryBtn");
+      const historyList = document.getElementById("historyList");
+
+      const doneTitle = document.getElementById("doneTitle");
+      const doneSubtitle = document.getElementById("doneSubtitle");
+      const channelLabel = document.getElementById("channelLabel");
+      const donePrimaryDownloadBtn = document.getElementById("donePrimaryDownloadBtn");
+      const batchSummary = document.getElementById("batchSummary");
+      const batchList = document.getElementById("batchList");
+      const scrubMoreBtn = document.getElementById("scrubMoreBtn");
+      const fxCanvas = document.getElementById("fxCanvas");
+
+      channelLabel.textContent = DISCORD_CHANNEL;
+
+      let currentBatch = [];
+      let history = [];
+      let importQueue = Promise.resolve();
+
+      function prefersReducedMotion() {
+        return Boolean(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+      }
+
+      function scrollTopSafe() {
+        window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? "auto" : "smooth" });
+      }
+
+      // Local-only celebratory confetti burst with clean cancel/reset
+      let fxFrame = 0;
+      function stopCelebration() {
+        if (fxFrame) {
+          cancelAnimationFrame(fxFrame);
+          fxFrame = 0;
+        }
+        const ctx = fxCanvas.getContext("2d");
+        if (ctx) ctx.clearRect(0, 0, fxCanvas.width, fxCanvas.height);
+        fxCanvas.width = 0;
+        fxCanvas.height = 0;
+      }
+
+      function launchCelebration() {
+        if (prefersReducedMotion()) return;
+        const ctx = fxCanvas.getContext("2d");
+        if (!ctx) return;
+        stopCelebration();
+
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        fxCanvas.width = Math.floor(w * dpr);
+        fxCanvas.height = Math.floor(h * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        const originX = w / 2;
+        const originY = Math.min(180, h * 0.24);
+        const colors = ["#e2b466", "#4ade80", "#f2f4f8", "#f5d08a", "#86efac"];
+        const particles = [];
+
+        for (let i = 0; i < 64; i++) {
+          const angle = -Math.PI / 2 + (Math.random() - 0.5) * 2.4;
+          const speed = 4.5 + Math.random() * 8.5;
+          particles.push({
+            x: originX + (Math.random() - 0.5) * 90,
+            y: originY + (Math.random() - 0.5) * 20,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 1.8,
+            size: 4.5 + Math.random() * 5,
+            rot: Math.random() * Math.PI * 2,
+            vrot: (Math.random() - 0.5) * 0.26,
+            color: colors[i % colors.length],
+            alpha: 1,
+            shape: i % 3 === 0 ? "circle" : "rect"
+          });
+        }
+
+        const start = performance.now();
+        function tick(now) {
+          const elapsed = now - start;
+          ctx.clearRect(0, 0, w, h);
+          let alive = false;
+          for (const p of particles) {
+            p.x += p.vx;
+            p.y += p.vy;
+            p.vx *= 0.985;
+            p.vy += 0.22;
+            p.rot += p.vrot;
+            if (elapsed > 750) p.alpha = Math.max(0, p.alpha - 0.028);
+            if (p.alpha <= 0.01 || p.y > h + 20) continue;
+            alive = true;
+            ctx.save();
+            ctx.globalAlpha = p.alpha;
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.rot);
+            ctx.fillStyle = p.color;
+            if (p.shape === "circle") {
+              ctx.beginPath();
+              ctx.arc(0, 0, p.size * 0.45, 0, Math.PI * 2);
+              ctx.fill();
+            } else {
+              ctx.fillRect(-p.size / 2, -p.size * 0.3, p.size, p.size * 0.6);
+            }
+            ctx.restore();
+          }
+          if (alive && elapsed < 2200) {
+            fxFrame = requestAnimationFrame(tick);
+          } else {
+            stopCelebration();
+          }
+        }
+        fxFrame = requestAnimationFrame(tick);
+      }
+
+      function formatBytes(n) {
+        if (n < 1024) return `${n} B`;
+        if (n < 1024 * 1024) return `${(n / 1024).toFixed(0)} KB`;
+        return `${(n / (1024 * 1024)).toFixed(2)} MB`;
+      }
+
+      function triggerDownload(blob, filename) {
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }
+
+      function downloadItemsAsZip(validItems, zipFilename) {
+        const used = new Set();
+        const entries = validItems.map(it => {
+          let name = it.result.outputFilename;
+          let n = 2;
+          while (used.has(name)) name = it.result.outputFilename.replace(/\.xml$/, `-${n++}.xml`);
+          used.add(name);
+          return { name, bytes: it.result.outputBytes };
+        });
+        triggerDownload(new Blob([buildZip(entries)], { type: "application/zip" }), zipFilename);
+      }
+
+      // Bounded streaming gzip decompression + fatal BOM-aware decoding
+      async function decompressGzipBounded(bytes) {
+        if (typeof DecompressionStream === "undefined") {
+          throw new Error("This browser cannot decompress .gz files.");
+        }
+        const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"));
+        const reader = stream.getReader();
+        const chunks = [];
+        let total = 0;
+        try {
+          while (true) {
+            const { value, done } = await reader.read();
+            if (done) break;
+            total += value.byteLength;
+            if (total > MAX_BYTES) {
+              await reader.cancel();
+              throw new Error("Decompressed file exceeds the 64 MB safety limit.");
+            }
+            chunks.push(value);
+          }
+        } catch (err) {
+          if (err && err.message && err.message.includes("safety limit")) throw err;
+          throw new Error("Failed to decompress .gz file.");
+        }
+        const out = new Uint8Array(total);
+        let pos = 0;
+        for (const ch of chunks) { out.set(ch, pos); pos += ch.byteLength; }
+        return out;
+      }
+
+      function decodeXmlBytes(bytes) {
+        let encoding = "utf-8";
+        if (bytes.length >= 2 && bytes[0] === 0xff && bytes[1] === 0xfe) {
+          encoding = "utf-16le";
+        } else if (bytes.length >= 2 && bytes[0] === 0xfe && bytes[1] === 0xff) {
+          encoding = "utf-16be";
+        }
+        try {
+          return new TextDecoder(encoding, { fatal: true }).decode(bytes);
+        } catch (_) {
+          throw new Error("Unsupported or corrupted text encoding.");
+        }
+      }
+
+      async function readFileText(file) {
+        if (file.size > MAX_BYTES) {
+          throw new Error("File exceeds the 64 MB safety limit.");
+        }
+        let bytes = new Uint8Array(await file.arrayBuffer());
+        if (bytes.length > MAX_BYTES) {
+          throw new Error("File exceeds the 64 MB safety limit.");
+        }
+        if (bytes.length >= 2 && bytes[0] === 0x1f && bytes[1] === 0x8b) {
+          bytes = await decompressGzipBounded(bytes);
+        }
+        return decodeXmlBytes(bytes);
+      }
+
+      function buildItemCard(item) {
+        const el = document.createElement("div");
+        el.className = item.ok ? "item" : "item error";
+
+        if (!item.ok) {
+          const head = document.createElement("div");
+          head.className = "item-head";
+          const id = document.createElement("div");
+          id.className = "item-id";
+          const dot = document.createElement("span");
+          dot.className = "dot err";
+          const fn = document.createElement("span");
+          fn.className = "filename";
+          fn.textContent = item.safeLabel;
+          id.append(dot, fn);
+          head.appendChild(id);
+
+          const warn = document.createElement("div");
+          warn.className = "warn";
+          warn.textContent = item.error;
+          el.append(head, warn);
+          return el;
+        }
+
+        const r = item.result;
+        const s = r.stats;
+
+        const head = document.createElement("div");
+        head.className = "item-head";
+
+        const id = document.createElement("div");
+        id.className = "item-id";
+        const dot = document.createElement("span");
+        dot.className = "dot";
+        dot.title = "Verified clean";
+        const fn = document.createElement("span");
+        fn.className = "filename";
+        fn.textContent = r.outputFilename;
+        id.append(dot, fn);
+
+        const dlBtn = document.createElement("button");
+        dlBtn.type = "button";
+        dlBtn.className = "btn";
+        dlBtn.textContent = "Download";
+        dlBtn.addEventListener("click", () => {
+          triggerDownload(new Blob([r.outputBytes], { type: "application/xml;charset=utf-8" }), r.outputFilename);
+        });
+
+        head.append(id, dlBtn);
+
+        const sub = document.createElement("div");
+        sub.className = "item-sub";
+
+        const metaParts = [s.formatLabel];
+        if (s.build) metaParts.push(`Build ${s.build}`);
+        metaParts.push(formatBytes(r.outputBytes.length));
+        metaParts.push(`${s.blocksPreserved} blocks · ${s.subSpellsPreserved} subspells`);
+
+        const scrubParts = [`${s.playersAnonymized} players`];
+        if (s.accountIdsZeroed) scrubParts.push(`${s.accountIdsZeroed} IDs`);
+        if (s.entityNamesResolved) scrubParts.push(`${s.entityNamesResolved} entity refs`);
+        if (s.timestampsShifted) scrubParts.push(`${s.timestampsShifted} timestamps`);
+        if (s.unparsedTimestampsRemoved) scrubParts.push(`${s.unparsedTimestampsRemoved} unparsed ts removed`);
+        if (s.commentsRemoved) scrubParts.push("replay URL");
+        if (s.extraAttrsRemoved.length) scrubParts.push(s.extraAttrsRemoved.join(", "));
+
+        const line1 = document.createElement("span");
+        line1.textContent = metaParts.join(" · ");
+        const line2 = document.createElement("span");
+        line2.textContent = `Scrubbed: ${scrubParts.join(", ")}`;
+        sub.append(line1, line2);
+
+        el.append(head, sub);
+
+        const details = document.createElement("details");
+        details.className = "inspect";
+        const summary = document.createElement("summary");
+        summary.textContent = "Inspect header";
+        const pre = document.createElement("pre");
+        pre.textContent = r.headerPreview;
+        details.append(summary, pre);
+        el.appendChild(details);
+
+        return el;
+      }
+
+      function renderHistory() {
+        historyList.textContent = "";
+        historySection.hidden = history.length === 0;
+        if (history.length === 0) return;
+
+        historySummary.textContent = `Session history · ${history.length} ${history.length === 1 ? "file" : "files"}`;
+        historyZipBtn.hidden = history.length < 2;
+        for (const it of history) {
+          historyList.appendChild(buildItemCard(it));
+        }
+      }
+
+      function showHomeView() {
+        stopCelebration();
+        currentBatch = [];
+        batchList.textContent = "";
+        doneView.hidden = true;
+        homeView.hidden = false;
+        homeView.classList.remove("view-enter");
+        void homeView.offsetWidth;
+        homeView.classList.add("view-enter");
+        renderHistory();
+        scrollTopSafe();
+        dropzone.focus();
+      }
+
+      function showDoneView(batch) {
+        const valid = batch.filter(it => it.ok);
+        const failed = batch.filter(it => !it.ok);
+
+        doneTitle.textContent = valid.length === 1
+          ? "Replay scrubbed & clean!"
+          : `${valid.length} replays scrubbed & clean!`;
+
+        doneSubtitle.textContent = failed.length > 0
+          ? `${valid.length} ready to share (${failed.length} blocked or skipped). Every BattleTag, account ID, real timestamp, and replay link was stripped locally.`
+          : "Every BattleTag, account ID, real timestamp, timezone, and replay link was stripped locally.";
+
+        donePrimaryDownloadBtn.textContent = valid.length === 1
+          ? "Download scrubbed XML"
+          : `Download all ${valid.length} (.zip)`;
+
+        batchSummary.textContent = batch.length === 1
+          ? "Scrubbed in this take"
+          : `Scrubbed in this take · ${valid.length} ready` + (failed.length ? ` · ${failed.length} blocked` : "");
+
+        batchList.textContent = "";
+        for (const it of batch) {
+          batchList.appendChild(buildItemCard(it));
+        }
+
+        homeErrors.hidden = true;
+        homeErrors.textContent = "";
+        homeView.hidden = true;
+        doneView.hidden = false;
+        doneView.classList.remove("view-enter");
+        void doneView.offsetWidth;
+        doneView.classList.add("view-enter");
+
+        scrollTopSafe();
+        doneTitle.focus();
+        launchCelebration();
+      }
+
+      async function processBatch(files) {
+        const batch = [];
+        for (let i = 0; i < files.length; i++) {
+          const safeLabel = `File #${i + 1}`;
+          try {
+            const text = await readFileText(files[i]);
+            const result = scrubXml(text);
+            if (!result.auditClean) {
+              batch.push({
+                ok: false,
+                safeLabel,
+                error: "Export blocked: leftover identifying pattern detected (" + result.auditLeaks.join(", ") + ")."
+              });
+            } else {
+              batch.push({ ok: true, safeLabel, result });
+            }
+          } catch (err) {
+            const safeMsg = (err && err.message && err.message.length <= 120)
+              ? err.message
+              : "Could not process file.";
+            batch.push({ ok: false, safeLabel, error: safeMsg });
+          }
+        }
+
+        const valid = batch.filter(it => it.ok);
+        if (valid.length === 0) {
+          homeErrors.textContent = "";
+          for (const it of batch) homeErrors.appendChild(buildItemCard(it));
+          homeErrors.hidden = false;
+          return;
+        }
+
+        currentBatch = batch;
+        // Deduplicate session history by full SHA-256 digest (newest first)
+        for (let i = valid.length - 1; i >= 0; i--) {
+          const candidate = valid[i];
+          const idx = history.findIndex(h => h.result.fullHash === candidate.result.fullHash);
+          if (idx !== -1) history.splice(idx, 1);
+          history.unshift(candidate);
+        }
+        showDoneView(batch);
+      }
+
+      function handleFiles(fileList) {
+        const files = Array.from(fileList || []);
+        if (files.length === 0) return;
+        importQueue = importQueue.then(() => processBatch(files)).catch(() => {});
+      }
+
+      dropzone.addEventListener("click", () => fileInput.click());
+      dropzone.addEventListener("keydown", e => {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); fileInput.click(); }
+      });
+      fileInput.addEventListener("change", () => { handleFiles(fileInput.files); fileInput.value = ""; });
+      dropzone.addEventListener("dragover", e => { e.preventDefault(); dropzone.classList.add("dragover"); });
+      dropzone.addEventListener("dragleave", () => dropzone.classList.remove("dragover"));
+      dropzone.addEventListener("drop", e => {
+        e.preventDefault();
+        dropzone.classList.remove("dragover");
+        handleFiles(e.dataTransfer.files);
+      });
+
+      donePrimaryDownloadBtn.addEventListener("click", () => {
+        const valid = currentBatch.filter(it => it.ok);
+        if (valid.length === 0) return;
+        if (valid.length === 1) {
+          const r = valid[0].result;
+          triggerDownload(new Blob([r.outputBytes], { type: "application/xml;charset=utf-8" }), r.outputFilename);
+        } else {
+          downloadItemsAsZip(valid, `retail-replays-${valid.length}.zip`);
+        }
+      });
+
+      scrubMoreBtn.addEventListener("click", () => showHomeView());
+
+      historyZipBtn.addEventListener("click", () => {
+        if (history.length > 0) {
+          downloadItemsAsZip(history, `retail-replays-all-${history.length}.zip`);
+        }
+      });
+
+      clearHistoryBtn.addEventListener("click", () => {
+        stopCelebration();
+        history = [];
+        currentBatch = [];
+        batchList.textContent = "";
+        homeErrors.hidden = true;
+        homeErrors.textContent = "";
+        renderHistory();
+      });
+    })();
+  </script>
+</body>
+</html>

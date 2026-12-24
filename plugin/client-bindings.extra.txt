@@ -1,0 +1,752 @@
+# Extra client bindings for the V1 startup check: what the sites installer/SoloStone.Launcher.Tests/BindingScan.cs cannot resolve from the IL really reach. Format and checks: see BindingScan.ReadExtra.
+
+# BlockingDiagnostics.Describe
+site BlockingDiagnostics.Describe | Field | (unknown type) # diagnostic: only logs, a missing member degrades to null
+site BlockingDiagnostics.Describe | Method | (unknown type) # diagnostic: only logs, a missing member degrades to null
+site BlockingDiagnostics.Describe | Property | (unknown type) # diagnostic: only logs, a missing member degrades to null
+
+# BlockingDiagnostics.Read
+site BlockingDiagnostics.Read | Field | (unknown type) # diagnostic: only logs, a missing member degrades to null
+site BlockingDiagnostics.Read | Method | (unknown type) # diagnostic: only logs, a missing member degrades to null
+site BlockingDiagnostics.Read | Property | (unknown type) # diagnostic: only logs, a missing member degrades to null
+
+# Phone hand hit testing and Harmony-injected input fields
+row M UniversalInputManager GetInputHitInfo System.Boolean(UnityEngine.Camera,UnityEngine.LayerMask,UnityEngine.RaycastHit&,System.Boolean,System.Boolean) # NativeTouchUiOption.HitInfoMask delegate
+row F InputManager m_dragging System.Boolean # AfterMiniHandPress and BeforeExpandedHandHold
+row F InputManager m_lastObjectMousedDown UnityEngine.GameObject # AfterMiniHandPress and BeforeExpandedHandHold
+row F InputManager m_lastMouseDownPosition UnityEngine.Vector3 # BeforeExpandedHandHold resets the grab origin when gliding between cards
+row F InputManager m_lastObjectTwoFingerDown UnityEngine.GameObject # AfterMiniHandPress
+row F UniversalInputManager m_isTouchMode System.Boolean # AfterUpdateIsTouchMode writes the saved Touch Controls preference
+
+# Native Classic picker and switcher
+row M DeckPickerTrayDisplay OnFormatTypePickerPopupEvent (System.String) # the Classic release uses the native popup event handler
+row M CollectionManagerDisplay CanPasteShareableDeck (ShareableDeck,System.String&) # Classic clipboard gate postfix
+row M AssetLoader LoadMaterial # Classic icon and badge loaded from the installed client
+row F CollectibleDisplay m_setFilterTray SetFilterTray # injected into the Classic set-filter patch
+row F DeckPickerTrayDisplay m_formatConfig System.Collections.Generic.Dictionary`2<VisualsFormatType,DeckPickerTrayDisplay+VisualFormatTypeConfig> # injected into the Classic tray setup patch
+row F DeckPickerTrayDisplay m_inHeroPicker System.Boolean # Harmony-injected into NativeClassicFormatUi.PrepareFormatPicker
+row F DeckPickerTrayDisplay m_visualsFormatType VisualsFormatType # Harmony-injected into NativeClassicFormatUi.OpenCollectionClassicSlot and RestoreCollectionFormat
+row F HeroPickerButton m_heroClassIcon UnityEngine.GameObject # Harmony-injected into NativeClassicFormatUi.ClassicHeroIcon
+row F SwitchFormatButton m_buttonRenderer UnityEngine.MeshRenderer # Harmony-injected into NativeClassicFormatUi.RestoreBadge and UpdateBadge
+row F SwitchFormatButton m_visualsFormatType VisualsFormatType # Harmony-injected into NativeClassicFormatUi.UpdateBadge
+site NativeClassicFormatUi.SetClassicPickerIcon | Method | (unknown type) # loads the installed Classic icon for the popup button
+site NativeClassicFormatUi.LoadMaterial | Enumerate | (unknown type) # selects the synchronous two-argument LoadMaterial overload
+site NativeClassicFormatUi.ClassicHeroIcon | Method | (unknown type) # AssetLoader.LoadMaterial for the native sepia class icon
+site NativeClassicFormatUi.UpdateBadge | Method | (unknown type) # loads the badge through the same Material loader
+site NativeShopTabIcons.LoadMaterial | Enumerate | (unknown type) # selects the synchronous two-argument AssetLoader.LoadMaterial overload for Shop tab format icons
+# CardArt.Tick
+site CardArt.Tick | Property | (unknown type) # AssetHandle<T>.Asset, read by reflection on the handle CardDef's portrait getters return (the plugin does not reference Blizzard.T5.AssetManager); a miss turns the tracker's card art off for the session
+
+# ClientBridge.HumanChoicePresentation
+row F ChoiceCardMgr m_friendlyChoicesShown # BlockingDiagnostics.Get on a typed ChoiceCardMgr: whether the friendly choice cards are shown
+site ClientBridge.HumanChoicePresentation | Property | ChoiceCardMgr.m_friendlyChoicesShown (not on this type) # row above; a miss reads as shown
+
+# ClientBridge.Initialize
+row M PrefabInstanceLoadTracker InstantiatePrefab # GetMethods().Single(name == InstantiatePrefab && 5 parameters): board load hook; a miss leaves a failed board load unretried
+row M InactivePlayerKicker CheckInactivity System.Void() # #185: the idle kicker is patched at its own source; the pinned client's method is the parameterless instance void one, and Type.EmptyTypes alone pins no return type
+row E PackOpeningDirector NewHighlightsReadyImpl # mass pack opening page iterator, transpiled by NativeUIProbe.MassPageMoveNext
+row M CollectionDeck CountCardsByStatus # NativeUIProbe.Hook with a Nullable<FormatType> parameter list, spelled differently by the scanner
+row M CollectionDeck IsValidSlot # NativeUIProbe.Hook with a Nullable<FormatType> parameter list, spelled differently by the scanner
+row M GameSaveDataManager Request # NativeUIProbe.Hook with a List<GameSaveKeyId> and delegate parameter list, spelled differently by the scanner
+row M Network SetFavoritePet # NativeCosmetics.Hook with int, bool?, bool? parameters, spelled differently by the scanner
+row M Network SetFavoritePetVariant # NativeCosmetics.Hook with int, bool?, bool? parameters, spelled differently by the scanner
+site ClientBridge.Initialize | Enumerate | PrefabInstanceLoadTracker.(members chosen at run time) # rows above cover the board-load Single(...) lookup, the mass-page iterator reached through NativeUIProbe.MassPageMoveNext, and Hook calls whose generic parameter lists the scanner spells differently than the client
+site ClientBridge.Initialize | Method | CollectionDeck.CountCardsByStatus (not on this type) # rows above cover the board-load Single(...) lookup, the mass-page iterator reached through NativeUIProbe.MassPageMoveNext, and Hook calls whose generic parameter lists the scanner spells differently than the client
+site ClientBridge.Initialize | Method | CollectionDeck.IsValidSlot (not on this type) # rows above cover the board-load Single(...) lookup, the mass-page iterator reached through NativeUIProbe.MassPageMoveNext, and Hook calls whose generic parameter lists the scanner spells differently than the client
+site ClientBridge.Initialize | Method | GameSaveDataManager.Request (not on this type) # rows above cover the board-load Single(...) lookup, the mass-page iterator reached through NativeUIProbe.MassPageMoveNext, and Hook calls whose generic parameter lists the scanner spells differently than the client
+site ClientBridge.Initialize | Method | Network.SetFavoritePet (not on this type) # rows above cover the board-load Single(...) lookup, the mass-page iterator reached through NativeUIProbe.MassPageMoveNext, and Hook calls whose generic parameter lists the scanner spells differently than the client
+site ClientBridge.Initialize | Method | Network.SetFavoritePetVariant (not on this type) # rows above cover the board-load Single(...) lookup, the mass-page iterator reached through NativeUIProbe.MassPageMoveNext, and Hook calls whose generic parameter lists the scanner spells differently than the client
+site ClientBridge.Initialize | MoveNext | (unknown iterator) # rows above cover the board-load Single(...) lookup, the mass-page iterator reached through NativeUIProbe.MassPageMoveNext, and Hook calls whose generic parameter lists the scanner spells differently than the client
+site ClientBridge.Initialize | Patch | (target not known from the IL) # rows above cover the board-load Single(...) lookup, the mass-page iterator reached through NativeUIProbe.MassPageMoveNext, and Hook calls whose generic parameter lists the scanner spells differently than the client
+
+# ClientBridge.InstallAssemblePicker
+row M AlternateChoiceDisplayController ShouldUseAssembleDisplayOption System.Boolean(ChoiceCardMgr+ChoiceState,Entity) # the prefix writes a bool result; the reflected lookup pins only the parameters
+
+# ClientBridge.PatchAuraRemoval
+site ClientBridge.PatchAuraRemoval | Method | (unknown type) # engine reflection on SabberStoneCore (hash-pinned, not the client): Aura.RemoveInternal
+
+# ClientBridge.PatchCopyTask
+site ClientBridge.PatchCopyTask | Method | (unknown type) # engine reflection on SabberStoneCore (hash-pinned, not the client): SummonCopyTask and TransformCopyTask Process
+
+# ClientBridge.RetryBoardLoad
+row M PrefabInstanceLoadTracker InstantiatePrefab # GetMethods().Single(name == InstantiatePrefab && 5 parameters): board load hook; a miss leaves a failed board load unretried
+site ClientBridge.RetryBoardLoad | Enumerate | PrefabInstanceLoadTracker.(members chosen at run time) # InstantiatePrefab with 5 parameters, row above; board fallback
+
+# CopyTransportBridge.Begin
+site CopyTransportBridge.Begin | Property | (unknown type) # engine reflection on SabberStoneCore (hash-pinned, not the client)
+
+# FairBotState..cctor
+site FairBotState..cctor | Method | (unknown type) # engine reflection on SabberStoneCore (hash-pinned, not the client)
+
+# FireFxScene.Read
+
+# LaneMute.ResolveAudio
+site LaneMute.ResolveAudio | Property | (unknown type) # UnityEngine.AudioModule by name (not in references/game, so no row can be validated); lane-only mute tool that reports its own failure through ReportFailure
+
+# MatchRecorder..cctor
+site MatchRecorder..cctor | Method | (unknown type) # engine reflection on SabberStoneCore (hash-pinned, not the client)
+
+# NativeAchievementStep+<Values>d__99.MoveNext
+site NativeAchievementStep+<Values>d__99.MoveNext | Property | (unknown type) # diagnostic: only logs, a missing member degrades to null (achievement toast sound and render diagnostics, try/catch and null-safe)
+
+# NativeAchievementStep.CaptionReady
+site NativeAchievementStep.CaptionReady | Field | UnityEngine.Component.m_Hidden (not on this type) # diagnostic: only logs, a missing member degrades to null (achievement toast caption readiness, UberText is outside references/game)
+site NativeAchievementStep.CaptionReady | Property | UnityEngine.Component.Text (not on this type) # diagnostic: only logs, a missing member degrades to null (achievement toast caption readiness, UberText is outside references/game)
+site NativeAchievementStep.CaptionReady | Property | UnityEngine.Component.TextAlpha (not on this type) # diagnostic: only logs, a missing member degrades to null (achievement toast caption readiness, UberText is outside references/game)
+
+# NativeAchievementStep.CaptionRenderer
+site NativeAchievementStep.CaptionRenderer | Field | (unknown type) # diagnostic: only logs, a missing member degrades to null (achievement toast sound and render diagnostics, try/catch and null-safe)
+site NativeAchievementStep.CaptionRenderer | Field | UnityEngine.Component.m_UberTextRenderToTexture (not on this type) # diagnostic: only logs, a missing member degrades to null (achievement toast sound and render diagnostics, try/catch and null-safe)
+site NativeAchievementStep.CaptionRenderer | Field | UnityEngine.Component.m_UberTextRendering (not on this type) # diagnostic: only logs, a missing member degrades to null (achievement toast sound and render diagnostics, try/catch and null-safe)
+site NativeAchievementStep.CaptionRenderer | Method | (unknown type) # diagnostic: only logs, a missing member degrades to null (achievement toast sound and render diagnostics, try/catch and null-safe)
+site NativeAchievementStep.CaptionRenderer | Property | UnityEngine.Component.RenderToTexture (not on this type) # diagnostic: only logs, a missing member degrades to null (achievement toast sound and render diagnostics, try/catch and null-safe)
+
+# NativeAchievementStep.InspectOwnedSubtree
+site NativeAchievementStep.InspectOwnedSubtree | Field | (unknown type) # diagnostic: only logs, a missing member degrades to null (achievement toast sound and render diagnostics, try/catch and null-safe)
+site NativeAchievementStep.InspectOwnedSubtree | Field | UnityEngine.Component.m_spellStateMap (not on this type) # diagnostic: only logs, a missing member degrades to null (achievement toast sound and render diagnostics, try/catch and null-safe)
+site NativeAchievementStep.InspectOwnedSubtree | Property | (unknown type) # diagnostic: only logs, a missing member degrades to null (achievement toast sound and render diagnostics, try/catch and null-safe)
+site NativeAchievementStep.InspectOwnedSubtree | Property | UnityEngine.Component.ActiveStateName (not on this type) # diagnostic: only logs, a missing member degrades to null (achievement toast sound and render diagnostics, try/catch and null-safe)
+site NativeAchievementStep.InspectOwnedSubtree | Property | UnityEngine.Component.Fsm (not on this type) # diagnostic: only logs, a missing member degrades to null (achievement toast sound and render diagnostics, try/catch and null-safe)
+site NativeAchievementStep.InspectOwnedSubtree | Property | UnityEngine.Component.FsmName (not on this type) # diagnostic: only logs, a missing member degrades to null (achievement toast sound and render diagnostics, try/catch and null-safe)
+
+# NativeAchievementStep.InspectPlayMaker
+site NativeAchievementStep.InspectPlayMaker | Field | (unknown type) # diagnostic: only logs, a missing member degrades to null (achievement toast sound and render diagnostics, try/catch and null-safe)
+site NativeAchievementStep.InspectPlayMaker | Property | (unknown type) # diagnostic: only logs, a missing member degrades to null (achievement toast sound and render diagnostics, try/catch and null-safe)
+
+# NativeAchievementStep.ObserveSound
+site NativeAchievementStep.ObserveSound | Property | (unknown type) # diagnostic: only logs, a missing member degrades to null (achievement toast sound and render diagnostics, try/catch and null-safe)
+
+# NativeAchievementStep.SerializedAudioFields
+site NativeAchievementStep.SerializedAudioFields | Enumerate | (unknown type) # diagnostic: only logs, a missing member degrades to null (achievement toast sound and render diagnostics, try/catch and null-safe)
+
+# NativeAchievementStep.SerializedValue
+site NativeAchievementStep.SerializedValue | Property | (unknown type) # diagnostic: only logs, a missing member degrades to null (achievement toast sound and render diagnostics, try/catch and null-safe)
+
+# NativeAchievementStep.SoundArgument
+site NativeAchievementStep.SoundArgument | Property | (unknown type) # diagnostic: only logs, a missing member degrades to null (achievement toast sound and render diagnostics, try/catch and null-safe)
+
+# NativeAchievementToast.Initialize
+row M SpellStateAudioSource Play # achievement toast sound attribution, foreach over {Play, PlayNow}
+row M SpellStateAudioSource PlayNow # achievement toast sound attribution, foreach over {Play, PlayNow}
+row M Hearthstone.UI.PlaySoundClipStateAction Run # state sound attribution prefix/finalizer
+row M Hearthstone.UI.PlaySoundClipStateAction HandleReady # state sound attribution prefix/finalizer
+row M SoundManager Play # sound observer (4-parameter overload, AudioSource types are outside references/game)
+row M SoundManager PlayClip # sound observer
+row M SoundManager LoadAndPlayClip # sound observer: GetMethods().Single(name == LoadAndPlayClip && 2 parameters)
+site NativeAchievementToast.Initialize | Enumerate | SoundManager.(members chosen at run time) # rows above: foreach array of audio hooks and the SoundManager Single(...) lookup; the later sound ones are try-wrapped diagnostics
+site NativeAchievementToast.Initialize | Patch | (target not known from the IL) # rows above: foreach array of audio hooks and the SoundManager Single(...) lookup; the later sound ones are try-wrapped diagnostics
+
+# NativeAdventureShell.FallbackTexture
+site NativeAdventureShell.FallbackTexture | Property | (unknown type) # AssetHandle<Texture>.Asset returned by NativeClientApi.PortraitTexture (Blizzard.T5.AssetManager is outside references/game); cosmetic boss portrait fallback only
+
+# NativeAdventureShell.RefreshFixedHeroKillCounter
+site NativeAdventureShell.RefreshFixedHeroKillCounter | Property | (unknown type) # UberText.Text on DungeonCrawlBossKillCounter.m_runNotCompleteBossWinsHeader (UberText is outside references/game); fixed-hero kill counter label only
+
+# NativeArena.InstallLoadPatches
+site NativeArena.InstallLoadPatches | Patch | (target not known from the IL) # the generated E/M rows cover the four iterator and five startup methods selected from runtime tuples
+
+# NativeArena.InstallRetailGuards
+site NativeArena.InstallRetailGuards | Patch | (target not known from the IL) # the generated E/M rows cover four methods and two iterator MoveNext targets selected from the runtime array
+
+# NativeArena.Patch
+row M Box OnArenaButtonPressed # Arena prefix target selected through the shared Patch helper
+row M Hub HandleAreanaButtonPressed # Arena prefix target selected through the shared Patch helper
+row M Network SendArenaSessionRequest # Arena prefix target selected through the shared Patch helper
+row M Network RequestDraftChoicesAndContents # Arena prefix target selected through the shared Patch helper
+row M Network DraftBegin # Arena prefix target selected through the shared Patch helper
+row M Network MakeDraftChoice # Arena prefix target selected through the shared Patch helper
+row M Network DraftRetire # Arena prefix target selected through the shared Patch helper
+row M Network AckDraftRewards # Arena prefix target selected through the shared Patch helper
+row M Network DraftRequestDisablePremiums # Arena prefix target selected through the shared Patch helper
+row M Network RequestArenaRatingInfo # Arena prefix target selected through the shared Patch helper
+row M Network SaveArenaDeck # Arena prefix target selected through the shared Patch helper
+row M Network RedraftBegin # Arena prefix target selected through the shared Patch helper
+row M Network GetArenaSessionResponse # Arena prefix target selected through the shared Patch helper
+row M Network GetDraftChoicesAndContents # Arena prefix target selected through the shared Patch helper
+row M Network GetBeginDraft # Arena prefix target selected through the shared Patch helper
+row M Network GetDraftChosen # Arena prefix target selected through the shared Patch helper
+row M Network GetRetiredDraft # Arena prefix target selected through the shared Patch helper
+row M Network GetRewardsAckDraftID # Arena prefix target selected through the shared Patch helper
+row M Network GetDraftRemovePremiumsResponse # Arena prefix target selected through the shared Patch helper
+row M Network GetArenaRatingInfoResponse # Arena prefix target selected through the shared Patch helper
+row M Network GetSaveArenaDeckResponse # Arena prefix target selected through the shared Patch helper
+row M Network GetDraftError # Arena prefix target selected through the shared Patch helper
+row M ArenaLandingPageManager Awake # Arena prefix target selected through the shared Patch helper
+row M DraftDisplay Awake # Arena prefix target selected through the shared Patch helper
+row M DraftDisplay Unload # Detach the Arena scene listeners before the replacement Draft scene starts
+row M DraftDisplay OnNavigateBack System.Boolean() # Bound as a delegate for MOVETO_LANDING and handler removal
+row M ArenaLandingPageManager OnNavigateBack System.Boolean() # Bound as a delegate for landing handler removal
+row M DraftDisplay OnScenePreUnload System.Void(SceneMgr+Mode,PegasusScene,System.Object) # Bound as a delegate for listener removal
+row M ArenaLandingPageManager SpendTicket # Arena prefix target selected through the shared Patch helper
+row M ArenaLandingPageManager ToggleUndergroundState # Arena prefix target selected through the shared Patch helper
+row M ArenaLandingPageManager ShowArenaDisclaimer # Arena prefix target selected through the shared Patch helper
+row M ArenaLandingPageManager CheckForFTUXPopup # Arena prefix target selected through the shared Patch helper
+row M ArenaLandingPageManager UpdateArenaRatingValues # Arena prefix target selected through the shared Patch helper
+row M ArenaLandingPageManager StartMatchmaking # Arena prefix target selected through the shared Patch helper
+row M DraftManager FindGame # Arena prefix target selected through the shared Patch helper
+row M DraftDisplay PlayButtonPress # Arena prefix target selected through the shared Patch helper
+row M DraftDisplay OnEditDeckButtonReleased # Commit Underground edits before the native MIDRUN transition
+row F DraftDisplay m_deckCount System.Int32 # Preserve the native revert prompt for incomplete Arena edits
+row F DraftDisplay m_maxDeckCount System.Int32 # Preserve the native revert prompt for incomplete Arena edits
+row M DraftManager SetUndergroundState # Arena prefix target selected through the shared Patch helper
+row M DraftManager IsRedraftOnLossEnabled () # Offline Underground exposes redrafting after a loss
+row M DraftManager PromptToDisablePremium () # Keep the phone tray premium prompt out of Underground editing
+row F DraftManager m_baseUndergroundRedraftDeck CollectionDeck # Harmony-injected revert copy for the Underground editor
+row M DraftManager GetDraftPremium (System.String,System.Int32,System.Int32) # Arena prefix target selected through the shared Patch helper
+row M DraftManager HasAlreadySeenPhaseMessage # Arena prefix target selected through the shared Patch helper
+row M CollectionManager GetHeroPremium (TAG_CLASS) # Arena prefix target selected through the shared Patch helper
+row M DraftManager GetNumTicketsOwned # Arena prefix target selected through the shared Patch helper
+row M DraftManager GetMaxWins (System.Boolean) # Arena prefix targets the underground overload
+row M DraftManager GetMaxWins () # Arena prefix targets the normal overload
+row M DraftManager GetMaxLosses (System.Boolean) # Arena prefix targets the underground overload
+row M DraftManager GetMaxLosses () # Arena prefix targets the normal overload
+row M ArenaModeToggleButton DetermineStartingState # Arena prefix target selected through the shared Patch helper
+row F ArenaModeToggleButton m_undergroundUnlocked System.Boolean # Project the profile's Underground unlock into the native toggle
+row M BnetPresenceMgr SetGameFieldBlob # Arena prefix target selected through the shared Patch helper
+row M PresenceMgr SetStatus # Arena prefix target selected through the shared Patch helper
+row M PresenceMgr SetPrevStatus # Arena prefix target selected through the shared Patch helper
+row M AchieveManager IsReady # Arena prefix target selected through the shared Patch helper
+row M TavernTicketDisplay OpenTavernTicketProductPage # Arena prefix target selected through the shared Patch helper
+site NativeArena.Patch | Method | (unknown type) # rows above cover every owner and name passed to the shared runtime lookup
+
+# NativeArena.RoutineStep
+site NativeArena.RoutineStep | Field | (unknown type) # reads <>1__state on the four iterator instances covered by the E rows under InstallLoadPatches; E validates their generated MoveNext types
+
+# NativeBigCardWatchdog.Initialize
+row M HistoryManager PlayBigCardCounteredEffects # big-card counter watchdog patch target
+site NativeBigCardWatchdog.Initialize | Enumerate | HistoryManager.(members chosen at run time) # finds the lambda of PlayBigCardCounteredEffects by shape, because a patch can renumber it; a miss turns this watchdog off and blocks nothing
+row F HistoryManager m_currentBigCard # big-card counter watchdog binding
+row M Spell RemoveStateFinishedCallback # found by a loop over Spell.GetMethods(); signature checked at run time
+row M Actor GetSpell # big-card counter watchdog binding
+site NativeBigCardWatchdog.Initialize | Enumerate | Spell.(members chosen at run time) # rows above cover the loop over Spell.GetMethods(); callbackType.GetMethod(Invoke) is a delegate's own Invoke, not a client member. A miss silently disables the watchdog
+site NativeBigCardWatchdog.Initialize | Method | (unknown type) # rows above cover the loop over Spell.GetMethods(); callbackType.GetMethod(Invoke) is a delegate's own Invoke, not a client member. A miss silently disables the watchdog
+
+# NativeBigCardWatchdog.ResolveAdmissionBindings
+row M HistoryManager RunFinishedCallbackAndDestroyBigCard # ReflectionBindings table row (the scanner reads every table row as a field)
+row M HistoryManager CutoffBigCardTransformEffects # ReflectionBindings table row
+row F HistoryManager m_pendingBigCardEntry # ReflectionBindings table row
+row F HistoryManager+BigCardEntry m_finishedCallback # ReflectionBindings table row
+row F HistoryManager+BigCardEntry m_waitForSecretSpell # identifies the task whose Secret controller waits for this preview
+site NativeBigCardLoadRecovery.Initialize | Enumerate | AssetLoader.(members chosen at run time) # four-argument history prefab request and callback signature
+site NativeBigCardLoadRecovery.Initialize | Patch | (target not known from the IL) # AssetLoader.InstantiatePrefab and HistoryManager.BigCardLoadedCallback, checked by the pinned history load test
+site NativeBigCardLoadRecovery.Initialize | Field | (unknown type) # callback and Secret flag on the native load coroutine's BigCardEntry argument
+row F HistoryManager m_showingBigCard # ReflectionBindings table row
+site NativeBigCardWatchdog.ResolveAdmissionBindings | Field | HistoryManager.RunFinishedCallbackAndDestroyBigCard (not on this type) # the ReflectionBindings string table of the big-card watchdog, rows above; a miss disables the watchdog
+
+# NativeCardHistory.Spawn
+row M AssetLoader InstantiatePrefab # GetMethods().First(name == InstantiatePrefab && (AssetReference, enum) parameters): the card history's 40% card models; a miss turns the card history off for the session
+site NativeCardHistory.Spawn | Enumerate | (unknown type) # row above: the loader First(...); AssetReference op_Implicit is outside references/game
+site NativeCardHistory.Spawn | Method | (unknown type) # row above: the loader First(...); AssetReference op_Implicit is outside references/game
+
+# NativeCoopMode.Install
+site NativeCoopMode.Install | Enumerate | ResetGameSpellController.(members chosen at run time) # detects native swap cleanup and finds the reset effects coroutine by name prefix; a miss logs a warning and hot-seat swaps keep the client's audio pause, blocks nothing
+site NativeCoopMode.Install | Method | (unknown type) # MoveNext of that coroutine, same fallback
+
+# NativeCoopMode.RewindTemplate
+site NativeCoopMode.RewindTemplate | Enumerate | (unknown type) # AssetLoader.InstantiatePrefab(reference, options) chosen by shape, as PowerProcessor.CreateSpellController calls it; a miss logs a warning and hot-seat swaps keep their plain cover, blocks nothing
+site NativeCoopMode.RewindTemplate | Method | (unknown type) # AssetLoader.Get, InstantiatePrefab and the reference conversion, same fallback
+
+# NativeCosmeticCheck+<>c__DisplayClass28_0`1.<Asset>b__1
+
+# NativeCosmeticCheck+<Asset>d__28`1.MoveNext
+
+# NativeCosmeticCheck+<CheckPet>d__33.MoveNext
+
+
+# NativeClientApi only looks up the exact targets declared below.
+site NativeCrafting.Prefix | Method | (unknown type) # Network request blockers are specified by the names above
+site NativeCrafting.Initialize | Patch | (target not known from the IL) # CraftPriceMethod, CanCraftMethod and CraftEventMethod select the exact client signatures below
+site NativeUIProbe.InitializeDeckCopyRules | Patch | (target not known from the IL) # CanAddCardMethod selects the exact client signatures below
+row F CollectionCardVisual m_cardLock CollectionCardLock # Harmony injects the native lock plate for unowned Core tiles
+row M LocalOptions LoadAllLines System.Boolean(System.String[],System.Boolean&) # skip malformed entries before native per-line error logging
+site NativeHiddenEntries.Initialize | Patch | (target not known from the IL) # LuckyDrawRefreshMethods selects the exact refresh hooks below
+either M CollectionManager GetCard CollectibleCard(System.String,TAG_PREMIUM) | M CollectionManager GetCard CollectibleCard(System.String,TAG_PREMIUM,System.Int32) # 37.2 adds a premium variant parameter
+either M CollectionManager GetTrialCardCount System.Int32(System.String,TAG_PREMIUM) | M CollectionManager GetTrialCardCount System.Int32(System.String,TAG_PREMIUM,System.Int32) # 37.2 adds a premium variant parameter
+either M CollectionManager IsCardInCollection System.Boolean(System.String,TAG_PREMIUM) | M CollectionManager IsCardInCollection System.Boolean(System.String,TAG_PREMIUM,System.Int32) # 37.2 adds a premium variant parameter
+either M CollectionManager GetNumCopiesInCollection System.Int32(System.String,TAG_PREMIUM) | M CollectionManager GetNumCopiesInCollection System.Int32(System.String,TAG_PREMIUM,System.Int32) # 37.2 adds a premium variant parameter
+either M CollectionDeck CanCardBeAddedAsOwned System.Boolean(System.String,TAG_PREMIUM) | M CollectionDeck CanCardBeAddedAsOwned System.Boolean(System.String,TAG_PREMIUM,System.Int32) # 37.2 adds a premium variant parameter
+either M CollectionDeck CanAddCard System.Boolean(EntityDef,TAG_PREMIUM,DeckRule+RuleType[]) | M CollectionDeck CanAddCard System.Boolean(EntityDef,TAG_PREMIUM,System.Int32,DeckRule+RuleType[]) # 37.2 adds a premium variant parameter
+either M CollectionDeck AddCard System.Boolean(System.String,TAG_PREMIUM,System.Boolean,EntityDef,DeckRule+RuleType[]) | M CollectionDeck AddCard System.Boolean(System.String,TAG_PREMIUM,System.Int32,System.Boolean,EntityDef,DeckRule+RuleType[]) # 37.2 adds a premium variant parameter
+either M CollectionDeck InsertSlotWithCard CollectionDeckSlot(System.String,TAG_PREMIUM,System.Boolean,System.Int32) | M CollectionDeck InsertSlotWithCard CollectionDeckSlot(System.String,TAG_PREMIUM,System.Int32,System.Boolean,System.Int32) # 37.2 adds a premium variant parameter
+either M CollectionDeckSlot GetCount System.Int32(TAG_PREMIUM) | M CollectionDeckSlot GetCount System.Int32(TAG_PREMIUM,System.Int32) # 37.2 adds a premium variant parameter
+either M CollectionDeckSlot SetCount System.Void(System.Int32,TAG_PREMIUM) | M CollectionDeckSlot SetCount System.Void(System.Int32,TAG_PREMIUM,System.Int32) # 37.2 adds a premium variant parameter
+either M CraftingManager CanUpgradeCardToGolden CraftingManager+CanCraftCardResult(System.String,TAG_PREMIUM,EntityDef) | M CraftingManager CanUpgradeCardToGolden CraftingManager+CanCraftCardResult(System.String,TAG_PREMIUM,System.Int32,EntityDef) # 37.2 adds a premium variant parameter
+either M CraftingManager CanCraftCardRightNow CraftingManager+CanCraftCardResult(EntityDef,TAG_PREMIUM) | M CraftingManager CanCraftCardRightNow CraftingManager+CanCraftCardResult(EntityDef,TAG_PREMIUM,System.Int32) # 37.2 adds a premium variant parameter
+either M CraftingManager GetShownCardInfo System.Boolean(EntityDef&,TAG_PREMIUM&) | M CraftingManager GetShownCardInfo System.Boolean(EntityDef&,TAG_PREMIUM&,System.Int32&) # 37.2 adds a premium variant parameter
+either M CraftingUI IsCraftingEventForCardActive System.Boolean(System.String,TAG_PREMIUM,System.Boolean&) | M CraftingUI IsCraftingEventForCardActive System.Boolean(System.String,TAG_PREMIUM,System.Int32,System.Boolean&) # 37.2 adds a premium variant parameter
+either M RewardUtils InitializeRewardItemDataModel System.Boolean(Hearthstone.DataModels.RewardItemDataModel,TAG_RARITY,TAG_PREMIUM,System.String&) | M RewardUtils InitializeRewardItemDataModel System.Boolean(Hearthstone.DataModels.RewardItemDataModel,TAG_RARITY,TAG_PREMIUM,System.Int32,System.String&) # 37.2 adds a premium variant parameter
+either M CardDef GetPortraitTexturePath System.String(TAG_PREMIUM,System.Boolean,TAG_PREMIUM&) | M CardDef GetPortraitTexturePath System.String(TAG_PREMIUM,System.Int32,System.Boolean,TAG_PREMIUM&) # 37.2 adds a premium variant parameter
+either M CardDef GetPortraitMaterialPath System.String(TAG_PREMIUM) | M CardDef GetPortraitMaterialPath System.String(TAG_PREMIUM,System.Int32) # 37.2 adds a premium variant parameter
+either M CardDef GetPortraitTexture Blizzard.T5.AssetManager.AssetHandle`1<UnityEngine.Texture>(TAG_PREMIUM,System.Boolean,System.Boolean) | M CardDef GetPortraitTexture Blizzard.T5.AssetManager.AssetHandle`1<UnityEngine.Texture>(TAG_PREMIUM,System.Int32,System.Boolean,System.Boolean) # 37.2 adds a premium variant parameter
+either M CardDef GetPortraitMaterial Blizzard.T5.AssetManager.AssetHandle`1<UnityEngine.Material>(TAG_PREMIUM) | M CardDef GetPortraitMaterial Blizzard.T5.AssetManager.AssetHandle`1<UnityEngine.Material>(TAG_PREMIUM,System.Int32) # 37.2 adds a premium variant parameter
+either M CardDef GetDeckCardBarPortrait Blizzard.T5.AssetManager.AssetHandle`1<UnityEngine.Material>(TAG_PREMIUM) | M CardDef GetDeckCardBarPortrait Blizzard.T5.AssetManager.AssetHandle`1<UnityEngine.Material>(TAG_PREMIUM,System.Int32) # 37.2 adds a premium variant parameter
+either M CraftingManager GetCardValue NetCache+CardValue(System.String,TAG_PREMIUM,CardValueDbfRecord&) | M CraftingManager GetCardValue NetCache+CardValue(System.String,TAG_PREMIUM,System.Int32,CardValueDbfRecord&) # 37.2 adds a premium variant parameter
+either C CardRewardData .ctor System.Void(System.String,TAG_PREMIUM,System.Int32,System.Boolean) | C CardRewardData .ctor System.Void(System.String,TAG_PREMIUM,System.Int32,System.Boolean,System.Int32) # 37.2 adds a premium variant parameter
+either M Hearthstone.Store.ProductDataService SetProduct System.Boolean(Network+Bundle) | M Hearthstone.Store.ProductDataService UpdateServerProduct System.Boolean(Network+Bundle) # 37.2 renames the server-bundle updater
+either M Hearthstone.Store.ProductDataService get_ProductCatalog System.Collections.Generic.HashSet`1<System.Int64>() | M Hearthstone.Store.ProductDataService get_KnownPmtIds System.Collections.Generic.HashSet`1<System.Int64>() # 37.2 renames the product ID set
+either M Hearthstone.Store.ProductDataService ReconcileHearthstoneServerAndCommerceSdkProducts System.Collections.Generic.IList`1<Hearthstone.Store.ProductInfo>() | M Hearthstone.Store.ProductDataService RemoveInvalidProductInfos System.Void() # 37.2 replaces shop reconciliation
+either M LuckyDrawButton OnEnable System.Void() | M LuckyDrawButton RefreshData System.Boolean() # 37.2 refreshes its button through RefreshData
+either M LuckyDrawButton SetButtonEnabledAndVisible System.Void(System.Boolean) | M LuckyDrawButton RefreshData System.Boolean() # 37.2 refreshes its button through RefreshData
+
+# NativeCrafting.SetUiText
+site NativeCrafting.SetUiText | Property | (unknown type) # UberText.Text on CraftingUI.m_craftValue (a compiled row); UberText is outside references/game; a miss throws in the token craft cost label (#74)
+
+# NativeCrafting.UiText
+site NativeCrafting.UiText | Property | (unknown type) # UberText.Text on CraftingUI.m_craftValue/m_disenchantValue (compiled rows); UberText is outside references/game; a miss reads null and the cost label stays native
+
+# NativeFxTelemetry.InstallHooks
+row P Network+HistSubSpellStart SpellPrefabGUID # SubSpellInstance.SubSpellStartTask.FieldType.GetProperty; FX journal
+row P Network+HistSubSpellStart SourceEntityID # SubSpellInstance.SubSpellStartTask.FieldType.GetProperty; FX journal
+site NativeFxTelemetry.InstallHooks | Property | (unknown type) # FieldType.GetProperty on SubSpellStartTask (Network+HistSubSpellStart); a miss lands in failed[] and disables FX telemetry
+
+# NativeGuideCards.CancelQueued
+site NativeGuideCards.CancelQueued | Method | (unknown type) # reflection on DialogManager's BCL queue (Count, Dequeue, Enqueue); m_dialogRequests itself is a compiled lookup, so it is a row already
+site NativeGuideCards.CancelQueued | Property | (unknown type) # reflection on DialogManager's BCL queue (Count, Dequeue, Enqueue); m_dialogRequests itself is a compiled lookup, so it is a row already
+
+# NativeHelpUI.SetHelpWidth
+site NativeHelpUI.SetHelpWidth | Method | (unknown type) # UberText Width/UpdateNow on a runtime-typed text; UberText is outside references/game; help popup layout only, null-safe
+site NativeHelpUI.SetHelpWidth | Property | (unknown type) # UberText Width/UpdateNow on a runtime-typed text; UberText is outside references/game; help popup layout only, null-safe
+
+# NativeHelpUI.WidenHelpText
+site NativeHelpUI.WidenHelpText | Property | (unknown type) # UberText Width/UpdateNow on a runtime-typed text; UberText is outside references/game; help popup layout only, null-safe
+
+# NativeHeroSkinAudit+<>c__DisplayClass5_1.<Read>b__1
+
+# NativeHeroSkinAudit.Walk
+
+# NativeHiddenEntries.Initialize
+row F BnetBar FriendButtonMesh # NativeHiddenEntries string table (hides retail UI); a miss only warns and leaves the retail control showing
+row F BnetBar SkipTutorialButton # NativeHiddenEntries string table (hides retail UI); a miss only warns and leaves the retail control showing
+row F BnetBar m_battlegroundsGuide # NativeHiddenEntries string table (hides retail UI); a miss only warns and leaves the retail control showing
+row F BnetBar m_currencyFrames # NativeHiddenEntries string table (hides retail UI); a miss only warns and leaves the retail control showing
+row F BnetBar m_friendButton # NativeHiddenEntries string table (hides retail UI); a miss only warns and leaves the retail control showing
+row F BnetBar m_tutorialSkipButton # NativeHiddenEntries string table (hides retail UI); a miss only warns and leaves the retail control showing
+row F BnetBar m_tutorialSkipPopup # NativeHiddenEntries string table (hides retail UI); a miss only warns and leaves the retail control showing
+row F Box m_BattleGroundsButton # NativeHiddenEntries string table (hides retail UI); a miss only warns and leaves the retail control showing
+row F Box m_GameModesButton # NativeHiddenEntries string table (hides retail UI); a miss only warns and leaves the retail control showing
+row F Box m_QuestLogButton # NativeHiddenEntries string table (hides retail UI); a miss only warns and leaves the retail control showing
+row F Box m_StoreButton # NativeHiddenEntries string table (hides retail UI); a miss only warns and leaves the retail control showing
+row F Box m_journalButtonWidget # NativeHiddenEntries string table (hides retail UI); a miss only warns and leaves the retail control showing
+row F Box m_luckyDrawButtonController # NativeHiddenEntries string table (hides retail UI); a miss only warns and leaves the retail control showing
+row F Box m_newPlayerModeBanner # NativeHiddenEntries string table (hides retail UI); a miss only warns and leaves the retail control showing
+row F Box m_prtbButtonWidget # NativeHiddenEntries string table (hides retail UI); a miss only warns and leaves the retail control showing
+row F Box m_ribbonButtons # NativeHiddenEntries string table (hides retail UI); a miss only warns and leaves the retail control showing
+row F Box m_setRotationButton # NativeHiddenEntries string table (hides retail UI); a miss only warns and leaves the retail control showing
+row F Box m_setRotationDisk # NativeHiddenEntries string table (hides retail UI); a miss only warns and leaves the retail control showing
+row F Box m_spjEntryButton # NativeHiddenEntries string table (hides retail UI); a miss only warns and leaves the retail control showing
+row F Box m_tutorialPreview # NativeHiddenEntries string table (hides retail UI); a miss only warns and leaves the retail control showing
+row F BoxProductBanner m_boxProductBannerWidgetInstance # NativeHiddenEntries string table (hides retail UI); a miss only warns and leaves the retail control showing
+row F DeckPickerTrayDisplay m_replayableTutorial # NativeHiddenEntries string table (hides retail UI); a miss only warns and leaves the retail control showing
+row F GameMenu m_concedeButton # NativeHiddenEntries string table (hides retail UI); a miss only warns and leaves the retail control showing
+row F GameMenu m_downloadManagerButton # NativeHiddenEntries string table (hides retail UI); a miss only warns and leaves the retail control showing
+row F GameMenu m_endGameButton # NativeHiddenEntries string table (hides retail UI); a miss only warns and leaves the retail control showing
+row F GameMenu m_leaveButton # NativeHiddenEntries string table (hides retail UI); a miss only warns and leaves the retail control showing
+row F GameMenu m_loginButton # NativeHiddenEntries string table (hides retail UI); a miss only warns and leaves the retail control showing
+row F GameMenu m_restartButton # NativeHiddenEntries string table (hides retail UI); a miss only warns and leaves the retail control showing
+row F GameMenu m_signUpButton # NativeHiddenEntries string table (hides retail UI); a miss only warns and leaves the retail control showing
+row F GameMenu m_skipNprButton # NativeHiddenEntries string table (hides retail UI); a miss only warns and leaves the retail control showing
+row F GameMenu m_skipTutorial # NativeHiddenEntries string table (hides retail UI); a miss only warns and leaves the retail control showing
+row F GameMenu m_switchAccountButton # NativeHiddenEntries string table (hides retail UI); a miss only warns and leaves the retail control showing
+row F OptionsMenu m_languageGroup # NativeHiddenEntries string table (hides retail UI); a miss only warns and leaves the retail control showing
+row F OptionsMenu m_miscellaneousButton # NativeHiddenEntries string table (hides retail UI); a miss only warns and leaves the retail control showing
+row F OptionsMenu m_privacyButton # NativeHiddenEntries string table (hides retail UI); a miss only warns and leaves the retail control showing
+row F OptionsMenu m_spectatorOpenJoinCheckbox # NativeHiddenEntries string table (hides retail UI); a miss only warns and leaves the retail control showing
+row F OptionsMenu m_switchAccountButton # NativeHiddenEntries string table (hides retail UI); a miss only warns and leaves the retail control showing
+row F RibbonButtonsUI m_prtbButtonWidget # NativeHiddenEntries string table (hides retail UI); a miss only warns and leaves the retail control showing
+row F RibbonButtonsUI m_prtbRibbon # NativeHiddenEntries string table (hides retail UI); a miss only warns and leaves the retail control showing
+row M BattlegroundsGuideButton OnTrayEvent # NativeHiddenEntries string table (hides retail UI); a miss only warns and leaves the retail control showing
+row M BattlegroundsGuideButton StartGuideTutorial # NativeHiddenEntries string table (hides retail UI); a miss only warns and leaves the retail control showing
+row M BnetBar OnFriendButtonReleased # NativeHiddenEntries string table (hides retail UI); a miss only warns and leaves the retail control showing
+row M BnetBar OnSkipTutorialButtonClicked # NativeHiddenEntries string table (hides retail UI); a miss only warns and leaves the retail control showing
+row M BnetBar Start # NativeHiddenEntries string table (hides retail UI); a miss only warns and leaves the retail control showing
+row M BnetBar Update # NativeHiddenEntries string table (hides retail UI); a miss only warns and leaves the retail control showing
+row M BnetBar UpdateLayout # NativeHiddenEntries string table (hides retail UI); a miss only warns and leaves the retail control showing
+row M Box EnableStoreButtonGO # NativeHiddenEntries string table (hides retail UI); a miss only warns and leaves the retail control showing
+row M Box FireButtonPressEvent # NativeHiddenEntries string table (hides retail UI); a miss only warns and leaves the retail control showing
+row M Box InitializeTutorialPreviewController # NativeHiddenEntries string table (hides retail UI); a miss only warns and leaves the retail control showing
+row M Box OnArenaButtonPressed # NativeHiddenEntries string table (hides retail UI); a miss only warns and leaves the retail control showing
+row M Box OnBattleGroundsButtonPressed # NativeHiddenEntries string table (hides retail UI); a miss only warns and leaves the retail control showing
+row M Box OnLuckyDrawButtonPressed # NativeHiddenEntries string table (hides retail UI); a miss only warns and leaves the retail control showing
+row M Box OnModesButtonPressed # NativeHiddenEntries string table (hides retail UI); a miss only warns and leaves the retail control showing
+row M Box OnPRTBButtonPressed # NativeHiddenEntries string table (hides retail UI); a miss only warns and leaves the retail control showing
+row M Box OnSetRotationButtonPressed # NativeHiddenEntries string table (hides retail UI); a miss only warns and leaves the retail control showing
+row M Box OnStoreButtonReleased # NativeHiddenEntries string table (hides retail UI); a miss only warns and leaves the retail control showing
+row M Box OnTavernBrawlButtonPressed # NativeHiddenEntries string table (hides retail UI); a miss only warns and leaves the retail control showing
+row M Box PlayBattlegroundsMode # NativeHiddenEntries string table (hides retail UI); a miss only warns and leaves the retail control showing
+row M Box ShowBattlegroundsPreviewVideo # NativeHiddenEntries string table (hides retail UI); a miss only warns and leaves the retail control showing
+row M Box ShowGameModesButton # NativeHiddenEntries string table (hides retail UI); a miss only warns and leaves the retail control showing
+row M Box ShowTraditionalPreviewVideo # NativeHiddenEntries string table (hides retail UI); a miss only warns and leaves the retail control showing
+row M Box Start # NativeHiddenEntries string table (hides retail UI); a miss only warns and leaves the retail control showing
+row M Box StartBattlegroundsTutorial # NativeHiddenEntries string table (hides retail UI); a miss only warns and leaves the retail control showing
+row M Box StartTraditionalTutorial # NativeHiddenEntries string table (hides retail UI); a miss only warns and leaves the retail control showing
+row M Box UpdateBoxButtons # NativeHiddenEntries string table (hides retail UI); a miss only warns and leaves the retail control showing
+row M Box UpdateNonBoxUIEvents # NativeHiddenEntries string table (hides retail UI); a miss only warns and leaves the retail control showing
+row M Box UpdateRibbonUI # NativeHiddenEntries string table (hides retail UI); a miss only warns and leaves the retail control showing
+row M Box UpdateState # NativeHiddenEntries string table (hides retail UI); a miss only warns and leaves the retail control showing
+row M Box UpdateUI # NativeHiddenEntries string table (hides retail UI); a miss only warns and leaves the retail control showing
+row M Box UpdateUIEvents # NativeHiddenEntries string table (hides retail UI); a miss only warns and leaves the retail control showing
+row M Box UpdateUIState # NativeHiddenEntries string table (hides retail UI); a miss only warns and leaves the retail control showing
+row M BoxProductBanner OnWidgetEvent # NativeHiddenEntries string table (hides retail UI); a miss only warns and leaves the retail control showing
+row M BoxProductBanner Start # NativeHiddenEntries string table (hides retail UI); a miss only warns and leaves the retail control showing
+row M BoxProductBanner UnfurlBanner # NativeHiddenEntries string table (hides retail UI); a miss only warns and leaves the retail control showing
+row M BoxProductBanner UnfurlPayload # NativeHiddenEntries string table (hides retail UI); a miss only warns and leaves the retail control showing
+row M CurrencyFrame AllowRecharge # NativeHiddenEntries string table (hides retail UI); a miss only warns and leaves the retail control showing
+row M CurrencyFrame Bind # NativeHiddenEntries string table (hides retail UI); a miss only warns and leaves the retail control showing
+row M CurrencyFrame OnAttemptRecharge # NativeHiddenEntries string table (hides retail UI); a miss only warns and leaves the retail control showing
+row M CurrencyFrame Show # NativeHiddenEntries string table (hides retail UI); a miss only warns and leaves the retail control showing
+row M DeckPickerTrayDisplay SetReplayableTutorialActive # NativeHiddenEntries string table (hides retail UI); a miss only warns and leaves the retail control showing
+row M GameMenu Awake # NativeHiddenEntries string table (hides retail UI); a miss only warns and leaves the retail control showing
+row M GameMenu ConcedeButtonPressed # NativeHiddenEntries string table (hides retail UI); a miss only warns and leaves the retail control showing
+row M GameMenu DownloadManagerPressed # NativeHiddenEntries string table (hides retail UI); a miss only warns and leaves the retail control showing
+row M GameMenu LayoutMenu # NativeHiddenEntries string table (hides retail UI); a miss only warns and leaves the retail control showing
+row M GameMenu LeaveButtonPressed # NativeHiddenEntries string table (hides retail UI); a miss only warns and leaves the retail control showing
+row M GameMenu LoginButtonPressed # NativeHiddenEntries string table (hides retail UI); a miss only warns and leaves the retail control showing
+row M GameMenu LogoutButtonPressed # NativeHiddenEntries string table (hides retail UI); a miss only warns and leaves the retail control showing
+row M GameMenu OnSignUpPressed # NativeHiddenEntries string table (hides retail UI); a miss only warns and leaves the retail control showing
+row M GameMenu OnSkipNprButtonReleased # NativeHiddenEntries string table (hides retail UI); a miss only warns and leaves the retail control showing
+row M GameMenu OnSkipTutorialButtonReleased # NativeHiddenEntries string table (hides retail UI); a miss only warns and leaves the retail control showing
+row M GameMenu RestartButtonPressed # NativeHiddenEntries string table (hides retail UI); a miss only warns and leaves the retail control showing
+row M GameMenu Show # NativeHiddenEntries string table (hides retail UI); a miss only warns and leaves the retail control showing
+row M GameMenu ShowLoginTooltipIfNeeded # NativeHiddenEntries string table (hides retail UI); a miss only warns and leaves the retail control showing
+row M GameUtils ReplayTraditionalTutorial # NativeHiddenEntries string table (hides retail UI); a miss only warns and leaves the retail control showing
+row M Hearthstone.Progression.JournalButton Awake # NativeHiddenEntries string table (hides retail UI); a miss only warns and leaves the retail control showing
+row M Hearthstone.Progression.JournalButton OnReady # NativeHiddenEntries string table (hides retail UI); a miss only warns and leaves the retail control showing
+row M Hearthstone.Progression.JournalButton ShowJournal # NativeHiddenEntries string table (hides retail UI); a miss only warns and leaves the retail control showing
+row M Hub HandleAreanaButtonPressed # NativeHiddenEntries string table (hides retail UI); a miss only warns and leaves the retail control showing
+row M Hub HandleBaconButtonPressed # NativeHiddenEntries string table (hides retail UI); a miss only warns and leaves the retail control showing
+row M Hub HandleGameModesButtonPressed # NativeHiddenEntries string table (hides retail UI); a miss only warns and leaves the retail control showing
+row M Hub OnBoxButtonPressed # NativeHiddenEntries string table (hides retail UI); a miss only warns and leaves the retail control showing
+row M LuckyDrawButton Awake # NativeHiddenEntries string table (hides retail UI); a miss only warns and leaves the retail control showing
+row M LuckyDrawButton ShowLuckyDraw # NativeHiddenEntries string table (hides retail UI); a miss only warns and leaves the retail control showing
+row M LuckyDrawButtonController Show # NativeHiddenEntries string table (hides retail UI); a miss only warns and leaves the retail control showing
+row M MiscellaneousMenu OnCreditsButtonReleased # NativeHiddenEntries string table (hides retail UI); a miss only warns and leaves the retail control showing
+row M MiscellaneousMenu OnRestorePurchasesButtonReleased # NativeHiddenEntries string table (hides retail UI); a miss only warns and leaves the retail control showing
+row M OptionsMenu Awake # NativeHiddenEntries string table (hides retail UI); a miss only warns and leaves the retail control showing
+row M OptionsMenu LoadMiscellaneousMenu # NativeHiddenEntries string table (hides retail UI); a miss only warns and leaves the retail control showing
+row M OptionsMenu LoadPrivacyMenu # NativeHiddenEntries string table (hides retail UI); a miss only warns and leaves the retail control showing
+row M OptionsMenu OnChangeLanguageConfirmationResponse # NativeHiddenEntries string table (hides retail UI); a miss only warns and leaves the retail control showing
+row M OptionsMenu OnMiscellaneousButtonReleased # NativeHiddenEntries string table (hides retail UI); a miss only warns and leaves the retail control showing
+row M OptionsMenu OnNewLanguage # NativeHiddenEntries string table (hides retail UI); a miss only warns and leaves the retail control showing
+row M OptionsMenu OnPrivacyButtonReleased # NativeHiddenEntries string table (hides retail UI); a miss only warns and leaves the retail control showing
+row M OptionsMenu OnSwitchAccountButtonReleased # NativeHiddenEntries string table (hides retail UI); a miss only warns and leaves the retail control showing
+row M OptionsMenu Show # NativeHiddenEntries string table (hides retail UI); a miss only warns and leaves the retail control showing
+row M OptionsMenu ToggleSpectatorOpenJoin # NativeHiddenEntries string table (hides retail UI); a miss only warns and leaves the retail control showing
+row M OptionsMenu UpdateOtherUI # NativeHiddenEntries string table (hides retail UI); a miss only warns and leaves the retail control showing
+row M OptionsMenu UpdateUI # NativeHiddenEntries string table (hides retail UI); a miss only warns and leaves the retail control showing
+row M PRTBButton GoToTavernBrawl # NativeHiddenEntries string table (hides retail UI); a miss only warns and leaves the retail control showing
+row M PRTBButton ShowInternal # NativeHiddenEntries string table (hides retail UI); a miss only warns and leaves the retail control showing
+row M PRTBButton Start # NativeHiddenEntries string table (hides retail UI); a miss only warns and leaves the retail control showing
+row M ReplayableTutorialPopup Awake # NativeHiddenEntries string table (hides retail UI); a miss only warns and leaves the retail control showing
+row M ReplayableTutorialPopup HandleEvent # NativeHiddenEntries string table (hides retail UI); a miss only warns and leaves the retail control showing
+row M SPJEntryButton Awake # NativeHiddenEntries string table (hides retail UI); a miss only warns and leaves the retail control showing
+row M SPJEntryButton ShowButton # NativeHiddenEntries string table (hides retail UI); a miss only warns and leaves the retail control showing
+row M SPJEntryButton ShowSpj # NativeHiddenEntries string table (hides retail UI); a miss only warns and leaves the retail control showing
+row M StoreButton OnEnable # NativeHiddenEntries string table (hides retail UI); a miss only warns and leaves the retail control showing
+row M StoreButton UpdateState # NativeHiddenEntries string table (hides retail UI); a miss only warns and leaves the retail control showing
+row M StoreManager StartGeneralTransaction # NativeHiddenEntries string table (hides retail UI); a miss only warns and leaves the retail control showing
+site NativeHiddenEntries.Initialize | Field | (unknown type) # rows below are the NativeHiddenEntries string tables (Targets field chains, Handlers, RefreshHooks, routes); generated from the source and validated here
+
+# NativeHiddenEntries.ResolveMethod
+site NativeHiddenEntries.ResolveMethod | Method | (unknown type) # same string tables as NativeHiddenEntries.Initialize
+
+# NativeHomeUI+<DrawerText>d__24.MoveNext
+site NativeHomeUI+<DrawerText>d__24.MoveNext | Property | (unknown type) # TMPro.TMP_Text and UnityEngine.TextMesh found by name in any loaded assembly (optional, not client types); Journal label scan, null-safe
+
+# NativeHomeUI.FitFanModesText
+site NativeHomeUI.FitFanModesText | Property | UnityEngine.Component.Width (not on this type) # UberText Width on a button label; UberText is outside references/game; home drawer label fit only
+
+# NativeNpcPresence.Request
+row M AssetLoader InstantiatePrefab # GetMethods().Single(name == InstantiatePrefab && 4 parameters): enemy emote handler load
+row M GameEntity EnemyEmoteHandlerDoneLoadingCallback # placement callback bound by name
+site NativeNpcPresence.Request | Enumerate | (unknown type) # rows above: the loader Single(...); AssetReference op_Implicit is outside references/game. A miss logs request-failed and the opponent has no emote handler
+site NativeNpcPresence.Request | Method | (unknown type) # rows above: the loader Single(...); AssetReference op_Implicit is outside references/game. A miss logs request-failed and the opponent has no emote handler
+
+# NativeOptionsPanels.Open
+site NativeOptionsPanels.Open | Method | (unknown type) # NativeRewardUI.LoadRaw lookups (row under ProfileFormKit.Request); a failure logs OPTIONS_PANEL unavailable and shows Options again
+
+# NativeProfileMenu.Header
+site NativeProfileMenu.Header | Property | (unknown type) # UberText.Text on ButtonListMenuDef.m_headerText (a compiled row); UberText is outside references/game; save-picker title text only
+
+# NativeRunModes.Install
+row M AdventureDungeonCrawlDisplay OnNavigateBack System.Boolean() # its prefix answers for it (ref bool __result), and the client's navigation drops a handler only when it answers true: the lookup by name alone pins no return type
+row M AdventureDungeonCrawlDisplay OnNavigateBackFromCurrentLoadoutState System.Boolean() # Bound as a static delegate to remove the loadout Back handler on teardown
+row M EndGameScreen ContinueEvents System.Boolean() # its prefix answers for it (ref bool __result): the lookup by name alone pins no return type
+
+# NativeResultsUI.BeforeAwake
+site NativeResultsUI.BeforeAwake | Property | (unknown type) # UberText.Text on EndGameScreen.m_continueText (UberText is outside references/game); the continue text is hidden anyway
+
+# NativeResultsUI.Initialize
+row M NetCache RegisterScreenEndOfGame # blocked while a local results screen is up (LocalResultsFlow.BlockNetCacheRequest)
+row M NetCache RequestNetCacheObject # blocked while a local results screen is up (LocalResultsFlow.BlockNetCacheRequest)
+row M NetCache NetCacheReload_Internal # blocked while a local results screen is up (LocalResultsFlow.BlockNetCacheRequest)
+site NativeResultsUI.Initialize | Enumerate | (unknown type) # rows above are the NetCache methods that are blocked; the loop also patches every Claim/Ack/Show/Request method of AchievementManager, RewardTrackManager, QuestManager and NetCache plus filtered FixedRewardsMgr methods with an observe-only prefix, a name filter with no fixed target list
+site NativeResultsUI.Initialize | Patch | (target not known from the IL) # rows above are the NetCache methods that are blocked; the loop also patches every Claim/Ack/Show/Request method of AchievementManager, RewardTrackManager, QuestManager and NetCache plus filtered FixedRewardsMgr methods with an observe-only prefix, a name filter with no fixed target list
+
+# NativeResultsUI.SendFsmEvent
+site NativeResultsUI.SendFsmEvent | Method | UnityEngine.MonoBehaviour.SendEvent (not on this type) # PlayMakerFSM.SendEvent by name, PlayMakerFSM is outside references/game so no row can be validated; sends Death to retire the two-scoop in the local results flow, GAMEPLAY-ADJACENT: reported
+
+# NativeResultsUI.StartRank
+site NativeResultsUI.StartRank | Method | (unknown type) # NativeRewardUI.LoadRaw lookups (rows under NativeRewardUI.LoadRaw)
+
+# NativeRewardUI.BeginAnimation
+row M AssetLoader LoadGameObject # GetMethods().Single(name == LoadGameObject && 5 parameters): reward and rank prefab load; a miss falls back to the saved-rewards popup
+site NativeRewardUI.BeginAnimation | Enumerate | (unknown type) # rows above: the loader Single(...); AssetReference op_Implicit and the callback delegate are outside references/game
+site NativeRewardUI.BeginAnimation | Method | (unknown type) # rows above: the loader Single(...); AssetReference op_Implicit and the callback delegate are outside references/game
+
+# NativeRewardUI.BoosterActorAvailable
+site NativeRewardUI.BoosterActorAvailable | Method | (unknown type) # invokes the asset availability check for native pack rewards
+row M AssetLoader IsRuntimeAssetVariantAvailable # GetMethods().Single(name == IsRuntimeAssetVariantAvailable && 2 parameters): decides whether a booster box actor can be shown
+site NativeRewardUI.BoosterActorAvailable | Enumerate | (unknown type) # row above: the loader Single(...) lookup
+
+# NativeRewardUI.CloneDone
+row M Spell ActivateState # extra Done/Rematch buttons play the BIRTH state; a miss only leaves the button without its show animation
+site NativeRewardUI.CloneDone | Enumerate | UnityEngine.Component.(members chosen at run time) # Spell.ActivateState reached through Component.GetType(); row above
+
+# NativeRewardUI.FitLabel
+site NativeRewardUI.FitLabel | Property | UnityEngine.Component.characterSize (not on this type) # TextMesh.characterSize on a button label (UnityEngine text module is outside references/game); label fit only
+
+# NativeRewardUI.LoadRaw
+row M AssetLoader LoadGameObject # GetMethods().Single(name == LoadGameObject && 5 parameters): reward and rank prefab load; a miss falls back to the saved-rewards popup
+site NativeRewardUI.LoadRaw | Enumerate | (unknown type) # rows above: the loader Single(...); AssetReference op_Implicit is outside references/game
+site NativeRewardUI.LoadRaw | Method | (unknown type) # rows above: the loader Single(...); AssetReference op_Implicit is outside references/game
+
+# NativeShop.Hook
+site NativeShop.Hook | Patch | (target not known from the IL) # covered by the NativeShop ReflectionBindings row table, which the scanner reads (ShopRows)
+
+# NativeShop.ResolveBinding
+site NativeShop.ResolveBinding | Ctor | (unknown type) # covered by the NativeShop ReflectionBindings row table, which the scanner reads (ShopRows)
+
+# NativeShopTileArt.Neutral
+site NativeShopTileArt.Neutral | Property | UnityEngine.Sprite.textureRect (not on this type) # Sprite.textureRect is missing from the pinned reference stubs but exists at runtime; the code falls back to Sprite.rect; shop tab icon only
+
+# NativeShopTileArt.StartLoad
+row M AssetLoader LoadAsset # GetMethods().Where(name == LoadAsset).First(...): shop board art, async and sync overloads
+site NativeShopTileArt.StartLoad | Enumerate | AssetLoader.(members chosen at run time) # row above; AssetReference, AssetHandle and the callback delegate are outside references/game; a failure falls back to the stock art
+
+# NativeShopTileArt.Step
+site NativeShopTileArt.Step | Property | (unknown type) # AssetHandle.Asset by name (AssetHandle is outside references/game); shop tile art, a failure falls back to the stock art
+
+# NativeShopTilePrices.PopupMethod
+site NativeShopTilePrices.PopupMethod | Enumerate | (unknown type) # IPopupRoot interface methods found by name on the section's runtime type (CleanupPopupRendering and its pair); shop recipe tile price copies, errors logged once
+
+# NativeSpellWatchdog+<>c.<UpdateGeneral>b__39_5
+site NativeSpellWatchdog+<>c.<UpdateGeneral>b__39_5 | Field | (unknown type) # stall watchdog, gameplay recovery: BlockingDiagnostics.Get reads on Spell, AttackSpellController, SpellController subclasses, PowerTaskList and ZoneChangeList (rows under NativeSpellWatchdog.Recover and .UpdateGeneral). A miss makes the watchdog observe-only or fail its recovery, never crash
+site NativeSpellWatchdog+<>c.<UpdateGeneral>b__39_5 | Property | (unknown type) # stall watchdog, gameplay recovery: BlockingDiagnostics.Get reads on Spell, AttackSpellController, SpellController subclasses, PowerTaskList and ZoneChangeList (rows under NativeSpellWatchdog.Recover and .UpdateGeneral). A miss makes the watchdog observe-only or fail its recovery, never crash
+
+# NativeSpellWatchdog.AfterAttackLaunched
+site NativeSpellWatchdog.AfterAttackLaunched | Field | (unknown type) # stall watchdog, gameplay recovery: BlockingDiagnostics.Get reads on Spell, AttackSpellController, SpellController subclasses, PowerTaskList and ZoneChangeList (rows under NativeSpellWatchdog.Recover and .UpdateGeneral). A miss makes the watchdog observe-only or fail its recovery, never crash
+site NativeSpellWatchdog.AfterAttackLaunched | Property | (unknown type) # stall watchdog, gameplay recovery: BlockingDiagnostics.Get reads on Spell, AttackSpellController, SpellController subclasses, PowerTaskList and ZoneChangeList (rows under NativeSpellWatchdog.Recover and .UpdateGeneral). A miss makes the watchdog observe-only or fail its recovery, never crash
+site NativeSpellWatchdog.AfterAttackLaunched | Property | AttackSpellController.m_attackType (not on this type) # stall watchdog, gameplay recovery: BlockingDiagnostics.Get reads on Spell, AttackSpellController, SpellController subclasses, PowerTaskList and ZoneChangeList (rows under NativeSpellWatchdog.Recover and .UpdateGeneral). A miss makes the watchdog observe-only or fail its recovery, never crash
+site NativeSpellWatchdog.AfterAttackLaunched | Property | AttackSpellController.m_sourceAttackSpell (not on this type) # stall watchdog, gameplay recovery: BlockingDiagnostics.Get reads on Spell, AttackSpellController, SpellController subclasses, PowerTaskList and ZoneChangeList (rows under NativeSpellWatchdog.Recover and .UpdateGeneral). A miss makes the watchdog observe-only or fail its recovery, never crash
+
+# NativeSpellWatchdog.AnimationProgress
+site NativeSpellWatchdog.AnimationProgress | Field | (unknown type) # diagnostic: only logs, a missing member degrades to null (stall report and progress signature: PlayMakerFSM, Animator and PlayableDirector are outside references/game)
+site NativeSpellWatchdog.AnimationProgress | Field | UnityEngine.Component.isActiveAndEnabled (not on this type) # diagnostic: only logs, a missing member degrades to null (stall report and progress signature: PlayMakerFSM, Animator and PlayableDirector are outside references/game)
+site NativeSpellWatchdog.AnimationProgress | Field | UnityEngine.Component.layerCount (not on this type) # diagnostic: only logs, a missing member degrades to null (stall report and progress signature: PlayMakerFSM, Animator and PlayableDirector are outside references/game)
+site NativeSpellWatchdog.AnimationProgress | Field | UnityEngine.Component.time (not on this type) # diagnostic: only logs, a missing member degrades to null (stall report and progress signature: PlayMakerFSM, Animator and PlayableDirector are outside references/game)
+site NativeSpellWatchdog.AnimationProgress | Method | UnityEngine.Component.GetCurrentAnimatorStateInfo (not on this type) # diagnostic: only logs, a missing member degrades to null (stall report and progress signature: PlayMakerFSM, Animator and PlayableDirector are outside references/game)
+site NativeSpellWatchdog.AnimationProgress | Property | (unknown type) # diagnostic: only logs, a missing member degrades to null (stall report and progress signature: PlayMakerFSM, Animator and PlayableDirector are outside references/game)
+site NativeSpellWatchdog.AnimationProgress | Property | UnityEngine.Component.isActiveAndEnabled (not on this type) # diagnostic: only logs, a missing member degrades to null (stall report and progress signature: PlayMakerFSM, Animator and PlayableDirector are outside references/game)
+site NativeSpellWatchdog.AnimationProgress | Property | UnityEngine.Component.layerCount (not on this type) # diagnostic: only logs, a missing member degrades to null (stall report and progress signature: PlayMakerFSM, Animator and PlayableDirector are outside references/game)
+site NativeSpellWatchdog.AnimationProgress | Property | UnityEngine.Component.time (not on this type) # diagnostic: only logs, a missing member degrades to null (stall report and progress signature: PlayMakerFSM, Animator and PlayableDirector are outside references/game)
+
+# NativeSpellWatchdog.Detail
+site NativeSpellWatchdog.Detail | Field | (unknown type) # diagnostic: only logs, a missing member degrades to null (stall report and progress signature: PlayMakerFSM, Animator and PlayableDirector are outside references/game)
+site NativeSpellWatchdog.Detail | Property | (unknown type) # diagnostic: only logs, a missing member degrades to null (stall report and progress signature: PlayMakerFSM, Animator and PlayableDirector are outside references/game)
+
+# NativeSpellWatchdog.Recover
+row F Spell m_stateFinishedListeners # NativeSpellWatchdog.Recover strips this listener list; a miss throws MissingFieldException and recovery fails
+row F Spell m_finishedListeners # NativeSpellWatchdog.Recover strips this listener list; a miss throws MissingFieldException and recovery fails
+row F Spell m_stateStartedListeners # NativeSpellWatchdog.Recover strips this listener list; a miss throws MissingFieldException and recovery fails
+row F Spell m_spellEventListeners # NativeSpellWatchdog.Recover strips this listener list; a miss throws MissingFieldException and recovery fails
+row F Spell m_spellReleasedListeners # NativeSpellWatchdog.Recover strips this listener list; a miss throws MissingFieldException and recovery fails
+row F AttackSpellController m_sourceAttackSpell # stall watchdog: the attack spell of a stuck controller
+row F AttackSpellController m_attackType # stall watchdog report
+row F Spell m_activeStateType # stall watchdog: is the spell idle
+row F Spell m_fsm # stall watchdog report
+row F PowerTaskList m_pendingTasks # stall watchdog progress signature
+row F PowerTaskList m_zoneChangeList # stall watchdog: cards in the stuck zone change
+row F ZoneChangeList m_dirtyZones # stall watchdog: re-issue lost layout
+row F EventListener`1 m_callback # stall watchdog: listener callbacks owned by the stuck controller
+site NativeSpellWatchdog.Recover | Field | (unknown type) # stall watchdog, gameplay recovery: BlockingDiagnostics.Get reads on Spell, AttackSpellController, SpellController subclasses, PowerTaskList and ZoneChangeList (rows under NativeSpellWatchdog.Recover and .UpdateGeneral). A miss makes the watchdog observe-only or fail its recovery, never crash
+site NativeSpellWatchdog.Recover | Property | (unknown type) # stall watchdog, gameplay recovery: BlockingDiagnostics.Get reads on Spell, AttackSpellController, SpellController subclasses, PowerTaskList and ZoneChangeList (rows under NativeSpellWatchdog.Recover and .UpdateGeneral). A miss makes the watchdog observe-only or fail its recovery, never crash
+
+# NativeSpellWatchdog.Update
+site NativeSpellWatchdog.Update | Field | (unknown type) # stall watchdog, gameplay recovery: BlockingDiagnostics.Get reads on Spell, AttackSpellController, SpellController subclasses, PowerTaskList and ZoneChangeList (rows under NativeSpellWatchdog.Recover and .UpdateGeneral). A miss makes the watchdog observe-only or fail its recovery, never crash
+site NativeSpellWatchdog.Update | Field | SpellController.m_attackType (not on this type) # stall watchdog, gameplay recovery: BlockingDiagnostics.Get reads on Spell, AttackSpellController, SpellController subclasses, PowerTaskList and ZoneChangeList (rows under NativeSpellWatchdog.Recover and .UpdateGeneral). A miss makes the watchdog observe-only or fail its recovery, never crash
+site NativeSpellWatchdog.Update | Property | (unknown type) # stall watchdog, gameplay recovery: BlockingDiagnostics.Get reads on Spell, AttackSpellController, SpellController subclasses, PowerTaskList and ZoneChangeList (rows under NativeSpellWatchdog.Recover and .UpdateGeneral). A miss makes the watchdog observe-only or fail its recovery, never crash
+site NativeSpellWatchdog.Update | Property | SpellController.m_attackType (not on this type) # stall watchdog, gameplay recovery: BlockingDiagnostics.Get reads on Spell, AttackSpellController, SpellController subclasses, PowerTaskList and ZoneChangeList (rows under NativeSpellWatchdog.Recover and .UpdateGeneral). A miss makes the watchdog observe-only or fail its recovery, never crash
+
+# NativeSpellWatchdog.UpdateGeneral
+row F Spell m_stateFinishedListeners # NativeSpellWatchdog.Recover strips this listener list; a miss throws MissingFieldException and recovery fails
+row F Spell m_finishedListeners # NativeSpellWatchdog.Recover strips this listener list; a miss throws MissingFieldException and recovery fails
+row F Spell m_stateStartedListeners # NativeSpellWatchdog.Recover strips this listener list; a miss throws MissingFieldException and recovery fails
+row F Spell m_spellEventListeners # NativeSpellWatchdog.Recover strips this listener list; a miss throws MissingFieldException and recovery fails
+row F Spell m_spellReleasedListeners # NativeSpellWatchdog.Recover strips this listener list; a miss throws MissingFieldException and recovery fails
+row F AttackSpellController m_sourceAttackSpell # stall watchdog: the attack spell of a stuck controller
+row F AttackSpellController m_attackType # stall watchdog report
+row F Spell m_activeStateType # stall watchdog: is the spell idle
+row F Spell m_fsm # stall watchdog report
+row F PowerTaskList m_pendingTasks # stall watchdog progress signature
+row F PowerTaskList m_zoneChangeList # stall watchdog: cards in the stuck zone change
+row F ZoneChangeList m_dirtyZones # stall watchdog: re-issue lost layout
+row F EventListener`1 m_callback # stall watchdog: listener callbacks owned by the stuck controller
+site NativeSpellWatchdog.UpdateGeneral | Field | (unknown type) # stall watchdog, gameplay recovery: BlockingDiagnostics.Get reads on Spell, AttackSpellController, SpellController subclasses, PowerTaskList and ZoneChangeList (rows under NativeSpellWatchdog.Recover and .UpdateGeneral). A miss makes the watchdog observe-only or fail its recovery, never crash
+site NativeSpellWatchdog.UpdateGeneral | Field | SpellController.m_sourceAttackSpell (not on this type) # stall watchdog, gameplay recovery: BlockingDiagnostics.Get reads on Spell, AttackSpellController, SpellController subclasses, PowerTaskList and ZoneChangeList (rows under NativeSpellWatchdog.Recover and .UpdateGeneral). A miss makes the watchdog observe-only or fail its recovery, never crash
+site NativeSpellWatchdog.UpdateGeneral | Property | (unknown type) # stall watchdog, gameplay recovery: BlockingDiagnostics.Get reads on Spell, AttackSpellController, SpellController subclasses, PowerTaskList and ZoneChangeList (rows under NativeSpellWatchdog.Recover and .UpdateGeneral). A miss makes the watchdog observe-only or fail its recovery, never crash
+site NativeSpellWatchdog.UpdateGeneral | Property | PowerTaskList.m_pendingTasks (not on this type) # stall watchdog, gameplay recovery: BlockingDiagnostics.Get reads on Spell, AttackSpellController, SpellController subclasses, PowerTaskList and ZoneChangeList (rows under NativeSpellWatchdog.Recover and .UpdateGeneral). A miss makes the watchdog observe-only or fail its recovery, never crash
+site NativeSpellWatchdog.UpdateGeneral | Property | PowerTaskList.m_zoneChangeList (not on this type) # stall watchdog, gameplay recovery: BlockingDiagnostics.Get reads on Spell, AttackSpellController, SpellController subclasses, PowerTaskList and ZoneChangeList (rows under NativeSpellWatchdog.Recover and .UpdateGeneral). A miss makes the watchdog observe-only or fail its recovery, never crash
+site NativeSpellWatchdog.UpdateGeneral | Property | Spell.m_activeStateType (not on this type) # stall watchdog, gameplay recovery: BlockingDiagnostics.Get reads on Spell, AttackSpellController, SpellController subclasses, PowerTaskList and ZoneChangeList (rows under NativeSpellWatchdog.Recover and .UpdateGeneral). A miss makes the watchdog observe-only or fail its recovery, never crash
+site NativeSpellWatchdog.UpdateGeneral | Property | Spell.m_fsm (not on this type) # stall watchdog, gameplay recovery: BlockingDiagnostics.Get reads on Spell, AttackSpellController, SpellController subclasses, PowerTaskList and ZoneChangeList (rows under NativeSpellWatchdog.Recover and .UpdateGeneral). A miss makes the watchdog observe-only or fail its recovery, never crash
+site NativeSpellWatchdog.UpdateGeneral | Property | SpellController.m_sourceAttackSpell (not on this type) # stall watchdog, gameplay recovery: BlockingDiagnostics.Get reads on Spell, AttackSpellController, SpellController subclasses, PowerTaskList and ZoneChangeList (rows under NativeSpellWatchdog.Recover and .UpdateGeneral). A miss makes the watchdog observe-only or fail its recovery, never crash
+
+# NativeTestControl.PowersText
+
+# NativeTestControl.ReadView
+row F GameState m_serverBlockingSpells # test-control view of the blocking spells (same field the stall watchdog reads)
+row F GameState m_serverBlockingSpellControllers # test-control view of the blocking controllers
+site ClientBridge.Update | Property | GameState.m_serverBlockingSpellControllers (not on this type) # stall diagnostics (BlockingDiagnostics): read-only, a miss degrades to no detail; rows above
+site ClientBridge.Update | Property | GameState.m_serverBlockingSpells (not on this type) # stall diagnostics (BlockingDiagnostics): read-only, a miss degrades to no detail; rows above
+
+# NativeTurnTimerOption.Initialize
+row M SoundManager Play # GetDeclaredMethods().Single(name == Play && 4 parameters): turn timer sound telemetry postfix
+site NativeTurnTimerOption.Initialize | Enumerate | SoundManager.(members chosen at run time) # row above: the Single(...) lookup
+site NativeTurnTimerOption.Initialize | Patch | (target not known from the IL) # row above: the Single(...) lookup
+
+# NativeUIProbe+<>c__DisplayClass240_0.<CurrentRecipeGuide>b__0
+row F DeckTemplatePicker m_currentSelectedDeck # recipe guide: which template is selected
+site NativeUIProbe+<>c__DisplayClass240_0.<CurrentRecipeGuide>b__0 | Field | (unknown type) # FindCurrentRecipeGuide reads the picker's selected template; recipe guide only
+
+# NativeUIProbe+<MassBoosterOpened>d__456.MoveNext
+row F PackOpeningDirector m_massPackOpeningHighlights # mass pack opening: the widgets must have loaded before the receipt is fed
+row F PackOpeningDirector m_massPackOpeningSummary # mass pack opening: the widgets must have loaded before the receipt is fed
+site NativeUIProbe+<MassBoosterOpened>d__456.MoveNext | Field | (unknown type) # director is a local typed PackOpeningDirector; rows above. A miss fails the pack opening closed
+
+# NativeUIProbe.InitializeCosmetics
+row M GameDbfIndex PostProcessDbfLoad_CardHero System.Void(Dbf`1<CardHeroDbfRecord>) # synthetic hero skins (Monster Hunt hunters, Hagatha, Elise) inject CARD_HERO rows on DBF load
+site NativeUIProbe.InitializeCosmetics | Method | GameDbfIndex.PostProcessDbfLoad_CardHero (not on this type) # generic Dbf<CardHeroDbfRecord> parameter not resolved by static IL scan; row above
+
+# NativeUIProbe.Batch
+row F NetCache+NetCacheBatchRequest m_requests # cache batch requests are made non-reloading while the probe is active
+row F NetCache+Request m_reload # each request of a batch is set non-reloading; a miss throws in the hook and fails the probe
+site NativeUIProbe.Batch | Field | (unknown type) # __0 is object here; it is the argument of NetCache.NetCacheMakeBatchRequest (row type above); request.GetType() is NetCache's request class (m_reload)
+site NativeUIProbe.Batch | Property | (unknown type) # __0 is object here; it is the argument of NetCache.NetCacheMakeBatchRequest (row type above); request.GetType() is NetCache's request class (m_reload)
+
+# NativeUIProbe.BeforeDone
+site NativeUIProbe.BeforeDone | Field | (unknown type) # reaches ValidateRevealedActors, rows under that site
+
+# NativeUIProbe.BeforeMassDone
+row F PackOpeningDirector m_massPackOpeningSummary # mass pack Done proof reads the summary
+row F MassPackOpeningSummary m_cards # mass pack Done proof compares the shown cards to the receipt
+row F MassPackOpeningSummary m_numPacksOpened # mass pack Done proof compares the pack count
+site NativeUIProbe.BeforeMassDone | Field | (unknown type) # summary is the director's field; rows above, plus ValidateRevealedActors rows. A miss fails the acknowledgement closed
+
+# NativeUIProbe.CreateLocalDraft
+row M CollectionManager OnDeckCreated # Required(typeof(CollectionManager), OnDeckCreated, {DeckHeader, int?}): local deck creation; the scanner spells the nullable differently
+site NativeUIProbe.CreateLocalDraft | Method | CollectionManager.OnDeckCreated (not on this type) # row above
+
+# NativeUIProbe.FeedMassBooster
+row F PackOpeningDirector m_massPackOpeningHighlights # mass pack opening feed check
+row F PackOpeningDirector m_massPackOpeningSummary # mass pack opening feed check
+site NativeUIProbe.FeedMassBooster | Field | (unknown type) # director is a local typed PackOpeningDirector; rows above
+
+# NativeUIProbe.FindCurrentRecipeGuide
+row F DeckTemplatePicker m_currentSelectedDeck # recipe guide: which template is selected
+site NativeUIProbe.FindCurrentRecipeGuide | Field | (unknown type) # the picker is a local typed DeckTemplatePicker; row above
+
+# NativeUIProbe.Hook
+row M Options GetBoolImpl # Hook with a byref parameter list the scanner cannot read
+row M UnopenedPack CanOpenPack # Hook with a byref parameter list the scanner cannot read
+site NativeUIProbe.Hook | Method | (unknown type) # rows above cover the Hook calls that pass MakeByRefType parameters; the other Hook calls are plain typeof and literal arguments
+
+# NativeUIProbe.Initialize
+row M EntityBase GetTag # GetMethods().Single(name == GetTag && 1 parameter of int or GAME_TAG): preview tag hooks
+row M NetCache OnNetCacheObjReceived # NativeUIProjection.ResolvePublisher: the one generic non-public publisher
+row E PackOpeningDirector NewHighlightsReadyImpl # mass pack opening page iterator
+row M CollectionManager FilterOutCardWithCoreOrWondersCounterparts System.Void(System.Collections.Generic.List`1<CollectibleCard>) # #184 Classic reprint merge: the scanner drops the type argument from the reflected List<CollectibleCard>
+site NativeUIProbe.Initialize | Enumerate | EntityBase.(members chosen at run time) # rows above: EntityBase GetTag Single(...), the NetCache publisher lookup and the mass-page iterator (MassPageMoveNext)
+site NativeUIProbe.Initialize | Enumerate | NetCache.(members chosen at run time) # rows above: EntityBase GetTag Single(...), the NetCache publisher lookup and the mass-page iterator (MassPageMoveNext)
+site NativeUIProbe.Initialize | Patch | (target not known from the IL) # rows above: EntityBase GetTag Single(...), the NetCache publisher lookup and the mass-page iterator (MassPageMoveNext)
+site NativeUIProbe.Initialize | Method | CollectionManager.FilterOutCardWithCoreOrWondersCounterparts (not on this type) # row above: the scanner cannot spell the closed generic the overload pin passes
+
+# NativeUIProbe.InitializeDeckLimits
+row M DeckTrayDeckListContent CreateTraySections # DeckLimitSites table: transpiler replaces the retail 27-deck literals
+row M DeckTrayDeckListContent RefreshTraySectionPositions # DeckLimitSites table: transpiler replaces the retail 27-deck literals
+row M DeckTrayDeckListContent GetLastUnusedTraySection # DeckLimitSites table: transpiler replaces the retail 27-deck literals
+row M DeckTrayDeckListContent GetLastUsedTraySection # DeckLimitSites table: transpiler replaces the retail 27-deck literals
+row M DeckTrayDeckListContent CanShowNewDeckButton # DeckLimitSites table: transpiler replaces the retail 27-deck literals
+row M CollectionDeckTray OnDeckCountUpdated # DeckLimitSites table: transpiler replaces the retail 27-deck literals
+row E DeckTrayDeckListContent DeleteDeckAnimation # DeckLimitSites table: iterator, MoveNext transpiled
+site NativeUIProbe.InitializeDeckLimits | Patch | (target not known from the IL) # the DeckLimitSites table, rows above (E is the iterator)
+
+# NativeUIProbe.Invoke
+row M CollectionManager OnAchievesLoaded # Invoke(obj, name): offline bootstrap finishes the achieves load
+row M GameSaveDataManager SaveSubkeyToLocalCache # Invoke(obj, name): local preference save
+row M DeckTemplatePicker SelectCustomDeckButton # Invoke(obj, name): recipe picker
+row M DeckTemplatePicker FireOnTemplateDeckChosenEvent # Invoke(obj, name): recipe picker opens the editor
+site NativeUIProbe.Invoke | Method | (unknown type) # Invoke(obj, name) callers: CollectionManager, GameSaveDataManager, DeckTemplatePicker; rows above
+
+# NativeUIProbe.OwnedDeleteConfirmation
+row F DialogManager m_currentDialog # local deck delete confirmation must find the open dialog
+row M CollectionDeckBoxVisual OnDeleteButtonConfirmationResponse # Required(owner.GetType(), ...): the owner is a CollectionDeckBoxVisual or a DeckOptionsMenu
+row M DeckOptionsMenu OnDeleteButtonConfirmationResponse # Required(owner.GetType(), ...): the owner is a CollectionDeckBoxVisual or a DeckOptionsMenu
+site NativeUIProbe.OwnedDeleteConfirmation | Method | (unknown type) # DialogManager.m_currentDialog and the two owner types, rows above
+
+# NativeUIProbe.Service
+row M NetCache Get # Service(name): the startup list of native services, each needs its static Get(); a miss times out as Missing native services
+row M LoginManager Get # Service(name): the startup list of native services, each needs its static Get(); a miss times out as Missing native services
+row M Options Get # Service(name): the startup list of native services, each needs its static Get(); a miss times out as Missing native services
+row M Box Get # Service(name): the startup list of native services, each needs its static Get(); a miss times out as Missing native services
+row M AssetLoader Get # Service(name): the startup list of native services, each needs its static Get(); a miss times out as Missing native services
+row M EventTimingManager Get # Service(name): the startup list of native services, each needs its static Get(); a miss times out as Missing native services
+row M CardBackManager Get # Service(name): the startup list of native services, each needs its static Get(); a miss times out as Missing native services
+row M CosmeticCoinManager Get # Service(name): the startup list of native services, each needs its static Get(); a miss times out as Missing native services
+row M GameSaveDataManager Get # Service(name): the startup list of native services, each needs its static Get(); a miss times out as Missing native services
+site NativeUIProbe.Service | Method | (unknown type) # the required-services list in the bootstrap (TrialCardManager goes through ServiceManager.Get<T>); rows above
+
+# NativeUIProbe.ValidateRevealedActors
+row F PackOpeningDirector m_massPackOpeningHiddenCards # pack reveal proof reads the revealed page actors
+row F PackOpeningDirector m_hiddenCards # pack reveal proof reads the revealed actors
+row F Game.PackOpening.HiddenCards m_cards # pack reveal proof reads the revealed actors
+site NativeUIProbe.ValidateRevealedActors | Field | (unknown type) # Field(director, conditional name) then Field(hidden, m_cards); rows above. A miss fails the pack acknowledgement closed
+
+# ProfileFormKit.Request
+row M AssetLoader LoadGameObject # GetMethods().Single(name == LoadGameObject && 5 parameters): reward and rank prefab load; a miss falls back to the saved-rewards popup
+site ProfileFormKit.Request | Method | (unknown type) # NativeRewardUI.LoadRaw lookups (row under NativeRewardUI.BeginAnimation); a failure leaves the picker on the native planks
+
+# Added after the review: closures and table rows the scanner now follows
+site NativeAchievementStep+<>c__DisplayClass96_0.<SerializedAudioFields>b__1 | Property | (unknown type) # diagnostic: only logs, a missing member degrades to null
+site NativeBigCardWatchdog.ResolveAdmissionBindings | Field | HistoryManager+BigCardEntry.RunFinishedCallbackAndDestroyBigCard (not on this type) # the row table's Method rows read as Field names on the other type; the real rows are listed above
+site NativeShop+<>c__DisplayClass267_1.<.cctor>b__7 | Field | (unknown type) # the lazy resolver of NativeShop.ReflectionBindings, whose rows the scanner reads directly
+site NativeShop+<>c__DisplayClass267_1.<.cctor>b__7 | Method | (unknown type) # the lazy resolver of NativeShop.ReflectionBindings, whose rows the scanner reads directly
+site NativeShop+<>c__DisplayClass267_1.<.cctor>b__7 | Property | (unknown type) # the lazy resolver of NativeShop.ReflectionBindings, whose rows the scanner reads directly
+site NativeUIProbe.BeforeMassRevealAll | Field | (unknown type) # reads the same PackOpeningDirector fields as MassPageCards, rowed under the pack reveal proof
+site NativeUIProbe.MassPageCards | Field | (unknown type) # m_massPackOpeningHiddenCards and HiddenCards.m_cards, rowed under the pack reveal proof
+site NativeBigCardWatchdog.ResolveAdmissionBindings | Field | HistoryManager+BigCardEntry.CutoffBigCardTransformEffects (not on this type) # the row table splits on row[0], and the scan reads both arms; the real field and method rows are listed under NativeBigCardWatchdog above
+site NativeBigCardWatchdog.ResolveAdmissionBindings | Field | HistoryManager+BigCardEntry.m_pendingBigCardEntry (not on this type) # the row table splits on row[0], and the scan reads both arms; the real field and method rows are listed under NativeBigCardWatchdog above
+site NativeBigCardWatchdog.ResolveAdmissionBindings | Field | HistoryManager+BigCardEntry.m_showingBigCard (not on this type) # the row table splits on row[0], and the scan reads both arms; the real field and method rows are listed under NativeBigCardWatchdog above
+site NativeBigCardWatchdog.ResolveAdmissionBindings | Field | HistoryManager.CutoffBigCardTransformEffects (not on this type) # the row table splits on row[0], and the scan reads both arms; the real field and method rows are listed under NativeBigCardWatchdog above
+site NativeBigCardWatchdog.ResolveAdmissionBindings | Field | HistoryManager.m_finishedCallback (not on this type) # the row table splits on row[0], and the scan reads both arms; the real field and method rows are listed under NativeBigCardWatchdog above
+site NativeBigCardWatchdog.ResolveBindings | Method | HistoryManager.m_finishedCallback (not on this type) # the row table splits on row[0], and the scan reads both arms; the real field and method rows are listed under NativeBigCardWatchdog above
+site NativeBigCardWatchdog.ResolveBindings | Method | HistoryManager.m_pendingBigCardEntry (not on this type) # the row table splits on row[0], and the scan reads both arms; the real field and method rows are listed under NativeBigCardWatchdog above
+site NativeBigCardWatchdog.ResolveBindings | Method | HistoryManager.m_showingBigCard (not on this type) # the row table splits on row[0], and the scan reads both arms; the real field and method rows are listed under NativeBigCardWatchdog above
+
+# NativeWeaponDurabilityGate.FindActorSpellMethod
+row M Actor GetSpell # reflected single-arg SpellType lookup for weapon damage spell preload
+row M Actor ActivateSpellBirthState # reflected single-arg SpellType lookup for weapon damage visual birth
+site NativeWeaponDurabilityGate.FindActorSpellMethod | Enumerate | Actor.(members chosen at run time) # resolves Actor.GetSpell and Actor.ActivateSpellBirthState without referencing Blizzard.T5.Game
+
+# Code that tolerates a missing target. It must not block players; each line goes stale if the code stops reading the client.
+skip NativeShopTilePrices.Mirror # cosmetic: copies price text style, and skips any field a client lacks (field != null)
+skip NativeCreationPortrait.Install # cosmetic: patches Actor.UpdatePortraitTexture only if it exists (self-adapting, ClientChecks.NoteSelfAdapting); a miss leaves the stock Creation art
+skip NativeCreationPortrait.PortraitOf # cosmetic: CardDef.GetPortraitTexture and AssetHandle.Asset (AssetHandle is outside references/game) are found by name, any failure is caught and leaves the stock art
+skip NativeCreationPortrait.MaterialOf # cosmetic: CardDef.GetPortraitMaterial and AssetHandle.Asset are found by name, any failure is caught and leaves the template's golden art
+skip NativeCreationPortrait.InstallTile # cosmetic: patches HistoryCard.LoadTile only if it exists, with fields found by name (self-adapting, ClientChecks.NoteSelfAdapting); a miss leaves the stock history tile
+
+
+# Shared adventure navigation and offline end screen
+row F AdventureConfig m_SelectedMission ScenarioDbId # read and cleared on adventure and difficulty changes
+row M AdventureLocationSelectBook PlayButtonRelease System.Void(UIEvent) # book Play resolves the selected mission
+row M AdventureUtils IsAnomalyModeAvailable System.Boolean(AdventureDbId,AdventureModeDbId,WingDbId) # applies to authored fixed twists
+row M AdventureUtils DisplayFirstChapterFreePopup System.Void(ChapterPageData,AdventureUtils+FirstChapterFreePopupCompleteCallback) # complete the local chapter popup once
+row M EndGameScreen ShouldMakeUtilRequests System.Boolean() # the offline run end screen completes locally

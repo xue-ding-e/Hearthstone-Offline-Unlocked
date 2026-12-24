@@ -1,0 +1,118 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="using:SoloStone"
+        x:Class="SoloStone.LauncherWindow"
+        Title="SoloStone"
+        Icon="avares://SoloStone/Assets/launcher.ico"
+        Width="520" SizeToContent="Height" MinHeight="340"
+        CanResize="False"
+        WindowStartupLocation="CenterScreen">
+  <DockPanel Margin="26,22,26,20">
+    <!-- Header -->
+    <DockPanel DockPanel.Dock="Top" Margin="0,0,0,14">
+      <Border x:Name="StatusPill" DockPanel.Dock="Right" VerticalAlignment="Center"
+              CornerRadius="12" Padding="10,4" Background="#2034C759">
+        <TextBlock x:Name="StatusPillText" Text="Ready" FontSize="11" FontWeight="SemiBold" Foreground="#34C759" />
+      </Border>
+      <StackPanel Spacing="2">
+        <TextBlock Text="SoloStone" FontSize="22" FontWeight="SemiBold" />
+        <TextBlock x:Name="VersionLine" Text="Offline Hearthstone" FontSize="12" Opacity="0.6" />
+      </StackPanel>
+    </DockPanel>
+
+    <TextBlock DockPanel.Dock="Bottom" Margin="0,10,0,0" FontSize="11" Opacity="0.8" TextWrapping="Wrap"
+               AutomationProperties.Name="{x:Static local:Texts.FreeNotice}">
+      <Run Text="{x:Static local:Texts.FreeNoticePrefix}" />
+      <InlineUIContainer BaselineAlignment="TextBottom">
+        <HyperlinkButton Content="{x:Static local:Texts.ProjectLinkText}" Click="OnOpenProject"
+                         Focusable="True" FontSize="11" Padding="0" />
+      </InlineUIContainer>
+      <Run Text="{x:Static local:Texts.FreeNoticeSuffix}" />
+    </TextBlock>
+
+    <!-- Bottom utility bar -->
+    <DockPanel DockPanel.Dock="Bottom" Margin="0,16,0,0">
+      <Button x:Name="UninstallButton" DockPanel.Dock="Right" Classes="subtle"
+              VerticalAlignment="Top" Content="Uninstall…" Click="OnUninstall" />
+      <WrapPanel Orientation="Horizontal">
+        <Button x:Name="OpenSavesButton" Classes="subtle" Content="Saves" Click="OnOpenSaves" IsEnabled="False" />
+        <Button Classes="subtle" Content="Logs" Click="OnOpenLogs" />
+        <Button x:Name="UpgradeClientButton" Classes="subtle" Content="Update client…" Click="OnOpenUpgrade" IsVisible="False" />
+        <Button x:Name="BackupSavesButton" Classes="subtle" Content="{x:Static local:Texts.BackUpSaves}" Click="OnBackupSaves" IsVisible="False" />
+        <Button x:Name="RestoreSavesButton" Classes="subtle" Content="{x:Static local:Texts.RestoreSaves}" Click="OnRestoreSaves" IsVisible="False" IsEnabled="False" />
+        <Button x:Name="RollbackButton" Classes="subtle" Content="Roll back" Click="OnRollback" IsVisible="False" />
+        <Button x:Name="DeleteBackupButton" Classes="subtle" Content="Delete backup" Click="OnDeleteBackup" IsVisible="False" />
+      </WrapPanel>
+    </DockPanel>
+
+    <!-- Main body -->
+    <StackPanel Spacing="12">
+      <Border Classes="card">
+        <StackPanel Spacing="6">
+          <TextBlock x:Name="HeadlineText" FontWeight="SemiBold" TextWrapping="Wrap" Text="Checking installation…" />
+          <TextBlock x:Name="DetailText" FontSize="12" Opacity="0.75" TextWrapping="Wrap" />
+          <StackPanel Orientation="Horizontal" Spacing="18" Margin="0,4,0,0">
+            <TextBlock x:Name="TestedLine" FontSize="12" Opacity="0.62" />
+            <TextBlock x:Name="YourLine" FontSize="12" Opacity="0.62" />
+          </StackPanel>
+          <CheckBox x:Name="WarningConfirm" IsVisible="False" Margin="0,6,0,0"
+                    Content="I understand. Play with this client anyway." IsCheckedChanged="OnWarningChanged" />
+        </StackPanel>
+      </Border>
+
+      <!-- Inline Update Client Copy panel -->
+      <Border x:Name="UpgradePanel" Classes="card" IsVisible="False">
+        <StackPanel Spacing="8">
+          <TextBlock Text="Update Hearthstone copy" FontWeight="SemiBold" FontSize="13" />
+          <TextBlock FontSize="12" Opacity="0.72" TextWrapping="Wrap"
+                     Text="Update Hearthstone in Battle.net, quit Battle.net, then choose your Hearthstone folder." />
+          <Grid ColumnDefinitions="*,Auto,Auto">
+            <TextBox x:Name="UpgradeSourceBox" Grid.Column="0" Watermark="/Applications/Hearthstone" TextChanged="OnUpgradeSourceChanged" />
+            <Button Grid.Column="1" Classes="secondary" Content="Browse…" Margin="8,0,0,0" Click="OnBrowseUpgrade" />
+            <Button x:Name="UpgradeCheckButton" Grid.Column="2" Classes="secondary" Content="Check" Margin="6,0,0,0" Click="OnCheckUpgrade" />
+          </Grid>
+          <TextBlock x:Name="UpgradeStatusText" FontSize="12" Opacity="0.82" TextWrapping="Wrap" />
+          <CheckBox x:Name="UpgradeWarningConfirm" IsVisible="False" FontSize="12"
+                    Content="I understand. Update to this client anyway." IsCheckedChanged="OnUpgradeWarningChanged" />
+          <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right">
+            <Button Classes="secondary" Content="Cancel" Click="OnCancelUpgrade" />
+            <Button x:Name="UpgradeGoButton" Classes="primary" Content="Update client copy" Click="OnRunUpgrade" IsEnabled="False" />
+          </StackPanel>
+        </StackPanel>
+      </Border>
+
+      <!-- Inline uninstall confirmation (hidden unless Uninstall clicked) -->
+      <Border x:Name="UninstallPanel" Classes="card" IsVisible="False" BorderBrush="#60FF453A">
+        <StackPanel Spacing="8">
+          <TextBlock TextWrapping="Wrap" FontSize="12"
+                     Text="Remove SoloStone's isolated copy of Hearthstone? Your own Hearthstone is never touched." />
+          <CheckBox x:Name="DeleteSavesCheck" Content="Also delete my saves (cannot be undone)" FontSize="12" />
+          <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right">
+            <Button Classes="secondary" Content="Keep SoloStone" Click="OnCancelUninstall" />
+            <Button Classes="primary" Background="#D93829" Content="Uninstall" Click="OnConfirmUninstall" />
+          </StackPanel>
+        </StackPanel>
+      </Border>
+
+      <Button x:Name="PlayButton" Classes="primary" HorizontalAlignment="Stretch"
+              HorizontalContentAlignment="Center" Height="40" FontSize="15"
+              Content="Play" Click="OnPlay" />
+
+      <!-- Upstream-aligned update status bar -->
+      <StackPanel x:Name="UpdateBar" Spacing="6" IsVisible="False">
+        <DockPanel>
+          <CheckBox x:Name="UpdatesToggle" DockPanel.Dock="Right" FontSize="11" Opacity="0.72"
+                    Content="Check for updates" IsCheckedChanged="OnUpdatesToggleChanged" IsVisible="False" />
+          <TextBlock x:Name="UpdateText" VerticalAlignment="Center" FontSize="11" Opacity="0.65" TextWrapping="Wrap" />
+        </DockPanel>
+        <StackPanel x:Name="UpdateOfferButtons" Orientation="Horizontal" Spacing="6" IsVisible="False">
+          <Button Classes="primary" Content="Download update" FontSize="12" Padding="10,4" Click="OnDownloadUpdate" />
+          <Button Classes="secondary" Content="Later" FontSize="12" Padding="10,4" Click="OnUpdateLater" />
+          <Button Classes="subtle" Content="Skip this version" FontSize="12" Click="OnSkipUpdateVersion" />
+        </StackPanel>
+      </StackPanel>
+
+      <TextBlock x:Name="NoticeText" FontSize="12" Opacity="0.78" TextWrapping="Wrap" IsVisible="False" />
+    </StackPanel>
+  </DockPanel>
+</Window>

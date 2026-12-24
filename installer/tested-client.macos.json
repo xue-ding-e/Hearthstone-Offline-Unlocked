@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "version": "37.2.0",
+  "build": "258741",
+  "files": {
+    "Hearthstone.app/Contents/MacOS/Hearthstone": "7F9DD68F2ADFE1101CE525D14BE5AA752F3CBFE089EB21D78E58705E82B11E60",
+    "Hearthstone.app/Contents/Frameworks/UnityPlayer.dylib": "6097D2A819A1B42BD25BB205481F82D71FD7EE14040F36F4D8854B88B6107A14",
+    "Hearthstone.app/Contents/Resources/Data/Managed/Assembly-CSharp.dll": "245AA65FB815035C2CD5D5BB417CC892E92C4117A0E88EA731EA506D2F67E5C8",
+    "Hearthstone.app/Contents/Resources/Data/Managed/blizzard.bgsclient.dll": "2A4F8D7914508E577FE75D3B98E95E8A3711C4BE57399EA836C2A74F2FFF3CA2"
+  },
+  "alsoTested": [
+    {
+      "schema": 1,
+      "version": "37.0.0",
+      "build": "254477",
+      "files": {
+        "Hearthstone.app/Contents/MacOS/Hearthstone": "D77C2945E666B462C064C16DF309D174E6A183ADE92819BDC15254CE772374FC",
+        "Hearthstone.app/Contents/Frameworks/UnityPlayer.dylib": "8DD1158579748E350F45FD430AAF0AE7D6E81275843597C29EB78C4840D6EE18",
+        "Hearthstone.app/Contents/Resources/Data/Managed/Assembly-CSharp.dll": "7F81D2AB2277958DEA4351C41812921A00EE263A6A7ABF1A5CFB4EB0794F26E5",
+        "Hearthstone.app/Contents/Resources/Data/Managed/blizzard.bgsclient.dll": "C16F10A16AC84EFB11BA921B9A1B84A4D8BB66EBE7BB59A20BE4631F5B60098C"
+      }
+    }
+  ]
+}

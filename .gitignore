@@ -1,0 +1,81 @@
+# Build output and local inputs. Nothing from a Hearthstone client belongs in this repository:
+# the reference libraries you collect to build the plugin stay in references/ and are never committed.
+bin/
+obj/
+out/
+packages/
+__pycache__/
+*.pyc
+.DS_Store
+*.dll
+*.exe
+*.pdb
+*.nupkg
+*.zip
+.vs/
+*.csproj.user
+*.suo
+**/TestResults/
+/.artifacts/
+# Key material of any kind. A release is signed offline; no private key belongs in this tree.
+*.key
+*.pem
+*.pfx
+*.p12
+
+# Built from your own Hearthstone client (docs/BUILDING.md), or kept locally: linked or copied in, never committed.
+# In a worktree some of these are symlinks, which a pattern with a trailing slash does not match, so the names that can
+# be links have none.
+/references
+/evidence
+/private
+/data/carddb
+/data/shop/client
+/data/fx/*37.0.0*
+/data/fx/empty-playeffect-*.tsv
+CardDefs.xml
+ClientOverlay.xml
+
+# Local agent files and worktrees: never committed.
+/CLAUDE.local.md
+/.claude
+/.worktrees
+
+# Machine-specific match lab settings and private journals. Keep checked-in fixtures visible.
+/server/runtime/
+/server/*.local.json
+/server/publish/
+/server/receipts/
+/server/private/
+/server/platform.json
+/server/.platform.lock
+/server/matches/
+/server/**/seat.view
+/server/**/seat.move
+/server/**/lobby.view
+/server/**/lobby.move
+/server/**/contacts-*.json
+/server/**/board.view
+/server/**/board.move
+/server/**/board.ack
+/server/**/trusted.pub
+/server/**/classic-v2.xml
+/server/**/matches/
+/server/**/receipts/
+/server/**/platform.json
+/server/**/.platform.lock
+.env
+.env.*
+!.env.example
+*.binlog
+*.dmp
+*.ssclient
+*.ssclient.*
+*.vault.zip
+*.vault.zip.*
+**/ready-????????????????/
+/installer/private-clients/
+/server/**/controller.lock
+/server/**/*.jsonl
+/server/**/*.local.json
+/server/**/*.tmp

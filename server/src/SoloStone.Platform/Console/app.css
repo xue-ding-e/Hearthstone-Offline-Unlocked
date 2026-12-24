@@ -1,0 +1,68 @@
+:root{font:14px/1.6 "Segoe UI","Microsoft YaHei UI",sans-serif;color:#182f3a;background:#f2f5f7;--ink:#152f39;--muted:#5c717d;--teal:#006e64;--line:#dce4e8;--danger:#aa3c33}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body,h1,h2,h3,p{margin:0}
+h1{font-weight:650;font-size:28px;letter-spacing:-.6px;line-height:1.4}
+h2{font-size:18px;line-height:1.5}h3{font-size:15px}p,small,footer,#path{color:var(--muted)}
+p{margin:9px 0}footer{font-size:12px;overflow-wrap:anywhere}
+button,input,textarea,select{font:inherit;border:1px solid #ccd8df;border-radius:7px;color:inherit;background:white;padding:8px 13px;min-width:0}
+button{cursor:pointer;font-weight:550;white-space:nowrap;transition:background .13s,border-color .13s}
+button:hover{border-color:#5a9c99;background:#effaf7}button:disabled{opacity:.55;cursor:default}
+button.primary{background:var(--teal);border-color:var(--teal);color:white}button.primary:hover{background:#00574e}
+button.danger{color:var(--danger)}
+:is(button,input,select,textarea):focus-visible{outline:3px solid #43bbaa;outline-offset:2px}
+label{display:block;font-weight:550;margin:12px 0}label input:not([type=checkbox]),textarea{display:block;width:100%;margin-top:6px;font-weight:400}
+input[type=checkbox]{width:16px;height:16px;accent-color:var(--teal);vertical-align:middle;margin:0 9px 0 0}
+textarea{resize:vertical;min-height:68px}
+fieldset{border:1px solid var(--line);border-radius:8px;margin:16px 0}
+.login{min-height:100vh;display:grid;place-items:center;background:radial-gradient(ellipse at top right,#235953,#102934 65%)}
+.login form,dialog{max-width:min(94vw,550px);background:white;padding:32px;border:0;border-radius:16px;color:var(--ink);box-shadow:0 22px 90px #142f4144}
+.login .primary{width:100%;margin-top:10px}.login .brand{margin-bottom:35px}
+dialog::backdrop{background:#112c3a88}
+.brand{display:flex;align-items:center;gap:11px;font:650 22px "Segoe UI",sans-serif;letter-spacing:-.6px}
+.brand i{background:#6fe1c4;color:#123135;padding:9px 8px;border-radius:10px 3px;font:800 15px "Segoe UI";letter-spacing:-1px}
+#app{display:grid;grid-template-columns:232px minmax(0,1fr);min-height:100vh}
+aside{display:flex;flex-direction:column;gap:17px;background:#102b37;color:#f0f7fa;padding:29px 18px;min-height:100%;position:relative}
+aside .brand{padding-left:10px}
+.eyebrow{font-size:12px;color:#9cb6c1;letter-spacing:1.5px;padding:0 12px}
+aside button{display:block;width:100%;margin:3px 0;text-align:left;border:0;background:none;color:#c3d8df;padding:11px 15px;white-space:normal;overflow-wrap:anywhere}
+aside button.active,aside button:hover{background:#254652;color:white}
+nav button.active{box-shadow:inset 3px 0 #61d3b5}
+.rail{border-top:1px solid #30505b;padding-top:23px;margin-top:5px}
+#realms{margin:9px 0}
+#realms button small{display:block;color:#a8c3cc;font:12px/1.7 Consolas,monospace}
+.foot{margin-top:auto;padding-top:50px;color:#98b5c1;font-size:12px}.foot>div{padding:0 14px}
+#add{color:#83e3c9}
+.workspace{width:100%;max-width:1590px;margin:0 auto;padding:34px clamp(20px,4vw,68px);display:flex;flex-direction:column;gap:21px;min-width:0}
+header,.tools,.actions{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+#path{display:block;margin-bottom:6px;font-size:13px}
+.summary,.two,.proofs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.two,.proofs{grid-template-columns:repeat(2,minmax(0,1fr))}
+.tile,.panel{background:white;border:1px solid var(--line);border-radius:12px;box-shadow:0 2px 3px #25495c04;overflow:hidden}
+.tile{padding:17px 20px;color:var(--muted);font-size:13px}
+.tile b{display:block;font-size:31px;color:var(--ink);font-variant-numeric:tabular-nums;line-height:1.4;margin-top:5px}
+.tile:first-child b{color:var(--teal)}
+.panel{padding:22px 24px}.panel+.panel{margin-top:15px}
+.tag{display:inline-block;border-radius:5px;padding:3px 9px;background:#e8f7f2;color:#006454;font-size:12px;font-weight:600;white-space:nowrap}
+.tag.idle{background:#edf2f6;color:#506672}.tag.bad{background:#fff0ec;color:#9e3a28}
+.grid{overflow-x:auto}table{width:100%;border-collapse:collapse;margin-top:15px;text-align:left}
+td,th{padding:13px 10px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums;white-space:nowrap}
+th{color:var(--muted);font-size:12px;font-weight:550;background:#f6f8fa}
+td:last-child{text-align:right}td button{font-size:13px;padding:5px 11px}tr:last-child td{border-bottom:none}
+.empty{padding:43px 16px;text-align:center;background:#f7f9fa;border:1px dashed #cddbe3;border-radius:9px;margin-top:18px}
+.empty h3{font-size:16px}.empty p{max-width:535px;margin:10px auto}
+code,pre{font:13px/1.7 "Cascadia Mono",Consolas,monospace;overflow-wrap:anywhere;white-space:pre-wrap}
+pre{margin:7px 0 0}
+.digest{background:#102b37;border-radius:9px;padding:16px 18px;color:#f0f7fa;min-width:0}
+.digest h3{color:#7fe9ce}.digest div{display:grid;grid-template-columns:64px minmax(0,1fr);margin-top:8px;gap:4px}
+.digest small{color:#adc8d1}
+.deck{max-height:230px;overflow-y:auto;padding:13px;background:#f4f7f9;border-radius:8px}
+#detail>.two{margin-top:15px}
+#message{padding:12px 16px;border-radius:8px;color:#005748;background:#dff5ef}
+#message.bad,#denied,#createError{color:var(--danger)}#message.bad{background:#ffede9}
+.catalog{display:grid;grid-template-columns:minmax(110px,1fr) auto minmax(120px,2fr) auto;gap:8px;margin-bottom:22px}
+@media(max-width:1040px){.catalog{grid-template-columns:minmax(90px,1fr) auto}}
+.rule-note{background:#eef6f5;border-radius:7px;padding:10px 13px;margin:12px 0;color:#265a57}
+@media(max-width:1240px){.proofs{grid-template-columns:1fr}.workspace{padding:26px 25px}}
+@media(max-width:940px){#app{display:block}aside{padding:16px;gap:10px}nav,#realms{display:flex;flex-wrap:wrap}aside button{width:auto}.foot{position:absolute;top:10px;right:12px;margin:0;padding:0}.foot>div,.eyebrow{display:none}.rail{padding-top:6px;display:flex;align-items:center;flex-wrap:wrap}#realms{margin:0}.summary{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:1fr}}
+@media(max-width:570px){.workspace{padding:18px 12px}.panel,.tile,.login form,dialog{padding:14px}.summary{gap:8px}.tile b{font-size:25px}.tile{font-size:12px}.tools{align-items:flex-start}.actions{justify-content:flex-start}.digest div{display:block}.digest code{display:block}.digest{padding:12px}h1{font-size:23px}}

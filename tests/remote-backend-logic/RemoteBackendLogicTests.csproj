@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <!-- Check against the real plugin BCL too, without requiring game libraries. -->
+    <TargetFramework Condition="'$(PluginRuntime)' == 'true'">net48</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../plugin/Backend/**/*.cs" LinkBase="Backend" />
+    <Compile Include="../../shared/DeckProof/DeckProofDto.cs" />
+    <Compile Include="../../shared/DeckProof/IsExternalInit.cs" />
+    <Compile Include="../../shared/MatchLink/*.cs" LinkBase="MatchLink" />
+  </ItemGroup>
+</Project>

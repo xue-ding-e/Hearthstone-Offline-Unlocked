@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <StartupObject>SoloStone.MatchLab.UiCheck</StartupObject>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../../shared/MatchLink/*.cs" LinkBase="MatchLink" />
+    <Compile Include="../../src/SoloStone.MatchLab/*.cs" LinkBase="MatchLab" />
+    <ProjectReference Include="../../src/SoloStone.Server.Host/SoloStone.Server.Host.csproj" />
+  </ItemGroup>
+</Project>

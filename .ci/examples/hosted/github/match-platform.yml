@@ -1,0 +1,115 @@
+name: match-platform
+
+on:
+  push:
+    tags: ['platform-v*']
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'server/**'
+      - '.ci/**'
+      - 'installer/SoloStone.ClientSetup*/**'
+      - 'installer/SoloStone.ClientArchive/**'
+      - 'docs/OFFLINE-VERSIONS.md'
+      - 'installer/Build-ClientSetup.ps1'
+      - 'docs/SERVER-OPERATIONS.md'
+      - 'docs/RELEASE-NOTES.md'
+      - 'docs/TESTER-START.md'
+      - 'docs/MATCH-LAB.md'
+      - 'shared/**'
+      - 'plugin/Backend/**'
+      - 'plugin/NativeLinkedSeat.cs'
+      - 'plugin/NativeDeckProof.cs'
+      - 'plugin/DeckCodeText.cs'
+      - 'engine/**'
+      - 'data/npc/**'
+      - 'facts/**'
+      - 'tests/remote-backend-logic/**'
+      - 'global.json'
+      - '.github/workflows/match-platform.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: platform-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@67a3573c9a986a3f9c594539f4ab511d57bb3ce9
+        with:
+          global-json-file: global.json
+      - name: Check operator and player boundaries
+        run: dotnet run -c Release --project server/tests/SoloStone.Platform.Tests
+      - name: Run independent connections through the real engine
+        if: runner.os == 'Linux'
+        run: dotnet run -c Release --project server/tests/SoloStone.Server.Integration.Tests -- --matrix 192
+      - name: Connect two engine-free protocol clients
+        if: runner.os == 'Linux'
+        run: bash .ci/player-check.sh
+      - name: Check the same move channel under the plugin runtime
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          dotnet build -c Release tests/remote-backend-logic -p:PluginRuntime=true
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          & ./tests/remote-backend-logic/bin/Release/net48/RemoteBackendLogicTests.exe
+      - name: Exercise two Windows seats and replay both receipts
+        if: runner.os == 'Windows'
+        run: dotnet run -c Release --project server/tests/SoloStone.MatchLab.Tests
+      - name: Check isolated publish outputs
+        shell: pwsh
+        run: |
+          $target = if ($IsWindows) { 'win-x64' } else { 'linux-x64' }
+          $root = Join-Path $env:RUNNER_TEMP "match-$target"
+          $packages = Join-Path $env:RUNNER_TEMP "tested-packages"
+          ./server/Build-Lab.ps1 -Runtime $target -OutDir $root
+          if ($IsWindows) {
+            ./server/Pack-Lab.ps1 -WindowsBuild $root -OutDir $packages
+          } else {
+            ./server/Pack-Lab.ps1 -LinuxBuild $root -OutDir $packages
+          }
+          if ($IsWindows) {
+            ./installer/Build-ClientSetup.ps1 -Directory $packages
+            dotnet run --project installer/SoloStone.ClientSetup.Tests -c Release -- (Join-Path $packages 'SoloStone-Player-Setup.exe') (Join-Path $packages 'SoloStone-Players-win-x64.zip')
+            if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          }
+          Get-Content (Join-Path $packages 'SHA256SUMS.txt')
+
+  release:
+    needs: verify
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/platform-v') && github.event.repository.private
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@67a3573c9a986a3f9c594539f4ab511d57bb3ce9
+        with:
+          global-json-file: global.json
+      - name: Scan and build from clean sources
+        run: |
+          bash .ci/cloud.sh scan
+          bash .ci/bundle.sh
+      - name: Upload checked assets to the existing tag
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          [[ "$GITHUB_REF_NAME" =~ ^platform-v[0-9]+\.[0-9]+\.[0-9]+(-[A-Za-z0-9.-]+)?$ ]]
+          gh release create "$GITHUB_REF_NAME" --verify-tag --title "$GITHUB_REF_NAME" --notes-file docs/RELEASE-NOTES.md \
+            server/publish/release/{SoloStone-Player-Setup.exe,SoloStone-Players-win-x64.zip,SoloStone-Platform-win-x64.zip,SoloStone-Platform-linux-x64.tar.gz,SHA256SUMS.txt,TESTER-START.md,SERVER-OPERATIONS.md,OFFLINE-VERSIONS.md}

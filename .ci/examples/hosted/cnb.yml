@@ -1,0 +1,114 @@
+# Hosted builds use only the clean sources. The local game and private renderer are never CI inputs.
+"**":
+  push:
+    # Keep four independent lanes while reserving only 80 core-minutes at startup.
+    - name: CI · engine proof
+      runner: &test-runner
+        cpus: 2
+        tags: cnb:arch:amd64
+      docker: &dotnet
+        image: mcr.microsoft.com/dotnet/sdk:10.0.402
+        volumes:
+          - /root/.nuget/packages
+      env: &dotnet-env
+        DOTNET_CLI_TELEMETRY_OPTOUT: '1'
+        DOTNET_NOLOGO: '1'
+        SOLOSTONE_TEST_JOBS: '2'
+      stages:
+        - &prepare
+          name: Prepare .NET, Python and Mono
+          script: bash .ci/cloud.sh prepare
+        - name: Strict client-free suites 1 of 3
+          script: bash .ci/cloud.sh test 1/3
+    - name: CI · application and platform suites
+      runner: *test-runner
+      docker: *dotnet
+      env: *dotnet-env
+      stages:
+        - *prepare
+        - name: Strict client-free suites 2 of 3
+          script: bash .ci/cloud.sh test 2/3
+    - name: CI · protocol, AI and client-independent checks
+      runner: *test-runner
+      docker: *dotnet
+      env: *dotnet-env
+      stages:
+        - *prepare
+        - name: Strict client-free suites 3 of 3
+          script: bash .ci/cloud.sh test 3/3
+    - name: CI · private platform acceptance
+      runner: *test-runner
+      docker: *dotnet
+      env: *dotnet-env
+      stages:
+        - name: Check source and release boundaries
+          script: bash .ci/cloud.sh scan
+        - name: Verify operator access, independent realms and player visibility
+          script: bash .ci/cloud.sh operator
+        - name: Exercise 192 matches and replays
+          script: bash .ci/cloud.sh matches
+        - name: Connect two standalone protocol clients to a disposable realm
+          script: bash .ci/player-check.sh
+        - name: Validate the Linux publish tree
+          script: bash .ci/cloud.sh publish
+        - name: Fetch the pinned game-free offline runtime
+          image: &attachment-plugin cnbcool/attachments:latest
+          settings: &runtime-input
+            type: DOWNLOAD
+            tag: runtime-v0.8.1-platform9
+            attachments:
+              - SoloStone-Sandbox-win-x64.zip
+        - name: Build and test the installers and platform archives
+          script: bash .ci/bundle.sh check
+
+# CNB routes all tag pushes here, including internal runtime inputs. Only platform tags may publish.
+"$":
+  tag_push:
+    - name: Release · portable player and server
+      runner:
+        cpus: 4
+        tags: cnb:arch:amd64
+      docker: *dotnet
+      env: *dotnet-env
+      stages:
+        - name: Classify the tag before using release credentials
+          script: 'case "$CNB_BRANCH" in platform-v*) echo "Platform release" ;; *) echo "No platform release for this tag" ;; esac'
+        - name: Check release sources
+          if: &release-tag 'case "$CNB_BRANCH" in platform-v*) true ;; *) false ;; esac'
+          script: bash .ci/cloud.sh scan
+        - name: Test platform access and realm isolation
+          if: *release-tag
+          script: bash .ci/cloud.sh operator
+        - name: Validate live player sessions
+          if: *release-tag
+          script: bash .ci/player-check.sh
+        - name: Fetch the pinned game-free offline runtime
+          if: *release-tag
+          image: *attachment-plugin
+          settings: *runtime-input
+        - name: Build and verify release packages
+          if: *release-tag
+          script: bash .ci/bundle.sh tag
+        - name: Create versioned release
+          if: *release-tag
+          type: git:release
+          options:
+            tag: $CNB_BRANCH
+            descriptionFromFile: docs/RELEASE-NOTES.md
+        - name: Attach only the verified release files
+          if: *release-tag
+          image: *attachment-plugin
+          settings:
+            type: UPLOAD
+            tag: $CNB_BRANCH
+            attachments:
+              - ./server/publish/release/SoloStone-Player-Setup.exe
+              - ./server/publish/release/SoloStone-Players-win-x64.zip
+              - ./server/publish/release/SoloStone-Sandbox-Setup.exe
+              - ./server/publish/release/SoloStone-Sandbox-win-x64.zip
+              - ./server/publish/release/SoloStone-Platform-win-x64.zip
+              - ./server/publish/release/SoloStone-Platform-linux-x64.tar.gz
+              - ./server/publish/release/SHA256SUMS.txt
+              - ./server/publish/release/TESTER-START.md
+              - ./server/publish/release/SERVER-OPERATIONS.md
+              - ./server/publish/release/OFFLINE-VERSIONS.md

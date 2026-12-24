@@ -1,0 +1,250 @@
+{
+  "schema": "solostone.run/1",
+  "id": "tombs-of-terror",
+  "name": "Tombs of Terror",
+  "version": 1,
+  "enabled": true,
+  "source": "https://hearthstone.wiki.gg/wiki/Tombs_of_Terror",
+  "client": {
+    "adventure": 513,
+    "mode": 5,
+    "scenario": 3428,
+    "serverKey": 318,
+    "clientKey": 90,
+    "board": 1,
+    "heroicMode": 7,
+    "heroicScenario": 3433,
+    "heroicServerKey": 380,
+    "heroicClientKey": 379,
+    "bossCardBack": 178,
+    "heroicBossCardBack": 179,
+    "scenarioWings": true
+  },
+  "fight": {
+    "playerFirst": true,
+    "bossCoin": true
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "rewards": [
+        "passiveTreasure",
+        "loot"
+      ]
+    },
+    {
+      "round": 2,
+      "rewards": [
+        "loot"
+      ]
+    },
+    {
+      "round": 3,
+      "rewards": [
+        "activeTreasure",
+        "loot"
+      ]
+    },
+    {
+      "round": 4,
+      "rewards": [
+        "loot"
+      ]
+    },
+    {
+      "round": 5,
+      "rewards": [
+        "passiveTreasure",
+        "loot"
+      ]
+    },
+    {
+      "round": 6,
+      "rewards": [
+        "loot"
+      ]
+    },
+    {
+      "round": 7,
+      "rewards": [
+        "activeTreasure",
+        "loot"
+      ]
+    },
+    {
+      "round": 8,
+      "rewards": []
+    }
+  ],
+  "chapters": [
+    {
+      "id": "lost-city",
+      "name": "The Lost City",
+      "scenario": 3428,
+      "heroicScenario": 3433,
+      "fixedTwist": true,
+      "normalPrerequisites": [],
+      "heroicPrerequisites": [],
+      "persistentBoss": "ulda-boss-39h",
+      "twist": "ULDA_801",
+      "taverns": [
+        {
+          "id": "first-visit",
+          "host": "bazaar-bob",
+          "scenario": 3438,
+          "heroicScenario": 3439,
+          "afterRound": 3
+        },
+        {
+          "id": "second-visit",
+          "host": "bazaar-bob",
+          "scenario": 3438,
+          "heroicScenario": 3439,
+          "afterRound": 5
+        },
+        {
+          "id": "escape",
+          "host": "bazaar-bob",
+          "scenario": 3438,
+          "heroicScenario": 3439,
+          "onEscape": true,
+          "replaceBossOnEscape": true
+        }
+      ]
+    },
+    {
+      "id": "scorching-dunes",
+      "name": "Scorching Dunes",
+      "scenario": 3429,
+      "heroicScenario": 3434,
+      "fixedTwist": true,
+      "normalPrerequisites": [],
+      "heroicPrerequisites": [],
+      "persistentBoss": "ulda-boss-38h",
+      "twist": "ULDA_802",
+      "taverns": [
+        {
+          "id": "first-visit",
+          "host": "bazaar-bob",
+          "scenario": 3438,
+          "heroicScenario": 3439,
+          "afterRound": 3
+        },
+        {
+          "id": "second-visit",
+          "host": "bazaar-bob",
+          "scenario": 3438,
+          "heroicScenario": 3439,
+          "afterRound": 5
+        },
+        {
+          "id": "escape",
+          "host": "bazaar-bob",
+          "scenario": 3438,
+          "heroicScenario": 3439,
+          "onEscape": true,
+          "replaceBossOnEscape": true
+        }
+      ]
+    },
+    {
+      "id": "tomb-of-the-watcher",
+      "name": "Tomb of the Watcher",
+      "scenario": 3430,
+      "heroicScenario": 3435,
+      "fixedTwist": true,
+      "normalPrerequisites": [],
+      "heroicPrerequisites": [],
+      "persistentBoss": "ulda-boss-37h",
+      "twist": "ULDA_804",
+      "taverns": [
+        {
+          "id": "first-visit",
+          "host": "bazaar-bob",
+          "scenario": 3438,
+          "heroicScenario": 3439,
+          "afterRound": 3
+        },
+        {
+          "id": "second-visit",
+          "host": "bazaar-bob",
+          "scenario": 3438,
+          "heroicScenario": 3439,
+          "afterRound": 5
+        },
+        {
+          "id": "escape",
+          "host": "bazaar-bob",
+          "scenario": 3438,
+          "heroicScenario": 3439,
+          "onEscape": true,
+          "replaceBossOnEscape": true
+        }
+      ]
+    },
+    {
+      "id": "halls-of-origination",
+      "name": "Halls of Origination",
+      "scenario": 3431,
+      "heroicScenario": 3436,
+      "fixedTwist": true,
+      "normalPrerequisites": [],
+      "heroicPrerequisites": [],
+      "persistentBoss": "ulda-boss-40h",
+      "twist": "ULDA_803",
+      "taverns": [
+        {
+          "id": "first-visit",
+          "host": "bazaar-bob",
+          "scenario": 3438,
+          "heroicScenario": 3439,
+          "afterRound": 3
+        },
+        {
+          "id": "second-visit",
+          "host": "bazaar-bob",
+          "scenario": 3438,
+          "heroicScenario": 3439,
+          "afterRound": 5
+        },
+        {
+          "id": "escape",
+          "host": "bazaar-bob",
+          "scenario": 3438,
+          "heroicScenario": 3439,
+          "onEscape": true,
+          "replaceBossOnEscape": true
+        }
+      ]
+    },
+    {
+      "id": "sanctum-of-the-sun",
+      "name": "Sanctum of the Sun",
+      "scenario": 3432,
+      "heroicScenario": 3437,
+      "fixedTwist": true,
+      "normalPrerequisites": [
+        "lost-city",
+        "scorching-dunes",
+        "tomb-of-the-watcher",
+        "halls-of-origination"
+      ],
+      "heroicPrerequisites": [
+        "lost-city",
+        "scorching-dunes",
+        "tomb-of-the-watcher",
+        "halls-of-origination"
+      ],
+      "rounds": [
+        {
+          "round": 1,
+          "rewards": [],
+          "playerHealth": 200
+        }
+      ],
+      "bosses": [
+        "ulda-boss-67h"
+      ]
+    }
+  ]
+}

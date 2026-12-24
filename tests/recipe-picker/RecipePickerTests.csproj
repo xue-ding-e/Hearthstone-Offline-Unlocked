@@ -1,0 +1,61 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="../../data/packs/FairPackResources.props" />
+  <PropertyGroup>
+    <OutputType>Exe</OutputType><TargetFramework>net10.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings>
+    <DefineConstants>$(DefineConstants);ENGINE_SOURCE</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../plugin/NativeRecipePickerModel.cs" />
+    <Compile Include="../../plugin/NativeRecipeProfile.cs" />
+    <Compile Include="../../plugin/NativeDeckCodeProfile.cs" />
+    <Compile Include="../../plugin/NativeDeckCodeImport.cs" />
+    <Compile Include="../../plugin/DeckCodeText.cs" />
+    <Compile Include="../../plugin/NativeRecipeLibrary.cs" />
+    <Compile Include="../../plugin/NativeRecipeGuideText.cs" />
+    <Compile Include="../../plugin/NativeDeckGuideText.cs" />
+    <Compile Include="../../plugin/NativeDeckRunes.cs" />
+    <Compile Include="../../plugin/RecipeLibrary.cs" />
+    <Compile Include="../../plugin/LocalProfile.cs" />
+    <Compile Include="../../plugin/Runs/RunProgress.cs" />
+    <Compile Include="../../plugin/DeckStats.cs" Link="DeckStats.cs" />
+    <Compile Include="../../plugin/LocalAchievements.cs" Link="LocalAchievements.cs" />
+    <Compile Include="../../plugin/LocalProfileAchievements.cs" Link="LocalProfileAchievements.cs" />
+    <Compile Include="../../plugin/LocalProfileCheats.cs" />
+    <Compile Include="../../plugin/ProfileCatalog.cs" />
+    <Compile Include="../../plugin/OfflineGuard.cs" />
+    <Compile Include="../../plugin/LocalClassRewards.cs" />
+    <Compile Include="../../plugin/LadderRules.cs" />
+    <Compile Include="../../plugin/LocalProfileLadder.cs" />
+    <Compile Include="../../plugin/LocalProfileSeason.cs" Link="LocalProfileSeason.cs" />
+    <Compile Include="../../plugin/LocalLadderMilestones.cs" />
+    <Compile Include="../../plugin/LocalProfileMilestones.cs" />
+    <Compile Include="../../plugin/LocalDecks.cs" />
+    <Compile Include="../../plugin/LocalDeckCards.cs" />
+    <Compile Include="../../plugin/LocalCardCatalog.cs" />
+    <Compile Include="../../plugin/LocalEconomy.cs" />
+    <Compile Include="../../plugin/StableSeed.cs" />
+    <Compile Include="../../plugin/LocalRewardPresentation.cs" />
+    <Compile Include="../../plugin/LocalShop.cs" />
+    <Compile Include="../../plugin/FairPackRules.cs" />
+    <ProjectReference Include="../../engine/SabberStoneCore/SabberStoneCore.csproj" SetTargetFramework="TargetFramework=netstandard2.1" />
+    <Compile Include="../shared/MiniJSON.cs" Link="MiniJSON.cs" />
+    <Compile Include="../shared/RepoRoot.cs" Link="RepoRoot.cs" />
+    <EmbeddedResource Include="../../data/shop/catalog-v1.json" LogicalName="SoloStone.Shop.catalog-v1.json" />
+    <EmbeddedResource Include="../../data/shop/recipes-v1.json" LogicalName="SoloStone.Shop.recipes-v1.json" />
+    <EmbeddedResource Include="../../data/pools/offline-standard-v1.json" LogicalName="SoloStone.Shop.active-pool.json" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="../../data/progression/card-mastery.json" LogicalName="SoloStone.Progression.card-mastery.json" />
+    <Compile Include="../../plugin/LocalCardMastery.cs" Link="LocalCardMastery.cs" />
+    <Compile Include="../../plugin/LocalCrafting.cs" Link="LocalCrafting.cs" />
+  </ItemGroup>
+<ItemGroup><Compile Include="../../plugin/GrindTiers.cs" Link="GrindTiers.cs" /><Compile Include="../../plugin/NpcDifficultyIds.cs" Link="NpcDifficultyIds.cs" /></ItemGroup>
+  <ItemGroup>
+    <Compile Include="../../plugin/arena/ArenaContract.cs" />
+    <Compile Include="../../plugin/arena/DraftRules.cs" />
+    <Compile Include="../../plugin/arena/ArenaRun.cs" />
+    <Compile Include="../../plugin/arena/ArenaService.cs" />
+    <EmbeddedResource Include="../../data/arena/arena-rules-v1.json" LogicalName="SoloStone.Arena.arena-rules-v1.json" />
+    <EmbeddedResource Include="../../data/arena/legendary-groups-v1.json" LogicalName="SoloStone.Arena.legendary-groups-v1.json" />
+  </ItemGroup>
+</Project>

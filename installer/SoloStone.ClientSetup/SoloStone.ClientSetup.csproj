@@ -1,0 +1,41 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <Deterministic>true</Deterministic>
+    <DebugType>none</DebugType>
+    <ApplicationManifest>asInvoker.manifest</ApplicationManifest>
+    <ApplicationIcon>../assets/installer.ico</ApplicationIcon>
+    <AssemblyName>SoloStone-Player-Setup</AssemblyName>
+    <AssemblyName Condition="'$(SetupRole)' == 'sandbox'">SoloStone-Sandbox-Setup</AssemblyName>
+    <DefineConstants Condition="'$(SetupRole)' == 'sandbox' or '$(SetupRole)' == 'play'">$(DefineConstants);SANDBOX_SETUP</DefineConstants>
+    <AssemblyName Condition="'$(SetupRole)' == 'play'">SoloStone-Play</AssemblyName>
+    <DefineConstants Condition="'$(SetupRole)' == 'play'">$(DefineConstants);QUICK_PLAY</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.IO.Compression" />
+    <Reference Include="System.Net.Http" />
+    <AssemblyMetadata Include="ProgramTag" Value="$(SOLOSTONE_RELEASE_TAG)" Condition="'$(SOLOSTONE_RELEASE_TAG)' != ''" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="Microsoft.CSharp" />
+    <EmbeddedResource Include="$(SetupBundle)" LogicalName="SoloStone.Client.zip" Condition="Exists('$(SetupBundle)')" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(SetupRole)' == 'play'">
+    <EmbeddedResource Include="$(PlayBundle)" LogicalName="SoloStone.Player.zip" />
+    <EmbeddedResource Include="$(PlayEndpoint)" LogicalName="SoloStone.Endpoint.txt" />
+    <EmbeddedResource Include="$(PracticeBundle)" LogicalName="SoloStone.Practice.zip" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(SetupRole)' == 'sandbox' or '$(SetupRole)' == 'play'">
+    <Compile Include="../SoloStone.ClientArchive/ClientArchive.cs" Link="ClientArchive.cs" />
+    <EmbeddedResource Include="../tested-client.json" LogicalName="tested-client.json" />
+  </ItemGroup>
+  <Target Name="CheckInstallerInputs" BeforeTargets="CoreCompile">
+    <Error Condition="!Exists('$(SetupBundle)')" Text="Use installer/Build-ClientSetup.ps1 with a clean, packaged player or sandbox ZIP." />
+    <Error Condition="'$(SetupRole)' != 'player' and '$(SetupRole)' != 'sandbox' and '$(SetupRole)' != 'play'" Text="Expected SetupRole=player, sandbox or play." />
+  </Target>
+</Project>

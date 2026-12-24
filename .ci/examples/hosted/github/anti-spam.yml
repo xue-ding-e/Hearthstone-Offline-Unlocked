@@ -1,0 +1,750 @@
+# Checks new and edited issue and PR conversation comments. Inline PR review comments,
+# issue/PR bodies, and submitted reviews are intentionally out of scope for v1.
+# Runs stdlib Python without a checkout or third-party actions. Comment content is read
+# from the GitHub API and used only as data. Only high-confidence rules allow deletion.
+name: anti-spam
+
+on:
+  issue_comment:
+    types: [created, edited]
+
+permissions: {}
+
+jobs:
+  guard:
+    if: >-
+      github.event_name == 'issue_comment' &&
+      contains(fromJSON('["NONE","FIRST_TIME_CONTRIBUTOR","FIRST_TIMER"]'), github.event.comment.author_association) &&
+      github.event.comment.user.type != 'Bot'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    concurrency:
+      group: anti-spam-comment-${{ github.event.comment.id }}
+      cancel-in-progress: true
+    permissions:
+      issues: write
+    steps:
+      - name: Prepare comment matcher
+        shell: bash
+        run: |
+          cat <<'PYTHON' > "$RUNNER_TEMP/anti_spam_matcher.py"
+          import re
+
+          # Consume quoted and escaped text before separators. Pipes can span one newline.
+          PIPE = r"(?<!\|)\|[ \t]*+(?:\r?\n[ \t]*+)?"
+          QUOTED = r"""(?:'[^'\r\n]*+'|"(?:\\[^\r\n]|\x60[^\r\n]|[^"\\\x60\r\n])*+")"""
+          STAGE_RE = re.compile(
+              rf"""{QUOTED}|\\[|&;'"#\x60]|&>>?|[<>]&|>\|"""
+              rf"""|(?P<open_quote>['"])[^\r\n]*|(?P<separator>\|\|+|&+|{PIPE}|;|[\r\n\x60]+|(?<!\S)#[^\r\n]*)"""
+          )
+          PREFIX_RE = re.compile(
+              r"^(?:(?:>[ \t]*+|(?:[-*+]|\d{1,9}[.)]|\$)[ \t]++|"
+              r"PS(?: [^>\r\n]{1,120})?>[ \t]*+|"
+              r"(?P<emphasis>\*{1,3}|_{1,3}|)(?:run|try|paste|command|execute|use)"
+              r"(?:[ \t]++[a-z]{1,16}){0,3}(?::(?P=emphasis)|(?P=emphasis):)[ \t]++){1,8})",
+              re.IGNORECASE,
+          )
+          ARG = rf"""(?:{QUOTED}|[^ \t'"()<>|&;]+)"""
+          ARG_RE = re.compile(ARG)
+          QUOTED_RE = re.compile(r"""(?:'[^']*+'|"(?:[\\\x60][\s\S]|[^"\\\x60])*+")""")
+          MAX_MULTILINE_QUOTE = 600
+          END = r"(?![\w.-])"
+          URL = r"https?://"
+          PS = rf"(?:powershell|pwsh)(?:\.exe)?{END}"
+          PS_RE = re.compile(PS, re.IGNORECASE)
+          PS_OPTION_RE = re.compile(
+              rf"""[ \t]+-(?:(?P<window>w|windowstyle)[ \t]+(?P<style>{ARG})"""
+              rf"|(?:ep|executionpolicy|inputformat|outputformat|version|wd|workingdirectory)[ \t]+{ARG}"
+              r"|nop|noprofile|noni|noninteractive|nol|nologo|noexit|sta|mta)(?=[ \t]|$)",
+              re.IGNORECASE,
+          )
+          PS_COMMAND_RE = re.compile(r"-(?:c|command)(?:[ \t]+|$)", re.IGNORECASE)
+          ENCODED_RE = re.compile(
+              r"""-(?:e|enc|encodedcommand)[ \t]+(?P<quote>['"]?)(?=[A-Za-z0-9+/=]{24})"""
+              r"[A-Za-z0-9+/]{22,}+={0,2}"
+              r"(?P=quote)(?=[ \t]|$)", re.IGNORECASE,
+          )
+          EVAL = r"(?:iex|invoke-expression)"
+          FETCH_PS = r"(?:irm|invoke-restmethod|iwr|invoke-webrequest|(?:curl|wget)(?:\.exe)?)"
+          CALL = r"""(?:{name}{end}|&[ \t]*(?:(?:'{name}'|"{name}")|\([ \t]*(?:'{name}'|"{name}")[ \t]*\)))"""
+          EVAL_RE = re.compile(CALL.format(name=EVAL, end=END) + r"(?=$|[ \t(])", re.IGNORECASE)
+          FETCH_PS_RE = re.compile(CALL.format(name=FETCH_PS, end=END) + r"(?=[ \t(])", re.IGNORECASE)
+          GROUP_PREFIX_RE = re.compile(r"(?:[ \t]|\$?\((?![ \t]*new-object\b))*+", re.IGNORECASE)
+          RECEIVER = (
+              r"(?:\$[\w:]+|\([ \t]*new-object[ \t]+(?:-typename[ \t]+)?(?:system\.)?net\."
+              r"(?:webclient|http\.httpclient)[ \t]*\)"
+              r"|\[(?:system\.)?net\.(?:webclient|http\.httpclient)\]::new\([ \t]*\))"
+          )
+          PS_CONTENT_RE = re.compile(
+              rf"(?:{RECEIVER}\.(?:downloadstring|downloaddata|getstringasync|getbytearrayasync)[ \t]*\("
+              r"|(?:\[(?:system\.)?text\.encoding\]::\w+\.getstring\([ \t]*)?"
+              r"\[(?:system\.)?convert\]::frombase64string[ \t]*\("
+              r"|-join[ \t]+\[char[ \t]*\[[ \t]*\][ \t]*\]"
+              r"|\[char[ \t]*\[[ \t]*\][ \t]*\][^|;&]{0,160}-join\b)",
+              re.IGNORECASE,
+          )
+          DOWNLOAD_FILE_RE = re.compile(
+              rf"""{RECEIVER}\.downloadfile[ \t]*\([ \t]*(?:"{URL}[^"\r\n]+"|'{URL}[^'\r\n]+')"""
+              rf"[ \t]*,[ \t]*(?P<file>{QUOTED})[ \t]*\)[ \t)]*",
+              re.IGNORECASE,
+          )
+          CERTUTIL_RE = re.compile(
+              rf"""certutil(?:\.exe)?[ \t]+(?P<options>(?:-[\w-]+[ \t]+)++)"""
+              rf"""(?:"{URL}[^"\r\n]+"|'{URL}[^'\r\n]+'|{URL}[^ \t'"]+)"""
+              rf"[ \t]+(?P<file>{ARG})", re.IGNORECASE,
+          )
+          WINDOWS_FILE_RE = re.compile(r"""[\w.:/\\ -]+\.(?:exe|com|bat|cmd|ps1)""", re.IGNORECASE)
+          ASCII_LOWER = str.maketrans("ABCDEFGHIJKLMNOPQRSTUVWXYZ", "abcdefghijklmnopqrstuvwxyz")
+          EXEC_PREFIX_RE = re.compile(
+              r"""(?:&[ \t]*|\.[ \t]+|start-process[ \t]+(?:-filepath[ \t]+)?"""
+              r"""|start[ \t]+(?:"[^"\r\n]*"[ \t]+|(?!"))|cmd(?:\.exe)?[ \t]+/c[ \t]+)""",
+              re.IGNORECASE,
+          )
+          PS_FILE_RE = re.compile(r"-file[ \t]+", re.IGNORECASE)
+          MSHTA_RE = re.compile(rf"""mshta(?:\.exe)?[ \t]+['"]?(?:{URL}|javascript:|vbscript:)""", re.IGNORECASE)
+          FLAG_PS_RE = re.compile(
+              rf"(?<![\w-])(?:invoke-expression|invoke-restmethod|invoke-webrequest|downloadstring"
+              rf"|downloaddata|downloadfile|webclient|frombase64string){END}", re.IGNORECASE,
+          )
+          SHELL = r"(?:/(?:usr/)?bin/)?(?:ba|z|da|k|a)?sh"
+          SHELL_SINK_RE = re.compile(rf"(?:sudo[ \t]+)?{SHELL}(?=[ \t<>]|$)", re.IGNORECASE)
+          PROCESS_SUB_RE = re.compile(rf"(?:{SHELL}|source)[ \t]+<\([ \t]*", re.IGNORECASE)
+          INTERPRETER_RE = re.compile(r"(?:sudo[ \t]+)?(?:python3?|perl)(?=[ \t]|$)", re.IGNORECASE)
+          SHELL_FETCH_RE = re.compile(
+              r"(?:sudo[ \t]+)?(?:/(?:usr/)?bin/)?(curl|wget)(?:\.exe)?(?=[ \t]|$)", re.IGNORECASE,
+          )
+          BASE64_RE = re.compile(r"base64(?=[ \t]|$)", re.IGNORECASE)
+          SHELL_FILE_RE = re.compile(r"[\w./ -]+")
+          SHELL_WORD = rf"""(?:{QUOTED}|[^ \t'"()<>|&;]++)++"""
+          CHMOD_RE = re.compile(rf"chmod[ \t]+\+x[ \t]+({SHELL_WORD})", re.IGNORECASE)
+          SHELL_RUN_RE = re.compile(rf"(?:{SHELL}|exec)[ \t]+", re.IGNORECASE)
+          SHELL_TARGET_RE = re.compile(rf"{SHELL_WORD}(?=[ \t<>]|$)")
+          REDIRECT = r"([0-9]++|&)?(>\||>>?|<<<|<<-?|<>|<)(&[ \t]*+[0-9-]*)?"
+          SHELL_WORD_RE = re.compile(rf"{REDIRECT}|({SHELL_WORD})")
+          CURL_OUTPUT_RE = re.compile(r"(?:-[A-Za-z]*?o|--output)(.*)")
+          WGET_OUTPUT_RE = re.compile(r"(?:-[A-Za-z]*?O|--output-document)(.*)")
+          URL_RE = re.compile(URL, re.IGNORECASE)
+
+
+          def unquote(word: str) -> str:
+              if len(word) >= 2 and word[0] in "'\"" and word[0] == word[-1]:
+                  return word[1:-1]
+              return word
+
+
+          def stages(body: str):
+              # Empty stages break adjacency.
+              start = offset = 0
+              previous = ""
+              ignored_amp = False
+              while match := STAGE_RE.search(body, offset):
+                  offset = match.end()
+                  if match["open_quote"]:
+                      # Only PowerShell command arguments can keep a stage open across lines.
+                      head = PREFIX_RE.sub("", body[start:match.start()].lstrip(), count=1)
+                      if ps := PS_RE.match(head):
+                          arguments, _ = powershell_arguments(head, ps.end())
+                          if PS_COMMAND_RE.fullmatch(arguments) and arguments[-1] in " \t":
+                              quote = QUOTED_RE.match(body, match.start(), match.start() + MAX_MULTILINE_QUOTE)
+                              if quote:
+                                  offset = quote.end()
+                  separator = match["separator"]
+                  if not separator or (separator == "&" and ignored_amp):
+                      continue
+                  stage = PREFIX_RE.sub("", body[start:match.start()].strip(), count=1)
+                  # Preserve PowerShell's call operator and cmd.exe certutil chains.
+                  if separator == "&" and not CERTUTIL_RE.fullmatch(stage):
+                      ignored_amp = True
+                      continue
+                  yield previous, stage
+                  start = match.end()
+                  previous = "|" if separator.startswith("|") and not separator.startswith("||") else separator
+                  ignored_amp = False
+              yield previous, PREFIX_RE.sub("", body[start:].strip(), count=1)
+
+
+          def powershell_arguments(stage: str, offset: int) -> tuple[str, bool]:
+              hidden = False
+              while option := PS_OPTION_RE.match(stage, offset):
+                  if option["window"]:
+                      hidden = unquote(option["style"]).lower() == "hidden"
+                  offset = option.end()
+              return stage[offset:].lstrip(), hidden
+
+
+          def ps_content(stage: str) -> bool:
+              expression = GROUP_PREFIX_RE.sub("", stage, count=1)
+              return bool(FETCH_PS_RE.match(expression) or PS_CONTENT_RE.match(expression))
+
+
+          def windows_file(word: str) -> str | None:
+              path = re.sub(r"^(?:\.\\)+", "", unquote(word).replace("/", "\\").translate(ASCII_LOWER))
+              return path if WINDOWS_FILE_RE.fullmatch(path) else None
+
+
+          def executed_windows_file(stage: str) -> str | None:
+              if ps := PS_RE.match(stage):
+                  stage, _ = powershell_arguments(stage, ps.end())
+                  prefix = PS_FILE_RE.match(stage)
+                  if not prefix:
+                      return None
+              else:
+                  prefix = EXEC_PREFIX_RE.match(stage)
+              if not prefix and stage.startswith(("'", '"')):
+                  return None  # A quoted pathname alone is a string in PowerShell.
+              target = ARG_RE.match(stage, prefix.end() if prefix else 0)
+              if target and (target.end() == len(stage) or stage[target.end()] in " \t"):
+                  return windows_file(target[0])
+              return None
+
+
+          def shell_word(word: str) -> str:
+              if "'" in word or '"' in word:
+                  return "".join(unquote(part[0]) for part in ARG_RE.finditer(word))
+              return word
+
+
+          def shell_arguments(arguments: str) -> tuple[list[str], bool, bool]:
+              # Apply redirections left to right after the shell attaches the pipe.
+              words, pipe_fds = [], {"1"}
+              stdin_redirected = skip_target = False
+              for fd, operator, dup, word in SHELL_WORD_RE.findall(arguments):
+                  if operator:
+                      fd = (fd.lstrip("0") or "0") if fd.isdecimal() else fd
+                      source = dup[1:].lstrip()
+                      targets = ("1", "2") if fd == "&" else (fd or ("0" if operator.startswith("<") else "1"),)
+                      for target in targets:
+                          if target == "0" and source != "0":
+                              stdin_redirected = True
+                          if source in pipe_fds:
+                              pipe_fds.add(target)
+                          else:
+                              pipe_fds.discard(target)
+                      skip_target = not source
+                  elif skip_target:
+                      skip_target = False
+                  else:
+                      words.append(shell_word(word))
+              return words, stdin_redirected, "1" in pipe_fds
+
+
+          def shell_download(kind: str, arguments: str) -> tuple[bool, str | None]:
+              words, _, to_pipe = shell_arguments(arguments)
+              urls = [word for word in words if URL_RE.match(word)]
+              if not urls:
+                  return False, None
+              stdout = kind == "curl"
+              inspection = False
+              output = None
+              remote_name = urls[0].split("?", 1)[0].rsplit("/", 1)[-1]
+              output_option = CURL_OUTPUT_RE if kind == "curl" else WGET_OUTPUT_RE
+              for index, word in enumerate(words):
+                  if option := output_option.fullmatch(word):
+                      output = option[1].removeprefix("=") or (words[index + 1] if index + 1 < len(words) else "")
+                      stdout = output == "-"
+                  elif kind == "curl" and (
+                      word in ("--head", "--include")
+                      or (re.fullmatch(r"-[A-Za-z]+", word) and ("I" in word or "i" in word))
+                  ):
+                      inspection = True
+                  elif kind == "curl" and (word == "--remote-name" or re.fullmatch(r"-[A-Za-z]*O[A-Za-z]*", word)):
+                      output = remote_name
+                      stdout = False
+              if inspection or not to_pipe:
+                  return False, None
+              return stdout, output
+
+
+          def shell_reads_stdin(stage: str) -> bool:
+              shell = SHELL_SINK_RE.match(stage)
+              if not shell:
+                  return False
+              words, stdin_redirected, _ = shell_arguments(stage[shell.end():])
+              if stdin_redirected:
+                  return False
+              stdin = False
+              arguments = iter(words)
+              for word in arguments:
+                  if word in ("-", "--"):
+                      return stdin or next(arguments, None) is None
+                  if re.fullmatch(r"[-+][a-zA-Z]+", word):
+                      if "c" in word or (word[0] == "-" and ("n" in word or "D" in word)):
+                          return False
+                      stdin |= word[0] == "-" and "s" in word
+                      if "o" in word and next(arguments, "") == "noexec" and word[0] == "-":
+                          return False
+                      if "O" in word:
+                          next(arguments, None)
+                  elif word in ("--rcfile", "--init-file"):
+                      if next(arguments, None) is None:
+                          return False
+                  elif word not in ("--noprofile", "--norc", "--posix", "--login", "--restricted", "--verbose"):
+                      return stdin and not word.startswith("-")
+              return True
+
+
+          def scan_form(
+              body: str, auto: set[str], flags: set[str], *, literal_paths: bool, scan_ps_command: bool = True,
+          ) -> None:
+              previous_ps_content = previous_shell_stdout = False
+              previous_windows_file = previous_shell_file = previous_chmod_file = None
+              previous_download_file = False
+              for operator, stage in stages(body):
+                  if not stage:
+                      previous_ps_content = previous_shell_stdout = False
+                      previous_windows_file = previous_shell_file = previous_chmod_file = None
+                      continue
+                  if operator == "|":
+                      if EVAL_RE.match(stage):
+                          flags.add("flag-ps-remote-or-eval-cmdlet")
+                          if previous_ps_content:
+                              auto.add("ps-iex-remote-fetch")
+                      if previous_shell_stdout:
+                          if shell_reads_stdin(stage):
+                              auto.add("shell-pipe-to-shell")
+                          elif INTERPRETER_RE.match(stage):
+                              flags.add("flag-shell-pipe-interpreter")
+                  if previous_windows_file and (
+                      operator in ("&&", "&", ";") or (previous_download_file and operator in ("\n", "\r\n"))
+                  ):
+                      if executed_windows_file(stage) == previous_windows_file:
+                          auto.add("ps-lolbin-remote-exec")
+                  if operator == "&&" and previous_chmod_file:
+                      launcher = SHELL_RUN_RE.match(stage)
+                      target = SHELL_TARGET_RE.match(stage, launcher.end() if launcher else 0)
+                      if target:
+                          path = shell_word(target[0])
+                          if (launcher or "/" in path) and path.removeprefix("./") == previous_chmod_file:
+                              auto.add("shell-pipe-to-shell")
+
+                  previous_windows_file = None
+                  previous_download_file = False
+                  if certutil := CERTUTIL_RE.fullmatch(stage):
+                      if "-urlcache" in certutil["options"].lower().split():
+                          flags.add("flag-certutil-urlcache")
+                          if literal_paths:
+                              previous_windows_file = windows_file(certutil["file"])
+                  elif re.match(r"certutil(?:\.exe)?(?=[ \t]).*[ \t]-urlcache(?=[ \t]|$)", stage, re.IGNORECASE):
+                      flags.add("flag-certutil-urlcache")
+                  elif literal_paths:
+                      if download := DOWNLOAD_FILE_RE.fullmatch(GROUP_PREFIX_RE.sub("", stage, count=1)):
+                          previous_windows_file = windows_file(download["file"])
+                          previous_download_file = True
+                  if MSHTA_RE.match(stage):
+                      auto.add("ps-lolbin-remote-exec")
+
+                  evaluator = EVAL_RE.match(stage)
+                  previous_ps_content = ps_content(stage)
+                  if evaluator and ps_content(stage[evaluator.end():]):
+                      auto.add("ps-iex-remote-fetch")
+                  if (
+                      (evaluator and (evaluator.end() < len(stage) or stage.startswith("&")))
+                      or (previous_ps_content and not SHELL_FETCH_RE.match(stage))
+                      or FLAG_PS_RE.search(stage)
+                      or stage.lower() in {"irm", "iwr"}
+                  ):
+                      flags.add("flag-ps-remote-or-eval-cmdlet")
+
+                  if ps := PS_RE.match(stage):
+                      arguments, hidden = powershell_arguments(stage, ps.end())
+                      if ENCODED_RE.match(arguments):
+                          auto.add("ps-encoded-or-hidden-exec")
+                      command = PS_COMMAND_RE.match(arguments)
+                      payload = arguments[command.end():] if command else arguments
+                      if QUOTED_RE.fullmatch(payload):
+                          payload = unquote(payload)
+                      if payload and not payload.startswith("-"):
+                          if hidden:
+                              flags.add("flag-ps-remote-or-eval-cmdlet")
+                          if scan_ps_command:
+                              inner = set() if hidden else auto
+                              scan_form(payload, inner, flags, literal_paths=literal_paths, scan_ps_command=False)
+                              if hidden and inner:
+                                  auto.update(inner)
+                                  auto.add("ps-encoded-or-hidden-exec")
+
+                  previous_chmod_file = None
+                  if operator == "&&" and previous_shell_file:
+                      if chmod := CHMOD_RE.fullmatch(stage):
+                          target = shell_word(chmod[1]).removeprefix("./")
+                          if target == previous_shell_file:
+                              previous_chmod_file = target
+                  previous_shell_stdout, previous_shell_file = False, None
+                  if fetch := SHELL_FETCH_RE.match(stage):
+                      previous_shell_stdout, output = shell_download(fetch[1].lower(), stage[fetch.end():])
+                      if literal_paths and output and SHELL_FILE_RE.fullmatch(output):
+                          previous_shell_file = output.removeprefix("./")
+                  elif BASE64_RE.match(stage):
+                      words, _, to_pipe = shell_arguments(stage)
+                      previous_shell_stdout = to_pipe and ("-d" in words or "--decode" in words)
+                  elif substitution := PROCESS_SUB_RE.match(stage):
+                      fetch = SHELL_FETCH_RE.match(stage, substitution.end())
+                      if fetch and stage.endswith(")") and shell_download(fetch[1].lower(), stage[fetch.end():-1])[0]:
+                          auto.add("shell-pipe-to-shell")
+
+
+          def match_rules(forms: tuple[str, ...]) -> tuple[list[str], list[str]]:
+              auto, flags = set(), set()
+              for form in dict.fromkeys(forms):
+                  scan_form(form, auto, flags, literal_paths=form == forms[0])
+              return sorted(auto), sorted(flags) if not auto else []
+          PYTHON
+
+      - name: Check comment rules
+        shell: python3 -I {0}
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          import http.client
+          import importlib.util
+          import json
+          import math
+          import os
+          import re
+          import sys
+          import time
+          import unicodedata
+          import urllib.error
+          import urllib.request
+          from email.utils import parsedate_to_datetime
+
+          UNTRUSTED_ASSOCIATIONS = {"NONE", "FIRST_TIME_CONTRIBUTOR", "FIRST_TIMER"}
+
+          matcher_path = os.path.join(os.environ["RUNNER_TEMP"], "anti_spam_matcher.py")
+          spec = importlib.util.spec_from_file_location("anti_spam_matcher", matcher_path)
+          matcher = importlib.util.module_from_spec(spec)
+          spec.loader.exec_module(matcher)
+
+
+          ZERO_WIDTH_RE = re.compile(r"[\u00ad\u180e\u200b-\u200f\u202a-\u202e\u2060-\u206f\ufeff]")
+          LINE_CONTINUATION_RE = re.compile(
+              r"(?<!\x60)(?P<code_ticks>\x60{1,8})(?!\x60)[^\x60\r\n]*(?P=code_ticks)(?!\x60)"
+              r"|(?<=[ \t;|&,=(])\x60\r?\n|\\\r?\n"
+          )
+          INTRAWORD_BACKTICK_RE = re.compile(r"(?<=[A-Za-z0-9_-])\x60+(?=[A-Za-z0-9_-])")
+          INTRAWORD_QUOTES_RE = re.compile(r"""(?<=[A-Za-z0-9_-])(?:''|"")+(?=[A-Za-z0-9_-])""")
+          CONCAT_RE = re.compile(
+              r"""(['"])([A-Za-z0-9-]{1,24})\1[ \t]{0,8}\+[ \t]{0,8}(['"])([A-Za-z0-9-]{1,24})\3"""
+          )
+          FORMAT_RE = re.compile(
+              r"""(?P<quote>['"])(?P<template>[^'"\x60$\\\r\n]{1,96})(?P=quote)"""
+              r"""[ \t]{0,8}-f[ \t]{0,8}(?P<args>"""
+              r"""(?P<first>['"])[A-Za-z0-9-]{0,24}(?P=first)"""
+              r"""(?:[ \t]{0,8},[ \t]{0,8}(?P<next>['"])[A-Za-z0-9-]{0,24}(?P=next)){0,7})""",
+              re.IGNORECASE,
+          )
+          PLACEHOLDER_RE = re.compile(r"\{([0-7])\}")
+          TABLE_TOKEN_RE = re.compile(r"`+|\|")
+          TABLE_DELIMITER_RE = re.compile(r":?-+:?")
+          BLOCKQUOTE_RE = re.compile(r"(?:[ \t]*+>[ \t]*+)++")
+          FENCE_RE = re.compile(r" {0,3}(`{3,}|~{3,})")
+
+
+          def escaped(line: str, offset: int) -> bool:
+              start = offset
+              while start and line[start - 1] == "\\":
+                  start -= 1
+              return (offset - start) % 2 == 1
+
+
+          def table_cells(line: str) -> list[str] | None:
+              if "|" not in line:
+                  return None
+              line = line.strip()
+              tokens = list(TABLE_TOKEN_RE.finditer(line))
+              # Pair equal-length backtick runs in linear time, including unmatched runs.
+              next_tick, closing = {}, {}
+              for index in range(len(tokens) - 1, -1, -1):
+                  token = tokens[index]
+                  if token[0] != "|":
+                      length = token.end() - token.start()
+                      if length in next_tick:
+                          closing[index] = next_tick[length]
+                      next_tick[length] = index
+
+              separators = []
+              index = 0
+              while index < len(tokens):
+                  token = tokens[index]
+                  if not escaped(line, token.start()):
+                      if index in closing:
+                          index = closing[index]
+                      elif token[0] == "|":
+                          separators.append(token.start())
+                  index += 1
+              if not separators:
+                  return None
+              bounds = [-1, *separators, len(line)]
+              cells = [line[left + 1:right] for left, right in zip(bounds, bounds[1:])]
+              return cells[int(separators[0] == 0):len(cells) - int(separators[-1] == len(line) - 1)]
+
+
+          def markdown_commands(body: str) -> str:
+              lines = []
+              for raw in body.splitlines(keepends=True):
+                  quote = BLOCKQUOTE_RE.match(raw)
+                  depth = quote[0].count(">") if quote else 0
+                  lines.append((depth, raw[quote.end():] if quote else raw, raw))
+              output = []
+              index = 0
+              fence = ""
+              fence_depth = 0
+              while index < len(lines):
+                  depth, line, raw = lines[index]
+                  if depth < fence_depth:
+                      fence = ""
+                      fence_depth = 0
+                  if marker := FENCE_RE.match(line):
+                      if not fence:
+                          fence = marker[1]
+                          fence_depth = depth
+                      elif depth == fence_depth and marker[1].startswith(fence) and not line[marker.end():].strip():
+                          fence = ""
+                          fence_depth = 0
+                      output.append(raw)
+                      index += 1
+                      continue
+                  delimiter = lines[index + 1][1].strip() if index + 1 < len(lines) and lines[index + 1][0] == depth else ""
+                  if not fence and "|" in line and delimiter.startswith(("|", "-", ":")) and "-" in delimiter:
+                      columns = delimiter.removeprefix("|").removesuffix("|").split("|")
+                      if all(TABLE_DELIMITER_RE.fullmatch(column.strip()) for column in columns):
+                          header = table_cells(line)
+                          if header and len(header) == len(columns):
+                              # Blank lines break command chains between cells and rows.
+                              output.extend(("\n\n", "\n\n".join(header), "\n\n"))
+                              index += 2
+                              while index < len(lines) and lines[index][0] == depth and (cells := table_cells(lines[index][1])):
+                                  output.extend(("\n\n".join(cells), "\n\n"))
+                                  index += 1
+                              continue
+                  output.append(raw)
+                  index += 1
+              return "".join(output)
+
+
+          def expand_format(match: re.Match[str]) -> str:
+              # A small literal subset of PowerShell format strings. No code evaluation.
+              template = match["template"]
+              args = re.findall(r"""['"]([A-Za-z0-9-]{0,24})['"]""", match["args"])
+              placeholders = PLACEHOLDER_RE.findall(template)
+              remainder = PLACEHOLDER_RE.sub("", template)
+              if not placeholders or "{" in remainder or "}" in remainder:
+                  return match[0]
+              if any(int(index) >= len(args) for index in placeholders):
+                  return match[0]
+              return match["quote"] + PLACEHOLDER_RE.sub(lambda item: args[int(item[1])], template) + match["quote"]
+
+
+          def normalize(body: str) -> tuple[str, str]:
+              base = ZERO_WIDTH_RE.sub("", unicodedata.normalize("NFKC", body))
+              folded = LINE_CONTINUATION_RE.sub(lambda match: match[0] if match["code_ticks"] else "", base)
+              folded = INTRAWORD_BACKTICK_RE.sub("", folded)
+              folded = INTRAWORD_QUOTES_RE.sub("", folded)
+              folded = FORMAT_RE.sub(expand_format, folded)
+              for _ in range(4):
+                  collapsed = CONCAT_RE.sub(r"'\2\4'", folded)
+                  if collapsed == folded:
+                      break
+                  folded = collapsed
+              return base, folded
+
+
+          MAX_WAIT_BUDGET = 90
+          MAX_ATTEMPTS = 3
+          NETWORK_ERRORS = (urllib.error.URLError, TimeoutError, ConnectionError, http.client.IncompleteRead)
+
+
+          def retry_delay(attempt: int, headers, rate_limited: bool) -> float:
+              now = time.time()
+              delays = []
+              retry_after = headers.get("Retry-After")
+              if retry_after:
+                  try:
+                      delays.append(int(retry_after))
+                  except ValueError:
+                      try:
+                          delays.append(parsedate_to_datetime(retry_after).timestamp() - now)
+                      except (ValueError, TypeError, OverflowError, OSError):
+                          pass
+              if rate_limited:
+                  reset = headers.get("X-RateLimit-Reset")
+                  remaining = headers.get("X-RateLimit-Remaining", "").strip()
+                  # A reset with positive primary quota belongs to the primary
+                  # window, even while a secondary limit is blocking requests.
+                  if reset and remaining in ("", "0"):
+                      try:
+                          delays.append(int(reset) - math.floor(now))
+                      except ValueError:
+                          pass
+                  if not delays:
+                      return 60 * 2 ** attempt
+              return max([2 ** attempt, *delays])
+
+
+          def is_rate_limited(status: int | None, headers, error_body: bytes) -> bool:
+              if status == 429:
+                  return True
+              if status != 403:
+                  return False
+              return (
+                  headers.get("Retry-After") is not None
+                  or headers.get("X-RateLimit-Remaining", "").strip() == "0"
+                  or b"secondary rate limit" in error_body.lower()
+                  or b"secondary-rate-limit" in error_body.lower()
+                  or any(
+                      "secondary" in value.lower()
+                      for name, value in headers.items()
+                      if "ratelimit" in name.lower() or "rate-limit" in name.lower()
+                  )
+              )
+
+
+          class CommentRequestError(Exception):
+              def __init__(self, method: str, reason: str, follow_up: str):
+                  super().__init__(reason)
+                  self.method = method
+                  self.follow_up = follow_up
+
+
+          class RetryBudget:
+              def __init__(self):
+                  self.remaining = MAX_WAIT_BUDGET
+
+              def wait(self, method: str, delay: float, reason: str, follow_up: str) -> None:
+                  if delay > self.remaining:
+                      raise CommentRequestError(
+                          method,
+                          f"{reason}. Required wait {math.ceil(delay)}s exceeds remaining retry budget "
+                          f"of {math.floor(self.remaining)}s",
+                          follow_up,
+                      )
+                  self.remaining -= delay
+                  time.sleep(delay)
+
+
+          def request_comment(method: str, url: str, token: str, budget: RetryBudget, recheck=None):
+              request = urllib.request.Request(
+                  url,
+                  method=method,
+                  headers={
+                      "Authorization": f"Bearer {token}",
+                      "Accept": "application/vnd.github+json",
+                      "X-GitHub-Api-Version": "2022-11-28",
+                      "User-Agent": "solostone-anti-spam",
+                      "Cache-Control": "no-cache",
+                  },
+              )
+              api_follow_up = "Check GitHub API status and the current comment before rerunning."
+              for attempt in range(MAX_ATTEMPTS):
+                  if recheck is not None and not recheck():
+                      return None
+                  headers = {}
+                  error_body = b""
+                  try:
+                      with urllib.request.urlopen(request, timeout=15) as response:
+                          status = response.status
+                          headers = response.headers
+                          if method == "GET" and status == 200:
+                              comment = json.load(response)
+                              if not isinstance(comment, dict):
+                                  raise ValueError
+                              return status, comment
+                  except urllib.error.HTTPError as error:
+                      with error:
+                          status = error.code
+                          headers = error.headers or {}
+                          if status == 403:
+                              try:
+                                  error_body = error.read(8192)
+                              except NETWORK_ERRORS:
+                                  pass
+                  except NETWORK_ERRORS:
+                      status = None
+                  except ValueError:
+                      raise CommentRequestError(method, "Invalid JSON response", api_follow_up) from None
+
+                  if status == 404 or (method == "DELETE" and status == 204):
+                      return status, None
+                  reason = f"HTTP {status}" if status is not None else "Network request did not complete"
+                  follow_up = api_follow_up
+                  rate_limited = is_rate_limited(status, headers, error_body)
+                  if rate_limited:
+                      reason += " rate limit"
+                      follow_up = "Wait for GitHub's rate limit to clear before rerunning."
+                  elif status == 403:
+                      raise CommentRequestError(
+                          method, "HTTP 403 permission denied", "Check the job token's Issues write permission."
+                      )
+                  retryable = rate_limited or status is None or 500 <= status <= 599
+                  if not retryable or attempt == MAX_ATTEMPTS - 1:
+                      if retryable:
+                          reason += " after retry attempts"
+                      raise CommentRequestError(method, reason, follow_up)
+                  budget.wait(method, retry_delay(attempt, headers, rate_limited), reason, follow_up)
+
+
+          def report(comment_id: int, status: str, rules=(), level: str = "notice", follow_up: str = "") -> None:
+              # Only fixed statuses, numeric IDs, and rule names appear in public output.
+              matched = ", ".join(rules)
+              print(f"::{level} title=Comment check::Comment {comment_id}. {status}"
+                    + (f" Matched rules {matched}." if matched else ""))
+              summary_path = os.environ.get("GITHUB_STEP_SUMMARY")
+              if summary_path:
+                  with open(summary_path, "a", encoding="utf-8") as summary:
+                      summary.write(f"## Comment check\n\n- Comment ID {comment_id}\n- {status}\n")
+                      if matched:
+                          summary.write(f"- Matched rules: {matched}\n")
+                      if follow_up:
+                          summary.write(f"- {follow_up}\n")
+
+
+          def main() -> int:
+              with open(os.environ["GITHUB_EVENT_PATH"], encoding="utf-8") as event_file:
+                  comment_id = int(json.load(event_file)["comment"]["id"])
+              api_url = os.environ.get("GITHUB_API_URL", "https://api.github.com").rstrip("/")
+              repo = os.environ["GITHUB_REPOSITORY"]
+              url = f"{api_url}/repos/{repo}/issues/comments/{comment_id}"
+              token = os.environ.get("GITHUB_TOKEN")
+              auto = []
+              budget = RetryBudget()
+
+              def scan_live() -> bool:
+                  nonlocal auto
+                  status, comment = request_comment("GET", url, token, budget)
+                  if status == 404:
+                      report(comment_id, "Comment no longer available (GET HTTP 404).")
+                      return False
+                  user = comment.get("user") or {}
+                  if comment.get("author_association") not in UNTRUSTED_ASSOCIATIONS or user.get("type") == "Bot":
+                      return False
+                  body = markdown_commands(str(comment.get("body") or ""))
+                  # Keep the original arguments first for literal filename comparisons.
+                  auto, flags = matcher.match_rules((body, *normalize(body)))
+                  if flags:
+                      report(comment_id, "Flagged for review.", flags, level="warning")
+                  return bool(auto)
+
+              try:
+                  if not token:
+                      raise CommentRequestError("GET", "GITHUB_TOKEN unavailable", "Check the job token configuration.")
+                  # Repeat the live check after any delay before retrying DELETE.
+                  result = request_comment("DELETE", url, token, budget, recheck=scan_live)
+              except CommentRequestError as error:
+                  operation = "Deletion failed" if error.method == "DELETE" else "Could not read live comment"
+                  report(
+                      comment_id, f"{operation} ({error}).", auto, level="error",
+                      follow_up=error.follow_up,
+                  )
+                  return 1
+
+              if result is not None:
+                  status, _ = result
+                  if status == 204:
+                      report(comment_id, "Deletion confirmed (HTTP 204).", auto)
+                  else:
+                      report(comment_id, "Comment no longer available (DELETE HTTP 404).", auto)
+              return 0
+
+
+          if __name__ == "__main__":
+              sys.exit(main())

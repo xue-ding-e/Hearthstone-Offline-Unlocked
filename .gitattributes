@@ -1,0 +1,3 @@
+* text=auto eol=lf
+# Binding manifests use trailing tabs for empty TSV fields.
+plugin/client-bindings.txt whitespace=-blank-at-eol

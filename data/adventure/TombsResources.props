@@ -1,0 +1,7 @@
+<Project>
+  <ItemGroup>
+    <EmbeddedResource Include="$(MSBuildThisFileDirectory)tombs-of-terror-v1.json" LogicalName="SoloStone.Runs.tombs-of-terror-v1.json" />
+    <EmbeddedResource Include="$(MSBuildThisFileDirectory)uldum-pools.txt" LogicalName="SoloStone.Tombs.uldum-pools.txt" />
+    <EmbeddedResource Include="$(MSBuildThisFileDirectory)uldum/*.json" LogicalName="SoloStone.Tombs.%(Filename)%(Extension)" />
+  </ItemGroup>
+</Project>

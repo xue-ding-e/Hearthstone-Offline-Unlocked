@@ -1,0 +1,39 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType><TargetFramework>net10.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../shared/RepoRoot.cs" Link="RepoRoot.cs" />
+    <Compile Include="../../plugin/arena/ArenaContract.cs" />
+    <Compile Include="../../plugin/arena/ArenaStubService.cs" />
+    <Compile Include="../shared/NativeArenaBoundaryMocks.cs" Link="NativeArenaBoundaryMocks.cs" />
+    <Compile Include="../../plugin/NativeHomeUI.cs" Link="NativeHomeUI.cs" />
+    <Compile Include="../../plugin/NativeMenuFlow.cs" Link="NativeMenuFlow.cs" />
+    <Compile Include="../../plugin/NativeStrings.cs" Link="NativeStrings.cs" />
+    <Compile Include="../../plugin/StatusRoutine.cs" Link="StatusRoutine.cs" />
+    <Compile Include="../../plugin/ProfileStartupStatus.cs" Link="ProfileStartupStatus.cs" />
+    <Compile Include="../../plugin/TurnBannerHoldRules.cs" Link="TurnBannerHoldRules.cs" />
+    <Compile Include="../../plugin/TrackerSizing.cs" Link="TrackerSizing.cs" />
+    <Compile Include="../../plugin/LocalOptionsRecovery.cs" Link="LocalOptionsRecovery.cs" />
+    <Compile Include="../../plugin/BoardCornerLists.cs" Link="BoardCornerLists.cs" />
+    <Compile Include="../../plugin/NativeVisualOwnership.cs" Link="NativeVisualOwnership.cs" />
+  </ItemGroup>
+  <Target Name="ExtractCraftingBatch" BeforeTargets="CoreCompile">
+    <Exec Command="&quot;$(SoloStonePython)&quot; -X utf8 &quot;$(MSBuildProjectDirectory)/extract_arena.py&quot; &quot;$(IntermediateOutputPath)Arena.g.cs&quot;" />
+    <Exec Command="&quot;$(SoloStonePython)&quot; -X utf8 &quot;$(MSBuildProjectDirectory)/extract_crafting.py&quot; &quot;$(IntermediateOutputPath)CraftingBatch.g.cs&quot;" />
+    <Exec Command="&quot;$(SoloStonePython)&quot; -X utf8 &quot;$(MSBuildProjectDirectory)/extract_matchmaking.py&quot; &quot;$(IntermediateOutputPath)Matchmaking.g.cs&quot;" />
+    <Exec Command="&quot;$(SoloStonePython)&quot; -X utf8 &quot;$(MSBuildProjectDirectory)/extract_gameplay_rank.py&quot; &quot;$(IntermediateOutputPath)GameplayRank.g.cs&quot;" />
+    <Exec Command="&quot;$(SoloStonePython)&quot; -X utf8 &quot;$(MSBuildProjectDirectory)/extract_board_scene.py&quot; &quot;$(IntermediateOutputPath)BoardScene.g.cs&quot;" />
+    <Exec Command="&quot;$(SoloStonePython)&quot; -X utf8 &quot;$(MSBuildProjectDirectory)/extract_local_link.py&quot; &quot;$(IntermediateOutputPath)ClientLink.g.cs&quot;" />
+    <Exec Command="&quot;$(SoloStonePython)&quot; -X utf8 &quot;$(MSBuildProjectDirectory)/extract_cashin.py&quot; &quot;$(IntermediateOutputPath)CashIn.g.cs&quot;" />
+    <ItemGroup>
+      <Compile Include="$(IntermediateOutputPath)Arena.g.cs" />
+      <Compile Include="$(IntermediateOutputPath)CraftingBatch.g.cs" />
+      <Compile Include="$(IntermediateOutputPath)Matchmaking.g.cs" />
+      <Compile Include="$(IntermediateOutputPath)GameplayRank.g.cs" />
+      <Compile Include="$(IntermediateOutputPath)BoardScene.g.cs" />
+      <Compile Include="$(IntermediateOutputPath)ClientLink.g.cs" />
+      <Compile Include="$(IntermediateOutputPath)CashIn.g.cs" />
+    </ItemGroup>
+  </Target>
+</Project>

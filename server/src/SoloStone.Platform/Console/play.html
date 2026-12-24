@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="referrer" content="no-referrer">
+<link rel="stylesheet" href="/play.css">
+<title>炉石传说离线畅玩版 · 好友约战</title>
+<script src="/play.js" defer></script>
+</head>
+<body>
+<header>
+ <a class="brand" href="/"><svg width="38" height="38" viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="12" fill="#64e1bd"/><path fill="#082830" d="m22 4 5 13 13 5-13 5-5 13-5-13-13-5 13-5Z"/><path fill="#f9d493" d="m22 15 6 7-6 7-6-7Z"/></svg>炉石传说离线畅玩版</a>
+ <nav><a href="#start">怎么玩</a><a href="#more">其他下载</a><a href="#versions">历史版本</a></nav>
+ <span class="state" id="state" role="status"><i></i><span id="health">正在连接</span></span>
+</header>
+<main>
+<section class="hero">
+  <div class="intro">
+    <div class="kicker">Hearthstone Offline Unlocked <span> / </span> <span id="version">社区版</span></div>
+    <h1>离线畅玩，<br>随时约战。</h1>
+    <p>直接开玩，全卡、外观与无限粉尘一次开启。<br>也可保留原版进度，或在局域网邀请指定好友。</p>
+    <a class="primary" id="play" href="/download/SoloStone-Play.exe" download>
+      <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>
+      下载完整懒人包
+    </a>
+    <div class="hint">Windows 10 / 11 · 64 位<span id="bytes"></span> · 程序包不含游戏本体</div>
+    <p class="alternate" hidden id="small"><a href="/download/SoloStone-Start.exe" download>也可下载轻量启动器</a><span id="size"></span> · 自动续传</p>
+  </div>
+  <div class="art" aria-hidden="true">
+   <svg viewBox="0 0 538 454" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+     <linearGradient id="face" x1="0" y1="0" x2="0.65" y2="1"><stop stop-color="#107879"/><stop offset=".55" stop-color="#095459"/><stop offset="1" stop-color="#093039"/></linearGradient>
+     <linearGradient id="back" x1="0" y1="1" x2=".6" y2="0"><stop stop-color="#112332"/><stop offset="1" stop-color="#254759"/></linearGradient>
+     <linearGradient id="gold" x1="0" y1="0" x2=".7" y2="1"><stop stop-color="#fff3d1"/><stop offset=".5" stop-color="#d8ac60"/><stop offset="1" stop-color="#fff4c8"/></linearGradient>
+     <radialGradient id="halo"><stop stop-color="#36eee0" stop-opacity=".54"/><stop offset="1" stop-color="#36eee0" stop-opacity="0"/></radialGradient>
+     <g id="card"><rect width="193" height="279" rx="17" fill="url(#back)" stroke="#82a2af" stroke-width="2"/><rect x="11" y="11" width="171" height="257" rx="10" fill="none" stroke="#88b5bd"/>
+      <path d="M97 22 171 139 97 257 22 139Z" fill="none" stroke="#83adb7"/>
+      <circle cx="96.5" cy="139" r="55" fill="none" stroke="#83adb7"/></g>
+     <path id="star" d="M0 -16 4 -4 16 0 4 4 0 16 -4 4 -16 0 -4 -4Z"/>
+    </defs>
+    <ellipse cx="270" cy="225" rx="267" ry="215" fill="url(#halo)"/>
+    <g fill="none" stroke="#92d5c9" opacity=".36"><circle cx="274" cy="221" r="186"/><circle cx="274" cy="221" r="202" stroke-dasharray="2 8"/><ellipse cx="266" cy="227" rx="256" ry="88" transform="rotate(-26 266 227)"/></g>
+    <g transform="translate(66 118) rotate(-23 96 139)"><use href="#card"/></g>
+    <g transform="translate(269 89) rotate(23 96 139)"><use href="#card"/></g>
+    <g transform="translate(165 60) rotate(-5 107 155)">
+     <rect x="-4" y="10" width="215" height="310" rx="21" fill="#061821" opacity=".55"/>
+     <rect x="0" y="0" width="215" height="310" rx="20" fill="url(#face)" stroke="url(#gold)" stroke-width="3"/>
+     <rect x="11" y="11" width="193" height="288" rx="13" fill="none" stroke="#e4c284"/>
+     <g fill="none" stroke="#cfb77f" opacity=".9">
+      <path d="M107 25 189 155 107 285 26 155Z M107 36 181 155 107 274 34 155Z"/>
+      <path d="M11 88 Q77 88 77 11M138 11 Q138 88 204 88M11 222 Q77 222 77 299M138 299 Q138 222 204 222"/>
+      <circle cx="107" cy="155" r="79"/><circle cx="107" cy="155" r="73"/><circle cx="107" cy="155" r="64" stroke-dasharray="2 4"/>
+     </g>
+     <g fill="url(#gold)"><use href="#star" x="34" y="37"/><use href="#star" x="181" y="274"/>
+      <path d="m107 75 17 58 53 22-53 21-17 58-18-58-52-21 52-22Z"/>
+      <path d="m58 105 49 27 49-27-26 50 26 49-49-27-49 27 26-49Z" opacity=".83"/>
+     </g>
+     <path d="m107 117 33 38-33 38-33-38Z" fill="#063941" stroke="#ffe6a7" stroke-width="3"/>
+     <path d="m107 129 20 26-20 26-20-26Z" fill="#72f0d6"/><path d="m107 129 20 26h-20Z" fill="#f6fff9"/><path d="m107 181-20-26h20Z" fill="#1ab09d"/>
+    </g>
+    <g fill="#f6db98"><use href="#star" transform="translate(108 65) scale(.95)"/><use href="#star" transform="translate(455 323) scale(1.1)"/><use href="#star" transform="translate(397 47) scale(.57)"/></g>
+   </svg>
+  </div>
+</section>
+<section class="endpoint" aria-labelledby="addressLabel">
+ <span id="addressLabel">对战区地址</span>
+ <code id="address">正在读取…</code>
+ <button type="button" id="copy" disabled>复制地址</button>
+ <span class="auto">一键包已预填，老版本可手动输入</span>
+</section>
+<section class="steps" id="direct" hidden>
+ <h2>直接启动你想玩的模式</h2>
+ <p>下面三个小程序首次启动会自动下载和校验完整包。以后复用本地文件。只需选择一个，保留下载时的文件名。</p>
+ <div class="extras direct">
+ <a href="/download/SoloStone-Join.exe" download><strong>进入大厅</strong><span>加入朋友的房间</span><em>↓</em></a>
+ <a href="/download/SoloStone-Create.exe" download><strong>创建房间</strong><span>组好套牌，邀请好友</span><em>↓</em></a>
+ <a href="/download/SoloStone-Practice.exe" download><strong>离线练习</strong><span>下载完成后可断网玩</span><em>↓</em></a>
+ </div>
+</section>
+<section class="steps" id="start">
+ <h2>第一次开局</h2>
+ <div class="three">
+  <article><b>01</b><h3>直接开玩</h3><p>打开 SoloStone-Play.exe，选择「直接开玩 · 全解锁」。首次使用选择自己的游戏目录或备份。以后直接启动，无需选档。</p></article>
+  <article><b>02</b><h3>组牌与分享</h3><p>自由组牌，复制整套列表或纯代码。主界面按 F7 可调整收藏、金币、粉尘和金色偏好。原版进度单独保留。</p></article>
+  <article><b>03</b><h3>约战好友</h3><p>双方在「好友约战」上线，用编号找到对方。选牌后发起邀请，收到邀请的人确认后才开局。也可以直接用房间号加入。</p></article>
+ </div>
+</section>
+<section id="more">
+ <h2>其他下载</h2>
+ <div class="extras">
+ <a href="/download/SoloStone-Player-Setup.exe" download><strong>纯玩家安装器</strong><span>仅联机 · 手动填地址</span><em>↓</em></a>
+ <a href="/download/SoloStone-Sandbox-Setup.exe" download><strong>单机增强安装器</strong><span>使用自己的原版或备份</span><em>↓</em></a>
+ <a href="/download/SoloStone-Players-win-x64.zip" download><strong>桌面便携版</strong><span>解压后打开 02-Player.cmd</span><em>↓</em></a>
+ </div>
+ <div class="notice"><h3>没有原版客户端，可以玩吗？</h3><p>桌面离线练习、自由组牌和局域网对战无需安装原版或战网。使用游戏画面需要自己的 37.2.0 Build 258741 客户端或个人 .ssclient 归档。选择「游戏内联机」后，主页按 F6 约战，F9 显示对局面板，F8 核对牌序。</p></div>
+</section>
+<section id="versions">
+ <h2>历史版本</h2>
+ <p>选择指定版本的社区程序。联机请匹配运营方的引擎版本。这里不含官方客户端。</p>
+ <div id="shelf" aria-live="polite">正在读取版本…</div>
+</section>
+<footer><span>基于 SoloStone · 非官方社区项目</span><a href="/SHA256SUMS.txt" download>下载 SHA-256 校验清单 ↗</a></footer>
+</main>
+</body>
+</html>

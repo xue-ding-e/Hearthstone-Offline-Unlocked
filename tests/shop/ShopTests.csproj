@@ -1,0 +1,76 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><DefineConstants>$(DefineConstants);NATIVE_SHOP_POLICY_TEST;NATIVE_SHOP_LEDGER_TEST</DefineConstants></PropertyGroup>
+  <ItemGroup><Compile Include="../../plugin/NativeShop.cs" Link="NativeShop.cs" /><Compile Include="../../plugin/GameTypes.cs" Link="GameTypes.cs" /><Compile Include="../../plugin/NativeShopDecks.cs" /><Compile Include="../../plugin/NativeShopArtMath.cs" /><Compile Include="../../plugin/NativeUIProjection.cs" /></ItemGroup>
+  <Import Project="../../data/packs/FairPackResources.props" />
+  <PropertyGroup><EngineSource>true</EngineSource><OutputType>Exe</OutputType><TargetFramework>net10.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings></PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../plugin/NativeStrings.cs" Link="NativeStrings.cs" />
+    <Compile Include="../../plugin/NativeShopOpenText.cs" Link="NativeShopOpenText.cs" />
+    <Compile Include="../../plugin/LocalCrafting.cs" />
+    <Compile Include="../../plugin/LocalCraftingLedger.cs" />
+    <Compile Include="../shared/MiniJSON.cs" Link="MiniJSON.cs" />
+    <Compile Include="../shared/UnityStandIns.cs" Link="UnityStandIns.cs" />
+    <Compile Include="../shared/RepoRoot.cs" Link="RepoRoot.cs" />
+    <Compile Include="../shared/PerformanceWindow.cs" Link="PerformanceWindow.cs" />
+    <Compile Include="../shared/ProfileTestPaths.cs" Link="ProfileTestPaths.cs" />
+    <Compile Include="../../plugin/LocalProfile.cs" Link="LocalProfile.cs" />
+    <Compile Include="../../plugin/Runs/RunProgress.cs" />
+    <Compile Include="../../plugin/DeckStats.cs" Link="DeckStats.cs" />
+    <Compile Include="../../plugin/LocalAchievements.cs" Link="LocalAchievements.cs" />
+    <Compile Include="../../plugin/LocalAchievementCosmeticCopy.cs" Link="LocalAchievementCosmeticCopy.cs" />
+    <Compile Include="../../plugin/GameLanguage.cs" Link="GameLanguage.cs" />
+    <Compile Include="../../plugin/LocalProfileAchievements.cs" Link="LocalProfileAchievements.cs" />
+    <Compile Include="../../plugin/LocalProfileCheats.cs" />
+    <Compile Include="../../plugin/ProfileCatalog.cs" />
+    <Compile Include="../../plugin/OfflineGuard.cs" />
+    <Compile Include="../../plugin/LocalClassRewards.cs" />
+    <Compile Include="../../plugin/LocalEconomy.cs" Link="LocalEconomy.cs" />
+    <Compile Include="../../plugin/StableSeed.cs" Link="StableSeed.cs" />
+    <Compile Include="../../plugin/LocalRewardPresentation.cs" Link="LocalRewardPresentation.cs" />
+    <Compile Include="../../plugin/LocalCardCatalog.cs" Link="LocalCardCatalog.cs" />
+    <Compile Include="../../plugin/LocalDecks.cs" Link="LocalDecks.cs" />
+    <Compile Include="../../plugin/LocalDeckCards.cs" Link="LocalDeckCards.cs" />
+    <Compile Include="../../plugin/LocalCollectionUI.cs" Link="LocalCollectionUI.cs" />
+    <PackageReference Include="HarmonyX" Version="2.9.0" />
+  </ItemGroup>
+<PropertyGroup><DefineConstants>$(DefineConstants);ENGINE_SOURCE</DefineConstants></PropertyGroup><ItemGroup><ProjectReference Include="../../engine/SabberStoneCore/SabberStoneCore.csproj" SetTargetFramework="TargetFramework=net10.0" /></ItemGroup>
+  <ItemGroup>
+    <Compile Include="../../plugin/RecipeLibrary.cs" />
+    <Compile Include="../../plugin/LocalShop.cs" Link="LocalShop.cs" />
+    <Compile Include="../../plugin/BoardChoice.cs" Link="BoardChoice.cs" />
+    <Compile Include="../../plugin/LadderRules.cs" Link="LadderRules.cs" />
+    <Compile Include="../../plugin/LocalProfileLadder.cs" Link="LocalProfileLadder.cs" />
+    <Compile Include="../../plugin/LocalProfileSeason.cs" Link="LocalProfileSeason.cs" />
+    <Compile Include="../../plugin/LocalLadderMilestones.cs" Link="LocalLadderMilestones.cs" />
+    <Compile Include="../../plugin/LocalProfileMilestones.cs" Link="LocalProfileMilestones.cs" />
+    <Compile Include="../../plugin/FairPackRules.cs" Link="FairPackRules.cs" />
+    <EmbeddedResource Include="../../data/shop/catalog-v1.json" LogicalName="SoloStone.Shop.catalog-v1.json" />
+    <EmbeddedResource Include="../../data/npc/cosmetics-v1.json" LogicalName="SoloStone.Shop.npc-cosmetics-v1.json" />
+    <EmbeddedResource Include="../../data/pools/offline-standard-v1.json" LogicalName="SoloStone.Shop.active-pool.json" />
+    <None Include="../../data/shop/recipes-v1.json" Link="recipes-v1.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../fixtures/profile-saves/*.xml" LinkBase="profile-fixtures" CopyToOutputDirectory="PreserveNewest" />
+    <EmbeddedResource Include="../../data/shop/recipes-v1.json" LogicalName="SoloStone.Shop.recipes-v1.json" />
+  </ItemGroup>
+  <Target Name="ExtractTestControlShop" BeforeTargets="CoreCompile">
+    <Exec Command="&quot;$(SoloStonePython)&quot; -X utf8 &quot;$(MSBuildProjectDirectory)/extract_test_control_shop.py&quot; &quot;$(IntermediateOutputPath)TestControlShop.g.cs&quot;" />
+    <ItemGroup><Compile Include="$(IntermediateOutputPath)TestControlShop.g.cs" /></ItemGroup>
+  </Target>
+  <ItemGroup><Compile Include="../shared/CosmeticsFixture.cs" Link="CosmeticsFixture.cs" /></ItemGroup>
+  <Target Name="ExtractNativeShop" BeforeTargets="CoreCompile">
+    <Exec Command="&quot;$(SoloStonePython)&quot; -X utf8 &quot;$(MSBuildProjectDirectory)/extract_native_shop.py&quot; &quot;$(IntermediateOutputPath)NativeShop.g.cs&quot;" />
+    <ItemGroup><Compile Include="$(IntermediateOutputPath)NativeShop.g.cs" /></ItemGroup>
+  </Target>
+  <ItemGroup>
+    <EmbeddedResource Include="../../data/progression/card-mastery.json" LogicalName="SoloStone.Progression.card-mastery.json" />
+    <Compile Include="../../plugin/LocalCardMastery.cs" Link="LocalCardMastery.cs" />
+  </ItemGroup>
+<ItemGroup><Compile Include="../../plugin/GrindTiers.cs" Link="GrindTiers.cs" /><Compile Include="../../plugin/NpcDifficultyIds.cs" Link="NpcDifficultyIds.cs" /></ItemGroup>
+  <ItemGroup>
+    <Compile Include="../../plugin/arena/ArenaContract.cs" />
+    <Compile Include="../../plugin/arena/DraftRules.cs" />
+    <Compile Include="../../plugin/arena/ArenaRun.cs" />
+    <Compile Include="../../plugin/arena/ArenaService.cs" />
+    <EmbeddedResource Include="../../data/arena/arena-rules-v1.json" LogicalName="SoloStone.Arena.arena-rules-v1.json" />
+    <EmbeddedResource Include="../../data/arena/legendary-groups-v1.json" LogicalName="SoloStone.Arena.legendary-groups-v1.json" />
+  </ItemGroup>
+</Project>

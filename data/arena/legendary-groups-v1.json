@@ -1,0 +1,2527 @@
+{
+  "version": 1,
+  "meta": "violet-hold",
+  "packageSize": 3,
+  "groups": [
+    {
+      "legendary": "CAP_106",
+      "hero": "HERO_01",
+      "theme": "Cannoneer Pirates",
+      "cards": [
+        "CAP_105",
+        "CAP_103",
+        "CAP_102"
+      ],
+      "synergy": {
+        "races": [
+          "PIRATE"
+        ],
+        "keywords": [
+          "Battlecry"
+        ],
+        "cardType": "MINION",
+        "curve": "midrange"
+      }
+    },
+    {
+      "legendary": "CATA_591",
+      "hero": "HERO_01",
+      "theme": "Discounted Reinforcements",
+      "cards": [
+        "CATA_897",
+        "DINO_433",
+        "TLC_600"
+      ],
+      "synergy": {
+        "races": [],
+        "keywords": [
+          "Taunt",
+          "Armor"
+        ],
+        "cardType": "ANY",
+        "curve": "control"
+      }
+    },
+    {
+      "legendary": "CORE_BT_781",
+      "hero": "HERO_01",
+      "theme": "Armor Fortress",
+      "cards": [
+        "DINO_400",
+        "TLC_601",
+        "CORE_AT_064"
+      ],
+      "synergy": {
+        "races": [],
+        "keywords": [],
+        "cardType": "WEAPON",
+        "curve": "control"
+      }
+    },
+    {
+      "legendary": "CORE_EX1_414",
+      "hero": "HERO_01",
+      "theme": "Enrage Charge",
+      "cards": [
+        "CORE_OG_149",
+        "JAIL_455",
+        "CORE_OG_218"
+      ],
+      "synergy": {
+        "races": [],
+        "keywords": [
+          "Charge"
+        ],
+        "cardType": "MINION",
+        "curve": "midrange"
+      }
+    },
+    {
+      "legendary": "DINO_401",
+      "hero": "HERO_01",
+      "theme": "Cleave Dragons",
+      "cards": [
+        "TIME_872",
+        "EDR_456",
+        "CORE_KAR_062"
+      ],
+      "synergy": {
+        "races": [
+          "DRAGON"
+        ],
+        "keywords": [
+          "Rush"
+        ],
+        "cardType": "MINION",
+        "curve": "midrange"
+      }
+    },
+    {
+      "legendary": "EDR_465",
+      "hero": "HERO_01",
+      "theme": "Dragon Rebirth",
+      "cards": [
+        "EDR_455",
+        "EDR_454",
+        "EDR_459"
+      ],
+      "synergy": {
+        "races": [
+          "DRAGON"
+        ],
+        "keywords": [
+          "Taunt",
+          "Deathrattle"
+        ],
+        "cardType": "MINION",
+        "curve": "control"
+      }
+    },
+    {
+      "legendary": "EDR_471",
+      "hero": "HERO_01",
+      "theme": "Armored Taunt",
+      "cards": [
+        "TLC_622",
+        "TLC_620",
+        "CORE_WON_350"
+      ],
+      "synergy": {
+        "races": [],
+        "keywords": [
+          "Taunt"
+        ],
+        "cardType": "MINION",
+        "curve": "control"
+      }
+    },
+    {
+      "legendary": "JAIL_421",
+      "hero": "HERO_01",
+      "theme": "Self-Damage Summon",
+      "cards": [
+        "CATA_582",
+        "TLC_601",
+        "JAIL_376"
+      ],
+      "synergy": {
+        "races": [
+          "BEAST"
+        ],
+        "keywords": [
+          "Charge"
+        ],
+        "cardType": "MINION",
+        "curve": "aggro"
+      }
+    },
+    {
+      "legendary": "TIME_714",
+      "hero": "HERO_01",
+      "theme": "Tempo Punish",
+      "cards": [
+        "TIME_716",
+        "CORE_BT_120",
+        "CORE_CS2_108"
+      ],
+      "synergy": {
+        "races": [
+          "DRAGON"
+        ],
+        "keywords": [
+          "Battlecry"
+        ],
+        "cardType": "MINION",
+        "curve": "control"
+      }
+    },
+    {
+      "legendary": "TLC_624",
+      "hero": "HERO_01",
+      "theme": "Damaged Resurrection",
+      "cards": [
+        "TIME_871",
+        "CORE_OG_218",
+        "JAIL_376"
+      ],
+      "synergy": {
+        "races": [],
+        "keywords": [
+          "Battlecry",
+          "Rush"
+        ],
+        "cardType": "MINION",
+        "curve": "midrange"
+      }
+    },
+    {
+      "legendary": "CORE_ULD_178",
+      "hero": "HERO_02",
+      "theme": "Elemental Stormfront",
+      "cards": [
+        "CORE_WC_042",
+        "TLC_225",
+        "DINO_406"
+      ],
+      "synergy": {
+        "races": [
+          "ELEMENTAL"
+        ],
+        "keywords": [],
+        "cardType": "MINION",
+        "curve": "midrange"
+      }
+    },
+    {
+      "legendary": "CATA_570",
+      "hero": "HERO_02",
+      "theme": "Big Draw Engine",
+      "cards": [
+        "CORE_AV_107",
+        "TIME_014",
+        "TLC_829"
+      ],
+      "synergy": {
+        "races": [],
+        "keywords": [
+          "Battlecry"
+        ],
+        "cardType": "MINION",
+        "curve": "control"
+      }
+    },
+    {
+      "legendary": "CORE_CATA_004",
+      "hero": "HERO_02",
+      "theme": "Lightning Volley",
+      "cards": [
+        "CORE_EX1_162",
+        "CORE_BOT_451",
+        "CATA_569"
+      ],
+      "synergy": {
+        "races": [],
+        "keywords": [],
+        "cardType": "MINION",
+        "curve": "midrange"
+      }
+    },
+    {
+      "legendary": "CORE_TRL_345",
+      "hero": "HERO_02",
+      "theme": "Spell Echo",
+      "cards": [
+        "CORE_EX1_238",
+        "CORE_EX1_259",
+        "TLC_227"
+      ],
+      "synergy": {
+        "races": [
+          "BEAST"
+        ],
+        "keywords": [
+          "Battlecry"
+        ],
+        "cardType": "MINION",
+        "curve": "midrange"
+      }
+    },
+    {
+      "legendary": "EDR_031",
+      "hero": "HERO_02",
+      "theme": "Deck Top Tempo",
+      "cards": [
+        "CATA_476",
+        "TIME_014",
+        "EDR_453"
+      ],
+      "synergy": {
+        "races": [
+          "DRAGON"
+        ],
+        "keywords": [],
+        "cardType": "ANY",
+        "curve": "control"
+      }
+    },
+    {
+      "legendary": "EDR_238",
+      "hero": "HERO_02",
+      "theme": "Titan Resurrection",
+      "cards": [
+        "FIR_778",
+        "TIME_102",
+        "FIR_923"
+      ],
+      "synergy": {
+        "races": [],
+        "keywords": [
+          "Battlecry"
+        ],
+        "cardType": "MINION",
+        "curve": "control"
+      }
+    },
+    {
+      "legendary": "JAIL_458",
+      "hero": "HERO_02",
+      "theme": "Elemental Arsenal",
+      "cards": [
+        "TIME_218",
+        "CORE_WON_351",
+        "CS3_022"
+      ],
+      "synergy": {
+        "races": [],
+        "keywords": [
+          "Battlecry"
+        ],
+        "cardType": "WEAPON",
+        "curve": "midrange"
+      }
+    },
+    {
+      "legendary": "TIME_013",
+      "hero": "HERO_02",
+      "theme": "Nature Spellstorm",
+      "cards": [
+        "TIME_213",
+        "TIME_214",
+        "TIME_216"
+      ],
+      "synergy": {
+        "races": [],
+        "keywords": [
+          "Elusive",
+          "Discover"
+        ],
+        "cardType": "MINION",
+        "curve": "midrange"
+      }
+    },
+    {
+      "legendary": "TLC_228",
+      "hero": "HERO_02",
+      "theme": "Elemental Burn",
+      "cards": [
+        "CORE_CS2_042",
+        "DINO_406",
+        "TLC_224"
+      ],
+      "synergy": {
+        "races": [
+          "ELEMENTAL"
+        ],
+        "keywords": [],
+        "cardType": "MINION",
+        "curve": "midrange"
+      }
+    },
+    {
+      "legendary": "TLC_229",
+      "hero": "HERO_02",
+      "theme": "Unique Tribes",
+      "cards": [
+        "TLC_222",
+        "TLC_464",
+        "DINO_412"
+      ],
+      "synergy": {
+        "races": [],
+        "keywords": [
+          "Quest"
+        ],
+        "cardType": "SPELL",
+        "curve": "midrange"
+      }
+    },
+    {
+      "legendary": "CAP_005",
+      "hero": "HERO_03",
+      "theme": "Stealth Discount",
+      "cards": [
+        "CAP_000",
+        "CAP_003",
+        "CAP_002"
+      ],
+      "synergy": {
+        "races": [],
+        "keywords": [
+          "Stealth"
+        ],
+        "cardType": "MINION",
+        "curve": "aggro"
+      }
+    },
+    {
+      "legendary": "EDR_526",
+      "hero": "HERO_03",
+      "theme": "Renferal Replay",
+      "cards": [
+        "EDR_523",
+        "CORE_DAL_720",
+        "EDR_540"
+      ],
+      "synergy": {
+        "races": [],
+        "keywords": [
+          "Battlecry"
+        ],
+        "cardType": "MINION",
+        "curve": "midrange"
+      }
+    },
+    {
+      "legendary": "CATA_481",
+      "hero": "HERO_03",
+      "theme": "Mind Devourer",
+      "cards": [
+        "JAIL_205",
+        "TIME_036",
+        "TLC_521"
+      ],
+      "synergy": {
+        "races": [],
+        "keywords": [
+          "Battlecry",
+          "Deathrattle"
+        ],
+        "cardType": "MINION",
+        "curve": "control"
+      }
+    },
+    {
+      "legendary": "CORE_CFM_781",
+      "hero": "HERO_03",
+      "theme": "Stealth Collector",
+      "cards": [
+        "CORE_BT_701",
+        "CAP_006",
+        "CORE_KAR_069"
+      ],
+      "synergy": {
+        "races": [],
+        "keywords": [
+          "Stealth"
+        ],
+        "cardType": "MINION",
+        "curve": "midrange"
+      }
+    },
+    {
+      "legendary": "CORE_RLK_567",
+      "hero": "HERO_03",
+      "theme": "Spell Cascade",
+      "cards": [
+        "CORE_EX1_145",
+        "CORE_EX1_129",
+        "TIME_770"
+      ],
+      "synergy": {
+        "races": [],
+        "keywords": [],
+        "cardType": "SPELL",
+        "curve": "midrange"
+      }
+    },
+    {
+      "legendary": "DINO_407",
+      "hero": "HERO_03",
+      "theme": "Mirror Thief",
+      "cards": [
+        "TIME_876",
+        "EDR_524",
+        "EDR_521"
+      ],
+      "synergy": {
+        "races": [
+          "BEAST",
+          "ELEMENTAL"
+        ],
+        "keywords": [],
+        "cardType": "MINION",
+        "curve": "midrange"
+      }
+    },
+    {
+      "legendary": "EDR_527",
+      "hero": "HERO_03",
+      "theme": "Deck Robbery",
+      "cards": [
+        "EDR_528",
+        "TIME_039",
+        "TLC_521"
+      ],
+      "synergy": {
+        "races": [
+          "BEAST"
+        ],
+        "keywords": [
+          "Battlecry"
+        ],
+        "cardType": "MINION",
+        "curve": "midrange"
+      }
+    },
+    {
+      "legendary": "JAIL_500",
+      "hero": "HERO_03",
+      "theme": "Replay Combo",
+      "cards": [
+        "JAIL_909",
+        "CORE_EX1_134",
+        "CORE_EX1_131"
+      ],
+      "synergy": {
+        "races": [],
+        "keywords": [],
+        "cardType": "SPELL",
+        "curve": "midrange"
+      }
+    },
+    {
+      "legendary": "JAIL_504",
+      "hero": "HERO_03",
+      "theme": "Counterfeit Coins",
+      "cards": [
+        "JAIL_503",
+        "JAIL_720",
+        "CATA_200"
+      ],
+      "synergy": {
+        "races": [],
+        "keywords": [
+          "Battlecry"
+        ],
+        "cardType": "MINION",
+        "curve": "midrange"
+      }
+    },
+    {
+      "legendary": "TLC_522",
+      "hero": "HERO_03",
+      "theme": "Fan of Blades",
+      "cards": [
+        "EDR_523",
+        "CORE_EX1_278",
+        "JAIL_706"
+      ],
+      "synergy": {
+        "races": [],
+        "keywords": [
+          "Stealth",
+          "Combo"
+        ],
+        "cardType": "MINION",
+        "curve": "midrange"
+      }
+    },
+    {
+      "legendary": "CATA_473",
+      "hero": "HERO_04",
+      "theme": "Shield Cascade",
+      "cards": [
+        "CORE_EX1_362",
+        "CORE_GVG_059",
+        "CORE_ICC_038"
+      ],
+      "synergy": {
+        "races": [],
+        "keywords": [
+          "Divine Shield"
+        ],
+        "cardType": "MINION",
+        "curve": "midrange"
+      }
+    },
+    {
+      "legendary": "CORE_EX1_383",
+      "hero": "HERO_04",
+      "theme": "Ashbringer Legacy",
+      "cards": [
+        "JAIL_329",
+        "EDR_253",
+        "CATA_472"
+      ],
+      "synergy": {
+        "races": [],
+        "keywords": [
+          "Divine Shield",
+          "Taunt",
+          "Deathrattle"
+        ],
+        "cardType": "MINION",
+        "curve": "control"
+      }
+    },
+    {
+      "legendary": "CORE_SW_047",
+      "hero": "HERO_04",
+      "theme": "Shield Handoff",
+      "cards": [
+        "MEND_801",
+        "TLC_428",
+        "TIME_017"
+      ],
+      "synergy": {
+        "races": [
+          "MECHANICAL"
+        ],
+        "keywords": [
+          "Divine Shield"
+        ],
+        "cardType": "MINION",
+        "curve": "midrange"
+      }
+    },
+    {
+      "legendary": "EDR_258",
+      "hero": "HERO_04",
+      "theme": "Unbreakable Wall",
+      "cards": [
+        "CATA_479",
+        "FIR_961",
+        "JAIL_330"
+      ],
+      "synergy": {
+        "races": [],
+        "keywords": [
+          "Divine Shield",
+          "Taunt"
+        ],
+        "cardType": "MINION",
+        "curve": "control"
+      }
+    },
+    {
+      "legendary": "EDR_259",
+      "hero": "HERO_04",
+      "theme": "Repeat Big Spells",
+      "cards": [
+        "CORE_TSC_076",
+        "EDR_255",
+        "DINO_424"
+      ],
+      "synergy": {
+        "races": [],
+        "keywords": [],
+        "cardType": "SPELL",
+        "curve": "control"
+      }
+    },
+    {
+      "legendary": "JAIL_118",
+      "hero": "HERO_04",
+      "theme": "Purging Light",
+      "cards": [
+        "CORE_GVG_061",
+        "MEND_802",
+        "MEND_900"
+      ],
+      "synergy": {
+        "races": [],
+        "keywords": [
+          "Battlecry"
+        ],
+        "cardType": "MINION",
+        "curve": "control"
+      }
+    },
+    {
+      "legendary": "MEND_804",
+      "hero": "HERO_04",
+      "theme": "Recruit Legion",
+      "cards": [
+        "MEND_800",
+        "MEND_803",
+        "MEND_900"
+      ],
+      "synergy": {
+        "races": [],
+        "keywords": [
+          "Battlecry"
+        ],
+        "cardType": "MINION",
+        "curve": "midrange"
+      }
+    },
+    {
+      "legendary": "TIME_EVENT_998",
+      "hero": "HERO_04",
+      "theme": "Future Hand Buff",
+      "cards": [
+        "CATA_477",
+        "TIME_100",
+        "CORE_BT_292"
+      ],
+      "synergy": {
+        "races": [
+          "DRAENEI"
+        ],
+        "keywords": [
+          "Battlecry"
+        ],
+        "cardType": "MINION",
+        "curve": "midrange"
+      }
+    },
+    {
+      "legendary": "TLC_241",
+      "hero": "HERO_04",
+      "theme": "Holy Engine",
+      "cards": [
+        "CATA_474",
+        "TLC_430",
+        "CORE_BAR_878"
+      ],
+      "synergy": {
+        "races": [],
+        "keywords": [],
+        "cardType": "MINION",
+        "curve": "midrange"
+      }
+    },
+    {
+      "legendary": "TLC_426",
+      "hero": "HERO_04",
+      "theme": "Murloc Tide",
+      "cards": [
+        "CORE_EX1_509",
+        "TLC_442",
+        "TLC_438"
+      ],
+      "synergy": {
+        "races": [
+          "MURLOC"
+        ],
+        "keywords": [
+          "Quest"
+        ],
+        "cardType": "SPELL",
+        "curve": "midrange"
+      }
+    },
+    {
+      "legendary": "CATA_553",
+      "hero": "HERO_05",
+      "theme": "Rush Dragons",
+      "cards": [
+        "CATA_551",
+        "CATA_552",
+        "END_033"
+      ],
+      "synergy": {
+        "races": [
+          "DRAGON"
+        ],
+        "keywords": [
+          "Battlecry"
+        ],
+        "cardType": "MINION",
+        "curve": "midrange"
+      }
+    },
+    {
+      "legendary": "CORE_DRG_256",
+      "hero": "HERO_05",
+      "theme": "Hero Power Barrage",
+      "cards": [
+        "TIME_606",
+        "EDR_469",
+        "EDR_470"
+      ],
+      "synergy": {
+        "races": [
+          "MECHANICAL"
+        ],
+        "keywords": [],
+        "cardType": "MINION",
+        "curve": "midrange"
+      }
+    },
+    {
+      "legendary": "CORE_TRL_900",
+      "hero": "HERO_05",
+      "theme": "Rush Swarm",
+      "cards": [
+        "TLC_826",
+        "TIME_605",
+        "CORE_BAR_801"
+      ],
+      "synergy": {
+        "races": [
+          "BEAST"
+        ],
+        "keywords": [
+          "Rush",
+          "Battlecry"
+        ],
+        "cardType": "MINION",
+        "curve": "aggro"
+      }
+    },
+    {
+      "legendary": "EDR_480",
+      "hero": "HERO_05",
+      "theme": "Beast Mauling",
+      "cards": [
+        "TLC_828",
+        "MEND_305",
+        "CORE_UNG_912"
+      ],
+      "synergy": {
+        "races": [
+          "BEAST"
+        ],
+        "keywords": [
+          "Rush"
+        ],
+        "cardType": "MINION",
+        "curve": "midrange"
+      }
+    },
+    {
+      "legendary": "EDR_853",
+      "hero": "HERO_05",
+      "theme": "Companion Pack",
+      "cards": [
+        "MEND_301",
+        "CORE_NEW1_031",
+        "CORE_OG_211"
+      ],
+      "synergy": {
+        "races": [
+          "BEAST"
+        ],
+        "keywords": [],
+        "cardType": "MINION",
+        "curve": "midrange"
+      }
+    },
+    {
+      "legendary": "JAIL_882",
+      "hero": "HERO_05",
+      "theme": "Spell Arsenal",
+      "cards": [
+        "CORE_BRM_013",
+        "FIR_909",
+        "CORE_DS1_185"
+      ],
+      "synergy": {
+        "races": [
+          "MECHANICAL"
+        ],
+        "keywords": [
+          "Battlecry",
+          "Deathrattle"
+        ],
+        "cardType": "MINION",
+        "curve": "midrange"
+      }
+    },
+    {
+      "legendary": "MEND_304",
+      "hero": "HERO_05",
+      "theme": "Companion Flood",
+      "cards": [
+        "MEND_301",
+        "CORE_OG_211",
+        "MEND_303"
+      ],
+      "synergy": {
+        "races": [
+          "BEAST"
+        ],
+        "keywords": [
+          "Battlecry"
+        ],
+        "cardType": "MINION",
+        "curve": "midrange"
+      }
+    },
+    {
+      "legendary": "TLC_830",
+      "hero": "HERO_05",
+      "theme": "Beast Ladder",
+      "cards": [
+        "TLC_824",
+        "TLC_827",
+        "TLC_822"
+      ],
+      "synergy": {
+        "races": [
+          "BEAST"
+        ],
+        "keywords": [
+          "Quest"
+        ],
+        "cardType": "SPELL",
+        "curve": "midrange"
+      }
+    },
+    {
+      "legendary": "TLC_836",
+      "hero": "HERO_05",
+      "theme": "One-Drop Overload",
+      "cards": [
+        "TLC_826",
+        "CORE_UNG_912",
+        "CORE_DS1_185"
+      ],
+      "synergy": {
+        "races": [],
+        "keywords": [],
+        "cardType": "MINION",
+        "curve": "aggro"
+      }
+    },
+    {
+      "legendary": "CATA_139",
+      "hero": "HERO_06",
+      "theme": "Growth Colossus",
+      "cards": [
+        "TLC_233",
+        "CORE_EX1_160",
+        "CORE_CS2_009"
+      ],
+      "synergy": {
+        "races": [],
+        "keywords": [],
+        "cardType": "MINION",
+        "curve": "midrange"
+      }
+    },
+    {
+      "legendary": "CATA_140",
+      "hero": "HERO_06",
+      "theme": "Dream Dragons",
+      "cards": [
+        "CATA_132",
+        "CATA_133",
+        "MEND_045"
+      ],
+      "synergy": {
+        "races": [
+          "DRAGON"
+        ],
+        "keywords": [
+          "Battlecry"
+        ],
+        "cardType": "MINION",
+        "curve": "midrange"
+      }
+    },
+    {
+      "legendary": "CORE_CATA_006",
+      "hero": "HERO_06",
+      "theme": "Deathrattle Forest",
+      "cards": [
+        "DINO_130",
+        "TLC_237",
+        "CATA_134"
+      ],
+      "synergy": {
+        "races": [
+          "BEAST"
+        ],
+        "keywords": [
+          "Battlecry"
+        ],
+        "cardType": "MINION",
+        "curve": "midrange"
+      }
+    },
+    {
+      "legendary": "CORE_OG_044",
+      "hero": "HERO_06",
+      "theme": "Choose Both",
+      "cards": [
+        "CORE_EX1_154",
+        "CORE_AT_037",
+        "JAIL_861"
+      ],
+      "synergy": {
+        "races": [],
+        "keywords": [],
+        "cardType": "MINION",
+        "curve": "midrange"
+      }
+    },
+    {
+      "legendary": "EDR_209",
+      "hero": "HERO_06",
+      "theme": "Deep Options",
+      "cards": [
+        "CATA_138",
+        "CORE_EX1_160",
+        "EDR_273"
+      ],
+      "synergy": {
+        "races": [],
+        "keywords": [],
+        "cardType": "MINION",
+        "curve": "control"
+      }
+    },
+    {
+      "legendary": "FIR_907",
+      "hero": "HERO_06",
+      "theme": "Worldtree Engine",
+      "cards": [
+        "CORE_ULD_133",
+        "CATA_130",
+        "CATA_131"
+      ],
+      "synergy": {
+        "races": [],
+        "keywords": [],
+        "cardType": "ANY",
+        "curve": "control"
+      }
+    },
+    {
+      "legendary": "JAIL_875",
+      "hero": "HERO_06",
+      "theme": "Feral Weapon",
+      "cards": [
+        "JAIL_202",
+        "JAIL_436",
+        "CORE_OG_047"
+      ],
+      "synergy": {
+        "races": [],
+        "keywords": [
+          "Discover"
+        ],
+        "cardType": "WEAPON",
+        "curve": "aggro"
+      }
+    },
+    {
+      "legendary": "MEND_046",
+      "hero": "HERO_06",
+      "theme": "Nature Carving",
+      "cards": [
+        "EDR_271",
+        "EDR_270",
+        "TLC_230"
+      ],
+      "synergy": {
+        "races": [],
+        "keywords": [
+          "Battlecry"
+        ],
+        "cardType": "MINION",
+        "curve": "midrange"
+      }
+    },
+    {
+      "legendary": "TIME_705",
+      "hero": "HERO_06",
+      "theme": "Bottom Deck Raid",
+      "cards": [
+        "TIME_023",
+        "TLC_236",
+        "EDR_843"
+      ],
+      "synergy": {
+        "races": [],
+        "keywords": [
+          "Taunt",
+          "Battlecry"
+        ],
+        "cardType": "MINION",
+        "curve": "midrange"
+      }
+    },
+    {
+      "legendary": "TLC_239",
+      "hero": "HERO_06",
+      "theme": "Bloom Flood",
+      "cards": [
+        "TLC_232",
+        "CORE_SW_429",
+        "END_009"
+      ],
+      "synergy": {
+        "races": [],
+        "keywords": [
+          "Quest"
+        ],
+        "cardType": "SPELL",
+        "curve": "midrange"
+      }
+    },
+    {
+      "legendary": "CATA_494",
+      "hero": "HERO_07",
+      "theme": "Discard Reanimation",
+      "cards": [
+        "CATA_490",
+        "CATA_897",
+        "DINO_132"
+      ],
+      "synergy": {
+        "races": [
+          "DEMON",
+          "BEAST"
+        ],
+        "keywords": [
+          "Taunt"
+        ],
+        "cardType": "MINION",
+        "curve": "control"
+      }
+    },
+    {
+      "legendary": "CORE_EX1_323",
+      "hero": "HERO_07",
+      "theme": "Infernal Control",
+      "cards": [
+        "JAIL_997",
+        "CORE_ICC_055",
+        "JAIL_399"
+      ],
+      "synergy": {
+        "races": [
+          "DEMON"
+        ],
+        "keywords": [
+          "Taunt",
+          "Lifesteal"
+        ],
+        "cardType": "ANY",
+        "curve": "control"
+      }
+    },
+    {
+      "legendary": "CORE_SCH_181",
+      "hero": "HERO_07",
+      "theme": "Grand Demon Summons",
+      "cards": [
+        "CORE_LOOT_368",
+        "DINO_132",
+        "EDR_486"
+      ],
+      "synergy": {
+        "races": [
+          "DEMON"
+        ],
+        "keywords": [
+          "Taunt",
+          "Rush",
+          "Lifesteal",
+          "Deathrattle"
+        ],
+        "cardType": "MINION",
+        "curve": "control"
+      }
+    },
+    {
+      "legendary": "EDR_487",
+      "hero": "HERO_07",
+      "theme": "Dark Gift Accumulation",
+      "cards": [
+        "EDR_488",
+        "FIR_924",
+        "EDR_654"
+      ],
+      "synergy": {
+        "races": [],
+        "keywords": [
+          "Discover",
+          "Taunt"
+        ],
+        "cardType": "ANY",
+        "curve": "midrange"
+      }
+    },
+    {
+      "legendary": "EDR_489",
+      "hero": "HERO_07",
+      "theme": "Health Paid Finishers",
+      "cards": [
+        "DINO_132",
+        "TLC_466",
+        "CORE_YOP_034"
+      ],
+      "synergy": {
+        "races": [
+          "BEAST",
+          "DEMON",
+          "DRAGON"
+        ],
+        "keywords": [
+          "Taunt"
+        ],
+        "cardType": "ANY",
+        "curve": "control"
+      }
+    },
+    {
+      "legendary": "JAIL_906",
+      "hero": "HERO_07",
+      "theme": "Recurring Demon Chain",
+      "cards": [
+        "CORE_LOOT_368",
+        "DINO_132",
+        "EDR_491"
+      ],
+      "synergy": {
+        "races": [
+          "DEMON"
+        ],
+        "keywords": [
+          "Deathrattle",
+          "Taunt"
+        ],
+        "cardType": "MINION",
+        "curve": "control"
+      }
+    },
+    {
+      "legendary": "TIME_032",
+      "hero": "HERO_07",
+      "theme": "High Cost Tutoring",
+      "cards": [
+        "JAIL_514",
+        "CORE_LOOT_368",
+        "DINO_132"
+      ],
+      "synergy": {
+        "races": [
+          "DEMON"
+        ],
+        "keywords": [
+          "Taunt",
+          "Deathrattle"
+        ],
+        "cardType": "ANY",
+        "curve": "control"
+      }
+    },
+    {
+      "legendary": "TLC_463",
+      "hero": "HERO_07",
+      "theme": "Kindred Hand Sabotage",
+      "cards": [
+        "CORE_YOD_026",
+        "CORE_LOOT_013",
+        "TLC_469"
+      ],
+      "synergy": {
+        "races": [
+          "DEMON",
+          "BEAST"
+        ],
+        "keywords": [
+          "Kindred",
+          "Deathrattle",
+          "Taunt"
+        ],
+        "cardType": "MINION",
+        "curve": "midrange"
+      }
+    },
+    {
+      "legendary": "CATA_458",
+      "hero": "HERO_08",
+      "theme": "Spell Damage Barrage",
+      "cards": [
+        "CATA_485",
+        "TIME_855",
+        "CORE_CS2_032"
+      ],
+      "synergy": {
+        "races": [],
+        "keywords": [],
+        "cardType": "SPELL",
+        "curve": "control"
+      }
+    },
+    {
+      "legendary": "CORE_DAL_575",
+      "hero": "HERO_08",
+      "theme": "Doubled Summon Spells",
+      "cards": [
+        "CORE_BT_072",
+        "TIME_859",
+        "TLC_462"
+      ],
+      "synergy": {
+        "races": [],
+        "keywords": [
+          "Discover"
+        ],
+        "cardType": "SPELL",
+        "curve": "midrange"
+      }
+    },
+    {
+      "legendary": "CORE_EX1_559",
+      "hero": "HERO_08",
+      "theme": "Fireball Spell Chain",
+      "cards": [
+        "CORE_SW_108",
+        "JAIL_312",
+        "TIME_857"
+      ],
+      "synergy": {
+        "races": [],
+        "keywords": [
+          "Discover"
+        ],
+        "cardType": "SPELL",
+        "curve": "control"
+      }
+    },
+    {
+      "legendary": "EDR_430",
+      "hero": "HERO_08",
+      "theme": "Token Turnover",
+      "cards": [
+        "TLC_245",
+        "TIME_059",
+        "EDR_492"
+      ],
+      "synergy": {
+        "races": [],
+        "keywords": [
+          "Deathrattle",
+          "Summon"
+        ],
+        "cardType": "MINION",
+        "curve": "midrange"
+      }
+    },
+    {
+      "legendary": "EDR_517",
+      "hero": "HERO_08",
+      "theme": "Discover Tempo Spells",
+      "cards": [
+        "TLC_483",
+        "TLC_365",
+        "TLC_462"
+      ],
+      "synergy": {
+        "races": [],
+        "keywords": [
+          "Discover"
+        ],
+        "cardType": "ANY",
+        "curve": "midrange"
+      }
+    },
+    {
+      "legendary": "JAIL_122",
+      "hero": "HERO_08",
+      "theme": "Spell Summon Engine",
+      "cards": [
+        "CORE_CS2_028",
+        "TLC_334",
+        "MEND_502"
+      ],
+      "synergy": {
+        "races": [],
+        "keywords": [
+          "Discover"
+        ],
+        "cardType": "SPELL",
+        "curve": "control"
+      }
+    },
+    {
+      "legendary": "MEND_505",
+      "hero": "HERO_08",
+      "theme": "Leyline Upgrade Engine",
+      "cards": [
+        "MEND_501",
+        "MEND_503",
+        "MEND_506"
+      ],
+      "synergy": {
+        "races": [],
+        "keywords": [
+          "Battlecry",
+          "Deathrattle"
+        ],
+        "cardType": "ANY",
+        "curve": "control"
+      }
+    },
+    {
+      "legendary": "TIME_861",
+      "hero": "HERO_08",
+      "theme": "Discounted Spell Loops",
+      "cards": [
+        "TLC_364",
+        "CATA_978",
+        "DINO_409"
+      ],
+      "synergy": {
+        "races": [
+          "BEAST",
+          "MECHANICAL"
+        ],
+        "keywords": [
+          "Taunt"
+        ],
+        "cardType": "ANY",
+        "curve": "midrange"
+      }
+    },
+    {
+      "legendary": "CAP_806",
+      "hero": "HERO_09",
+      "theme": "Reborn Assault",
+      "cards": [
+        "CAP_800",
+        "CAP_803",
+        "TLC_818"
+      ],
+      "synergy": {
+        "races": [
+          "UNDEAD",
+          "BEAST"
+        ],
+        "keywords": [
+          "Reborn",
+          "Deathrattle"
+        ],
+        "cardType": "ANY",
+        "curve": "midrange"
+      }
+    },
+    {
+      "legendary": "CATA_307",
+      "hero": "HERO_09",
+      "theme": "Full Health Burst",
+      "cards": [
+        "CATA_216",
+        "CORE_AT_055",
+        "CORE_CFM_604"
+      ],
+      "synergy": {
+        "races": [],
+        "keywords": [
+          "Battlecry"
+        ],
+        "cardType": "ANY",
+        "curve": "control"
+      }
+    },
+    {
+      "legendary": "CORE_CATA_002",
+      "hero": "HERO_09",
+      "theme": "High Cost Resurrection",
+      "cards": [
+        "CORE_ICC_214",
+        "DINO_431",
+        "JAIL_940"
+      ],
+      "synergy": {
+        "races": [
+          "BEAST"
+        ],
+        "keywords": [
+          "Taunt",
+          "Deathrattle"
+        ],
+        "cardType": "MINION",
+        "curve": "control"
+      }
+    },
+    {
+      "legendary": "EDR_464",
+      "hero": "HERO_09",
+      "theme": "Double Spell Control",
+      "cards": [
+        "EDR_476",
+        "EDR_461",
+        "TLC_815"
+      ],
+      "synergy": {
+        "races": [],
+        "keywords": [],
+        "cardType": "SPELL",
+        "curve": "control"
+      }
+    },
+    {
+      "legendary": "EDR_895",
+      "hero": "HERO_09",
+      "theme": "Full Moon Control",
+      "cards": [
+        "TLC_816",
+        "EDR_476",
+        "TLC_835"
+      ],
+      "synergy": {
+        "races": [],
+        "keywords": [],
+        "cardType": "SPELL",
+        "curve": "control"
+      }
+    },
+    {
+      "legendary": "JAIL_448",
+      "hero": "HERO_09",
+      "theme": "Deathrattle Value Copies",
+      "cards": [
+        "CAP_804",
+        "CATA_306",
+        "JAIL_940"
+      ],
+      "synergy": {
+        "races": [],
+        "keywords": [
+          "Reborn",
+          "Deathrattle"
+        ],
+        "cardType": "ANY",
+        "curve": "midrange"
+      }
+    },
+    {
+      "legendary": "TIME_435",
+      "hero": "HERO_09",
+      "theme": "Health Buff Theft",
+      "cards": [
+        "TIME_037",
+        "TIME_447",
+        "TIME_429"
+      ],
+      "synergy": {
+        "races": [],
+        "keywords": [
+          "Battlecry"
+        ],
+        "cardType": "ANY",
+        "curve": "midrange"
+      }
+    },
+    {
+      "legendary": "TLC_811",
+      "hero": "HERO_09",
+      "theme": "Shared Health Assault",
+      "cards": [
+        "CAP_801",
+        "JAIL_913",
+        "TIME_037"
+      ],
+      "synergy": {
+        "races": [],
+        "keywords": [
+          "Reborn",
+          "Lifesteal",
+          "Taunt"
+        ],
+        "cardType": "ANY",
+        "curve": "midrange"
+      }
+    },
+    {
+      "legendary": "CATA_527",
+      "hero": "HERO_10",
+      "theme": "Fel Location Resets",
+      "cards": [
+        "CORE_BT_801",
+        "TLC_900",
+        "FIR_952"
+      ],
+      "synergy": {
+        "races": [],
+        "keywords": [
+          "Discover",
+          "Outcast",
+          "Lifesteal"
+        ],
+        "cardType": "SPELL",
+        "curve": "midrange"
+      }
+    },
+    {
+      "legendary": "CORE_BT_187",
+      "hero": "HERO_10",
+      "theme": "Taunt Bypass Burst",
+      "cards": [
+        "CS3_020",
+        "TLC_903",
+        "EDR_842"
+      ],
+      "synergy": {
+        "races": [
+          "DEMON",
+          "BEAST"
+        ],
+        "keywords": [
+          "Charge",
+          "Kindred",
+          "Rush"
+        ],
+        "cardType": "ANY",
+        "curve": "aggro"
+      }
+    },
+    {
+      "legendary": "CORE_CATA_001",
+      "hero": "HERO_10",
+      "theme": "Immune Demon Swing",
+      "cards": [
+        "CS3_020",
+        "CORE_TTN_866",
+        "CORE_BT_493"
+      ],
+      "synergy": {
+        "races": [
+          "DEMON"
+        ],
+        "keywords": [
+          "Rush",
+          "Lifesteal"
+        ],
+        "cardType": "MINION",
+        "curve": "control"
+      }
+    },
+    {
+      "legendary": "EDR_421",
+      "hero": "HERO_10",
+      "theme": "Windfury Deathrattle Burst",
+      "cards": [
+        "EDR_892",
+        "EDR_890",
+        "DINO_137"
+      ],
+      "synergy": {
+        "races": [
+          "BEAST",
+          "DEMON"
+        ],
+        "keywords": [
+          "Deathrattle",
+          "Rush",
+          "Windfury"
+        ],
+        "cardType": "MINION",
+        "curve": "control"
+      }
+    },
+    {
+      "legendary": "EDR_493",
+      "hero": "HERO_10",
+      "theme": "Stat Preserving Demons",
+      "cards": [
+        "CORE_BT_416",
+        "CORE_BT_491",
+        "TIME_060"
+      ],
+      "synergy": {
+        "races": [
+          "DEMON"
+        ],
+        "keywords": [
+          "Battlecry",
+          "Outcast"
+        ],
+        "cardType": "ANY",
+        "curve": "midrange"
+      }
+    },
+    {
+      "legendary": "END_006",
+      "hero": "HERO_10",
+      "theme": "Repeated Hero Attacks",
+      "cards": [
+        "CORE_BT_351",
+        "CORE_BT_921",
+        "EDR_842"
+      ],
+      "synergy": {
+        "races": [
+          "DEMON"
+        ],
+        "keywords": [
+          "Lifesteal"
+        ],
+        "cardType": "WEAPON",
+        "curve": "aggro"
+      }
+    },
+    {
+      "legendary": "JAIL_719",
+      "hero": "HERO_10",
+      "theme": "Void Deck Control",
+      "cards": [
+        "JAIL_734",
+        "TIME_021",
+        "END_035"
+      ],
+      "synergy": {
+        "races": [
+          "DRAGON"
+        ],
+        "keywords": [
+          "Taunt",
+          "Discover",
+          "Outcast"
+        ],
+        "cardType": "MINION",
+        "curve": "control"
+      }
+    },
+    {
+      "legendary": "JAIL_721",
+      "hero": "HERO_10",
+      "theme": "Void Soul Growth",
+      "cards": [
+        "JAIL_732",
+        "JAIL_730",
+        "CORE_TTN_843"
+      ],
+      "synergy": {
+        "races": [
+          "DEMON"
+        ],
+        "keywords": [
+          "Rush"
+        ],
+        "cardType": "ANY",
+        "curve": "midrange"
+      }
+    },
+    {
+      "legendary": "TLC_841",
+      "hero": "HERO_10",
+      "theme": "Jar Breaker Swing",
+      "cards": [
+        "CATA_526",
+        "EDR_820",
+        "CORE_TTN_866"
+      ],
+      "synergy": {
+        "races": [
+          "DEMON",
+          "BEAST"
+        ],
+        "keywords": [
+          "Lifesteal",
+          "Choose",
+          "One"
+        ],
+        "cardType": "ANY",
+        "curve": "control"
+      }
+    },
+    {
+      "legendary": "CATA_470",
+      "hero": "HERO_11",
+      "theme": "Undead Dragon Crafting",
+      "cards": [
+        "EDR_102",
+        "FIR_901",
+        "EDR_572"
+      ],
+      "synergy": {
+        "races": [
+          "UNDEAD",
+          "DRAGON"
+        ],
+        "keywords": [
+          "Battlecry",
+          "Deathrattle"
+        ],
+        "cardType": "MINION",
+        "curve": "midrange"
+      }
+    },
+    {
+      "legendary": "CORE_EDR_003",
+      "hero": "HERO_11",
+      "theme": "Unholy Corpse Engine",
+      "cards": [
+        "RLK_060",
+        "CATA_465",
+        "CORE_RLK_118"
+      ],
+      "synergy": {
+        "races": [
+          "UNDEAD"
+        ],
+        "keywords": [
+          "Rush"
+        ],
+        "cardType": "SPELL",
+        "curve": "midrange"
+      }
+    },
+    {
+      "legendary": "CORE_RLK_086",
+      "hero": "HERO_11",
+      "theme": "Frozen Weapon Harvest",
+      "cards": [
+        "CORE_CATA_009",
+        "TIME_611",
+        "RLK_709"
+      ],
+      "synergy": {
+        "races": [
+          "DRAGON"
+        ],
+        "keywords": [
+          "Freeze",
+          "Deathrattle"
+        ],
+        "cardType": "SPELL",
+        "curve": "control"
+      }
+    },
+    {
+      "legendary": "EDR_819",
+      "hero": "HERO_11",
+      "theme": "Ursoc Hand Buff",
+      "cards": [
+        "CORE_RLK_712",
+        "TIME_100",
+        "EDR_817"
+      ],
+      "synergy": {
+        "races": [],
+        "keywords": [
+          "Deathrattle",
+          "Lifesteal"
+        ],
+        "cardType": "MINION",
+        "curve": "control"
+      }
+    },
+    {
+      "legendary": "EDR_818",
+      "hero": "HERO_11",
+      "theme": "Beetle Reanimation",
+      "cards": [
+        "TIME_616",
+        "DINO_417",
+        "CORE_RLK_121"
+      ],
+      "synergy": {
+        "races": [
+          "UNDEAD",
+          "DRAGON"
+        ],
+        "keywords": [
+          "Deathrattle",
+          "Taunt",
+          "Rush"
+        ],
+        "cardType": "ANY",
+        "curve": "midrange"
+      }
+    },
+    {
+      "legendary": "FIR_951",
+      "hero": "HERO_11",
+      "theme": "Corpse Stockpile Taunt",
+      "cards": [
+        "JAIL_450",
+        "CORE_RLK_062",
+        "RLK_503"
+      ],
+      "synergy": {
+        "races": [
+          "UNDEAD"
+        ],
+        "keywords": [
+          "Rush",
+          "Taunt"
+        ],
+        "cardType": "ANY",
+        "curve": "midrange"
+      }
+    },
+    {
+      "legendary": "JAIL_443",
+      "hero": "HERO_11",
+      "theme": "Blight Attack Buffs",
+      "cards": [
+        "CATA_161",
+        "CORE_RLK_712",
+        "RLK_958"
+      ],
+      "synergy": {
+        "races": [
+          "UNDEAD"
+        ],
+        "keywords": [
+          "Charge",
+          "Battlecry"
+        ],
+        "cardType": "ANY",
+        "curve": "aggro"
+      }
+    },
+    {
+      "legendary": "JAIL_446",
+      "hero": "HERO_11",
+      "theme": "Corpse Powered Control",
+      "cards": [
+        "JAIL_454",
+        "JAIL_450",
+        "RLK_503"
+      ],
+      "synergy": {
+        "races": [
+          "UNDEAD"
+        ],
+        "keywords": [
+          "Lifesteal"
+        ],
+        "cardType": "ANY",
+        "curve": "control"
+      }
+    },
+    {
+      "legendary": "RLK_223",
+      "hero": "HERO_11",
+      "theme": "Frost Reborn Value",
+      "cards": [
+        "TIME_616",
+        "CORE_RLK_121",
+        "RLK_958"
+      ],
+      "synergy": {
+        "races": [
+          "UNDEAD"
+        ],
+        "keywords": [
+          "Reborn",
+          "Deathrattle"
+        ],
+        "cardType": "ANY",
+        "curve": "midrange"
+      }
+    },
+    {
+      "legendary": "TIME_618",
+      "hero": "HERO_11",
+      "theme": "Corpse Fueled Revival",
+      "cards": [
+        "RLK_503",
+        "TLC_443",
+        "CORE_RLK_062"
+      ],
+      "synergy": {
+        "races": [
+          "UNDEAD"
+        ],
+        "keywords": [
+          "Reborn",
+          "Taunt",
+          "Deathrattle"
+        ],
+        "cardType": "MINION",
+        "curve": "control"
+      }
+    },
+    {
+      "legendary": "TLC_433",
+      "hero": "HERO_11",
+      "theme": "Corpse Spending Quest",
+      "cards": [
+        "CORE_WW_374",
+        "CATA_465",
+        "JAIL_450"
+      ],
+      "synergy": {
+        "races": [
+          "UNDEAD"
+        ],
+        "keywords": [
+          "Quest",
+          "Rush"
+        ],
+        "cardType": "ANY",
+        "curve": "midrange"
+      }
+    },
+    {
+      "legendary": "TLC_810",
+      "hero": "HERO_11",
+      "theme": "Deathrattle Fight Control",
+      "cards": [
+        "TLC_401",
+        "TLC_443",
+        "TLC_468"
+      ],
+      "synergy": {
+        "races": [
+          "UNDEAD",
+          "BEAST",
+          "ELEMENTAL"
+        ],
+        "keywords": [
+          "Deathrattle",
+          "Poisonous",
+          "Reborn"
+        ],
+        "cardType": "MINION",
+        "curve": "control"
+      }
+    },
+    {
+      "legendary": "CORE_CFM_344",
+      "hero": null,
+      "theme": "Murloc Swarm",
+      "cards": [
+        "CORE_EX1_509",
+        "CORE_EX1_507",
+        "CORE_EX1_103"
+      ],
+      "synergy": {
+        "races": [
+          "MURLOC"
+        ],
+        "keywords": [
+          "Stealth"
+        ],
+        "cardType": "MINION",
+        "curve": "aggro"
+      }
+    },
+    {
+      "legendary": "CORE_EX1_012",
+      "hero": null,
+      "theme": "Spell Damage",
+      "cards": [
+        "CATA_209",
+        "EDR_254",
+        "CORE_NEW1_020"
+      ],
+      "synergy": {
+        "races": [],
+        "keywords": [
+          "Spell Damage",
+          "Deathrattle"
+        ],
+        "cardType": "SPELL",
+        "curve": "midrange"
+      }
+    },
+    {
+      "legendary": "CORE_KAR_061",
+      "hero": null,
+      "theme": "Menagerie Draw",
+      "cards": [
+        "CORE_WON_141",
+        "CORE_EX1_028",
+        "CORE_EX1_043"
+      ],
+      "synergy": {
+        "races": [
+          "BEAST",
+          "DRAGON",
+          "MURLOC"
+        ],
+        "keywords": [
+          "Battlecry"
+        ],
+        "cardType": "MINION",
+        "curve": "midrange"
+      }
+    },
+    {
+      "legendary": "CS3_024",
+      "hero": null,
+      "theme": "Dragon Toolbox",
+      "cards": [
+        "TLC_243",
+        "END_033",
+        "CATA_999"
+      ],
+      "synergy": {
+        "races": [
+          "DRAGON"
+        ],
+        "keywords": [
+          "Taunt"
+        ],
+        "cardType": "MINION",
+        "curve": "control"
+      }
+    },
+    {
+      "legendary": "CS3_025",
+      "hero": null,
+      "theme": "Hand Buff Rush",
+      "cards": [
+        "TIME_100",
+        "JAIL_998",
+        "TIME_051"
+      ],
+      "synergy": {
+        "races": [],
+        "keywords": [
+          "Rush"
+        ],
+        "cardType": "MINION",
+        "curve": "midrange"
+      }
+    },
+    {
+      "legendary": "DINO_410",
+      "hero": null,
+      "theme": "Egg Hatchery",
+      "cards": [
+        "CATA_210",
+        "TLC_831",
+        "DINO_411"
+      ],
+      "synergy": {
+        "races": [
+          "BEAST"
+        ],
+        "keywords": [
+          "Deathrattle"
+        ],
+        "cardType": "MINION",
+        "curve": "midrange"
+      }
+    },
+    {
+      "legendary": "DINO_430",
+      "hero": null,
+      "theme": "Beast Titans",
+      "cards": [
+        "TLC_829",
+        "TLC_246",
+        "DINO_419"
+      ],
+      "synergy": {
+        "races": [
+          "BEAST"
+        ],
+        "keywords": [
+          "Battlecry",
+          "Kindred"
+        ],
+        "cardType": "MINION",
+        "curve": "midrange"
+      }
+    },
+    {
+      "legendary": "EDR_844",
+      "hero": null,
+      "theme": "Dragon Tempo",
+      "cards": [
+        "EDR_572",
+        "CATA_476",
+        "CORE_LOOT_137"
+      ],
+      "synergy": {
+        "races": [
+          "DRAGON"
+        ],
+        "keywords": [],
+        "cardType": "MINION",
+        "curve": "control"
+      }
+    },
+    {
+      "legendary": "EDR_856",
+      "hero": null,
+      "theme": "Dark Gift Hunters",
+      "cards": [
+        "EDR_102",
+        "EDR_105",
+        "CORE_EDR_004_2026"
+      ],
+      "synergy": {
+        "races": [
+          "DEMON",
+          "BEAST"
+        ],
+        "keywords": [
+          "Battlecry",
+          "Discover"
+        ],
+        "cardType": "MINION",
+        "curve": "midrange"
+      }
+    },
+    {
+      "legendary": "EDR_846",
+      "hero": null,
+      "theme": "Corrupted Dreams",
+      "cards": [
+        "TIME_003",
+        "CORE_LOOT_137",
+        "EDR_486"
+      ],
+      "synergy": {
+        "races": [],
+        "keywords": [
+          "Taunt",
+          "Lifesteal"
+        ],
+        "cardType": "MINION",
+        "curve": "control"
+      }
+    },
+    {
+      "legendary": "END_036",
+      "hero": null,
+      "theme": "Rewind Magic",
+      "cards": [
+        "TIME_003",
+        "TIME_004",
+        "TIME_EVENT_999"
+      ],
+      "synergy": {
+        "races": [
+          "DRAGON"
+        ],
+        "keywords": [
+          "Rewind",
+          "Battlecry",
+          "Discover"
+        ],
+        "cardType": "ANY",
+        "curve": "midrange"
+      }
+    },
+    {
+      "legendary": "FIR_958",
+      "hero": null,
+      "theme": "Defensive Detonation",
+      "cards": [
+        "CORE_EX1_058",
+        "CORE_UNG_809",
+        "EDR_110"
+      ],
+      "synergy": {
+        "races": [],
+        "keywords": [
+          "Taunt",
+          "Deathrattle"
+        ],
+        "cardType": "MINION",
+        "curve": "control"
+      }
+    },
+    {
+      "legendary": "FIR_959",
+      "hero": null,
+      "theme": "Fire Storm",
+      "cards": [
+        "FIR_929",
+        "TLC_249",
+        "CORE_UNG_084"
+      ],
+      "synergy": {
+        "races": [
+          "ELEMENTAL"
+        ],
+        "keywords": [
+          "Deathrattle",
+          "Battlecry"
+        ],
+        "cardType": "SPELL",
+        "curve": "control"
+      }
+    },
+    {
+      "legendary": "JAIL_407",
+      "hero": null,
+      "theme": "Battlecry Swarm",
+      "cards": [
+        "CAP_407",
+        "CORE_REV_308",
+        "CORE_CS2_188"
+      ],
+      "synergy": {
+        "races": [],
+        "keywords": [
+          "Battlecry",
+          "Prepare"
+        ],
+        "cardType": "MINION",
+        "curve": "midrange"
+      }
+    },
+    {
+      "legendary": "JAIL_850",
+      "hero": null,
+      "theme": "Dormant Stat Buffs",
+      "cards": [
+        "TLC_245",
+        "TLC_246",
+        "TIME_056"
+      ],
+      "synergy": {
+        "races": [],
+        "keywords": [
+          "Divine Shield",
+          "Lifesteal",
+          "Windfury"
+        ],
+        "cardType": "MINION",
+        "curve": "midrange"
+      }
+    },
+    {
+      "legendary": "TIME_064",
+      "hero": null,
+      "theme": "Double Triggers",
+      "cards": [
+        "TIME_100",
+        "CORE_DMF_067",
+        "CATA_897"
+      ],
+      "synergy": {
+        "races": [],
+        "keywords": [
+          "Battlecry",
+          "Deathrattle"
+        ],
+        "cardType": "MINION",
+        "curve": "midrange"
+      }
+    },
+    {
+      "legendary": "TLC_102",
+      "hero": null,
+      "theme": "Kindred Combo",
+      "cards": [
+        "TLC_251",
+        "TLC_829",
+        "DINO_435"
+      ],
+      "synergy": {
+        "races": [
+          "MURLOC",
+          "BEAST"
+        ],
+        "keywords": [
+          "Kindred"
+        ],
+        "cardType": "MINION",
+        "curve": "midrange"
+      }
+    },
+    {
+      "legendary": "TLC_106",
+      "hero": null,
+      "theme": "Deathrattle Payoff",
+      "cards": [
+        "CORE_EX1_096",
+        "TIME_434",
+        "JAIL_398"
+      ],
+      "synergy": {
+        "races": [],
+        "keywords": [
+          "Deathrattle"
+        ],
+        "cardType": "MINION",
+        "curve": "control"
+      }
+    },
+    {
+      "legendary": "TLC_110",
+      "hero": null,
+      "theme": "Pure Elementals",
+      "cards": [
+        "CORE_UNG_928",
+        "TIME_050",
+        "EDR_942"
+      ],
+      "synergy": {
+        "races": [
+          "ELEMENTAL"
+        ],
+        "keywords": [
+          "Battlecry",
+          "Rush"
+        ],
+        "cardType": "MINION",
+        "curve": "midrange"
+      }
+    },
+    {
+      "legendary": "TLC_480",
+      "hero": null,
+      "theme": "Board Reset Control",
+      "cards": [
+        "CORE_UNG_205",
+        "TLC_454",
+        "JAIL_461"
+      ],
+      "synergy": {
+        "races": [],
+        "keywords": [
+          "Battlecry",
+          "Taunt"
+        ],
+        "cardType": "MINION",
+        "curve": "control"
+      }
+    }
+  ],
+  "previousPackages": {
+    "CATA_570": ["CORE_AV_107", "TIME_014", "JAIL_806"],
+    "EDR_031": ["TIME_061", "TLC_464", "TLC_109"],
+    "EDR_259": ["CATA_621", "JAIL_327", "TIME_700"],
+    "CATA_139": ["TLC_233", "TLC_231", "CORE_CS2_009"],
+    "FIR_907": ["CORE_ULD_133", "TLC_255", "CATA_131"],
+    "CORE_EX1_323": ["JAIL_997", "CORE_ICC_055", "CORE_NEW1_022"],
+    "EDR_421": ["EDR_892", "EDR_890", "DINO_419"],
+    "CATA_470": ["CATA_464", "FIR_901", "EDR_572"],
+    "EDR_844": ["EDR_572", "CATA_556", "TIME_056"],
+    "JAIL_850": ["EDR_979", "TLC_253", "TIME_046"],
+    "TIME_064": ["CATA_185", "CORE_DMF_067", "CATA_897"],
+    "TLC_102": ["TLC_251", "TLC_107", "DINO_435"]
+  },
+  "v2Replacements": {
+    "TLC_229": {
+      "legendary": "CORE_AT_123",
+      "hero": "HERO_02",
+      "theme": "Dragon Frostguard",
+      "cards": [
+        "FIR_927",
+        "END_030",
+        "EDR_572"
+      ],
+      "synergy": {
+        "races": [
+          "DRAGON"
+        ],
+        "keywords": [
+          "Taunt",
+          "Overload"
+        ],
+        "cardType": "MINION",
+        "curve": "control"
+      }
+    },
+    "TLC_426": {
+      "legendary": "CATA_432",
+      "hero": "HERO_04",
+      "theme": "Colossal Dragon Formation",
+      "cards": [
+        "DINO_405",
+        "TLC_441",
+        "JAIL_329"
+      ],
+      "synergy": {
+        "races": [
+          "DRAGON"
+        ],
+        "keywords": [
+          "Divine Shield",
+          "Taunt"
+        ],
+        "cardType": "ANY",
+        "curve": "midrange"
+      }
+    },
+    "TLC_830": {
+      "legendary": "CATA_550",
+      "hero": "HERO_05",
+      "theme": "Magmaw Brood",
+      "cards": [
+        "TLC_822",
+        "JAIL_395",
+        "JAIL_998"
+      ],
+      "synergy": {
+        "races": [
+          "BEAST"
+        ],
+        "keywords": [
+          "Deathrattle",
+          "Rush"
+        ],
+        "cardType": "MINION",
+        "curve": "midrange"
+      }
+    },
+    "TLC_239": {
+      "legendary": "TLC_257",
+      "hero": "HERO_06",
+      "theme": "Five-Mana Giants",
+      "cards": [
+        "CATA_136",
+        "DINO_421",
+        "CORE_YOP_034"
+      ],
+      "synergy": {
+        "races": [],
+        "keywords": [
+          "Taunt",
+          "Rush"
+        ],
+        "cardType": "MINION",
+        "curve": "control"
+      }
+    },
+    "TLC_433": {
+      "legendary": "TLC_EVENT_402",
+      "hero": "HERO_11",
+      "theme": "Deathrattle Board Reset",
+      "cards": [
+        "JAIL_450",
+        "TLC_443",
+        "CATA_471"
+      ],
+      "synergy": {
+        "races": [],
+        "keywords": [
+          "Deathrattle",
+          "Reborn"
+        ],
+        "cardType": "MINION",
+        "curve": "control"
+      }
+    }
+  }
+}

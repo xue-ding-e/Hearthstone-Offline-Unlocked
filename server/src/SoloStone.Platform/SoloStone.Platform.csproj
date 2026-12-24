@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../SoloStone.Server.Host/SoloStone.Server.Host.csproj" />
+    <InternalsVisibleTo Include="SoloStone.Platform.Tests" />
+    <EmbeddedResource Include="Console/*" LogicalName="Console.%(Filename)%(Extension)" />
+  </ItemGroup>
+</Project>

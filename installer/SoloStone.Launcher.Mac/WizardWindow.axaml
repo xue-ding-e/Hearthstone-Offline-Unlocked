@@ -1,0 +1,122 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="SoloStone.WizardWindow"
+        Title="SoloStone Setup"
+        Icon="avares://SoloStone/Assets/launcher.ico"
+        Width="540" Height="450"
+        CanResize="False"
+        WindowStartupLocation="CenterScreen">
+  <DockPanel Margin="26,22,26,22">
+    <!-- Header -->
+    <DockPanel DockPanel.Dock="Top" Margin="0,0,0,18">
+      <TextBlock x:Name="StepBadge" DockPanel.Dock="Right" VerticalAlignment="Center"
+                 FontSize="12" Opacity="0.55" Text="Step 1 of 5" />
+      <StackPanel Spacing="2">
+        <TextBlock Text="SoloStone" FontSize="12" FontWeight="SemiBold" Foreground="#C88A1E" />
+        <TextBlock x:Name="PageTitle" Text="How SoloStone works" FontSize="20" FontWeight="SemiBold" />
+      </StackPanel>
+    </DockPanel>
+
+    <!-- Footer buttons -->
+    <DockPanel DockPanel.Dock="Bottom" Margin="0,18,0,0">
+      <Button x:Name="CancelButton" DockPanel.Dock="Left" Classes="subtle" Content="Cancel" Click="OnCancel" />
+      <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Spacing="8">
+        <Button x:Name="BackButton" Classes="secondary" Content="Back" Click="OnBack" IsVisible="False" />
+        <Button x:Name="NextButton" Classes="primary" Content="Next" Click="OnNext" />
+      </StackPanel>
+    </DockPanel>
+
+    <!-- Main content pages -->
+    <Grid>
+      <!-- Page 1: How it works -->
+      <StackPanel x:Name="Page1" Spacing="14" IsVisible="True">
+        <Border Classes="card">
+          <StackPanel Spacing="10">
+            <TextBlock TextWrapping="Wrap" Text="• Plays Hearthstone completely offline on your Mac." />
+            <TextBlock TextWrapping="Wrap" Text="• Creates a separate copy of your Hearthstone client. Your Battle.net install is only read, never modified." />
+            <TextBlock TextWrapping="Wrap" Text="• Blocks the copy from the internet using macOS sandboxing — no admin password or firewall setup required." />
+          </StackPanel>
+        </Border>
+        <Border Classes="card">
+          <StackPanel Spacing="6">
+            <TextBlock Text="Before you start" FontWeight="SemiBold" FontSize="12" Opacity="0.7" />
+            <TextBlock TextWrapping="Wrap" Text="• Make sure Hearthstone and Battle.net are closed." />
+            <TextBlock TextWrapping="Wrap" Text="• Have your macOS Hearthstone client folder ready (e.g. /Applications/Hearthstone or a recovered client folder)." />
+          </StackPanel>
+        </Border>
+        <TextBlock TextWrapping="Wrap" FontSize="11" Opacity="0.55"
+                   Text="Unofficial fan project, not affiliated with Blizzard. Includes no Hearthstone program files, art or sound." />
+      </StackPanel>
+
+      <!-- Page 2: Source Hearthstone folder -->
+      <StackPanel x:Name="Page2" Spacing="12" IsVisible="False">
+        <TextBlock TextWrapping="Wrap" Opacity="0.82"
+                   Text="Choose the folder where Hearthstone is installed (the folder containing Hearthstone.app). SoloStone only reads it." />
+        <Grid ColumnDefinitions="*,Auto">
+          <TextBox x:Name="SourceBox" Grid.Column="0" Watermark="/Applications/Hearthstone" TextChanged="OnSourceChanged" />
+          <Button Grid.Column="1" Margin="8,0,0,0" Classes="secondary" Content="Browse…" Click="OnBrowseSource" />
+        </Grid>
+        <Border Classes="card">
+          <StackPanel Spacing="6">
+            <TextBlock x:Name="SourceHeadline" FontWeight="SemiBold" TextWrapping="Wrap" Text="Checking this folder…" />
+            <TextBlock x:Name="SourceDetail" FontSize="12" Opacity="0.78" TextWrapping="Wrap" />
+            <StackPanel Orientation="Horizontal" Spacing="18" Margin="0,4,0,0">
+              <TextBlock x:Name="SourceTested" FontSize="12" Opacity="0.65" />
+              <TextBlock x:Name="SourceFound" FontSize="12" Opacity="0.65" />
+            </StackPanel>
+            <CheckBox x:Name="WarningCheck" IsVisible="False" Margin="0,6,0,0"
+                      Content="I understand. Continue with this client anyway." IsCheckedChanged="OnWarningChanged" />
+          </StackPanel>
+        </Border>
+        <StackPanel Orientation="Horizontal" Spacing="8">
+          <Button Classes="subtle" Content="Check again" Click="OnRecheckSource" />
+        </StackPanel>
+      </StackPanel>
+
+      <!-- Page 3: Copy destination -->
+      <StackPanel x:Name="Page3" Spacing="12" IsVisible="False">
+        <TextBlock TextWrapping="Wrap" Opacity="0.82"
+                   Text="Choose a new or empty folder for SoloStone's isolated offline copy. On APFS volumes, cloning is nearly instant and uses no extra space." />
+        <Grid ColumnDefinitions="*,Auto">
+          <TextBox x:Name="TargetBox" Grid.Column="0" TextChanged="OnTargetChanged" />
+          <Button Grid.Column="1" Margin="8,0,0,0" Classes="secondary" Content="Browse…" Click="OnBrowseTarget" />
+        </Grid>
+        <Border Classes="card">
+          <StackPanel Spacing="6">
+            <TextBlock x:Name="TargetStatus" FontWeight="SemiBold" TextWrapping="Wrap" Text="Checking folder…" />
+            <TextBlock x:Name="TargetSpace" FontSize="12" Opacity="0.72" TextWrapping="Wrap" />
+          </StackPanel>
+        </Border>
+      </StackPanel>
+
+      <!-- Page 4: Review -->
+      <StackPanel x:Name="Page4" Spacing="12" IsVisible="False">
+        <Border Classes="card">
+          <StackPanel Spacing="8">
+            <TextBlock x:Name="ReviewSource" TextWrapping="Wrap" />
+            <TextBlock x:Name="ReviewTarget" TextWrapping="Wrap" />
+            <TextBlock TextWrapping="Wrap" Text="• Add SoloStone offline files, isolate macOS preferences, and ad-hoc sign the copied app." />
+            <TextBlock TextWrapping="Wrap" Text="• Block all internet access for the copy using macOS sandbox-exec." />
+          </StackPanel>
+        </Border>
+        <TextBlock TextWrapping="Wrap" FontSize="12" Opacity="0.7"
+                   Text="Your original Hearthstone folder, Battle.net, and account stay completely untouched. Your saves are kept if you uninstall." />
+      </StackPanel>
+
+      <!-- Page 5: Run / Progress -->
+      <StackPanel x:Name="Page5" Spacing="12" IsVisible="False">
+        <Border Classes="card">
+          <StackPanel Spacing="8">
+            <TextBlock x:Name="Row0" Text="○  Check your Hearthstone folder" />
+            <TextBlock x:Name="Row1" Text="○  Check the copy location" />
+            <TextBlock x:Name="Row2" Text="○  Copy Hearthstone and verify files" />
+            <TextBlock x:Name="Row3" Text="○  Add SoloStone offline files and sign copy" />
+            <TextBlock x:Name="Row4" Text="○  Verify macOS offline sandbox" />
+          </StackPanel>
+        </Border>
+        <ProgressBar x:Name="SetupProgressBar" Minimum="0" Maximum="100" Height="6" CornerRadius="3" />
+        <TextBlock x:Name="RunMessage" TextWrapping="Wrap" FontSize="12" Opacity="0.82" />
+      </StackPanel>
+    </Grid>
+  </DockPanel>
+</Window>

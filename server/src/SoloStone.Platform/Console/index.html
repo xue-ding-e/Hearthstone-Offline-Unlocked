@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>炉石传说离线畅玩版 · 对战平台管理</title>
+<link rel="stylesheet" href="/app.css">
+<script src="/app.js" defer></script>
+</head>
+<body>
+<main id="login" class="login">
+  <form id="unlock">
+    <div class="brand"><i>H</i> 离线畅玩版</div>
+    <h1>对战平台管理</h1>
+    <p>使用运营人员保管的管理密钥登录。请勿将密钥发送给玩家。</p>
+    <label>管理密钥<input id="key" type="password" required autocomplete="off" maxlength="64"></label>
+    <button class="primary">进入控制台</button><p id="denied" role="alert"></p>
+  </form>
+</main>
+<div id="app" hidden>
+  <aside>
+    <div class="brand"><i>H</i>离线畅玩版</div>
+    <span class="eyebrow">平台运营中心</span>
+    <nav id="nav">
+      <button data-tab="live">运行概览</button>
+      <button data-tab="policy">对战区规则</button>
+      <button data-tab="history">对局回放</button>
+      <button data-tab="standings">天梯记录</button>
+    </nav>
+    <div class="rail"><span class="eyebrow">对战区</span><div id="realms"></div><button id="add">＋ 新增对战区</button></div>
+    <div class="foot"><div id="protocol"></div><button id="lock">锁定控制台</button></div>
+  </aside>
+  <main class="workspace">
+    <header><div><span id="path">对战区</span><h1 id="title"></h1></div>
+      <div class="actions"><button id="privacy"></button><button id="refresh">刷新</button></div></header>
+    <div id="message" role="status" hidden></div>
+    <section id="summary" class="summary"></section>
+    <section id="actions" class="tools"></section>
+    <section id="content"></section>
+    <section id="detail" class="panel" hidden></section>
+    <footer id="stamp"></footer>
+  </main>
+</div>
+<dialog id="create">
+  <form id="newRealm">
+    <div class="tools"><h2>新增对战区</h2><button id="cancel" type="button">取消</button></div>
+    <p>同一平台可并行开放多个版本，每个对战区有独立端口、规则和记录。</p>
+    <div class="two">
+      <label>显示名称<input name="name" required maxlength="60" placeholder="例如 经典赛季"></label>
+      <label>标识<input name="id" required pattern="[a-z0-9_\-]{1,32}" placeholder="classic-2014"></label>
+      <label>本机监听 IP<input name="bind" value="127.0.0.1" required></label>
+      <label>对战端口<input name="port" type="number" min="1" max="65535" value="17891" required></label>
+    </div>
+    <fieldset id="versions"><legend>开放规则版本</legend></fieldset>
+    <label>断线保留时间（秒）<input name="reconnect" type="number" min="0" max="600" value="45" required></label>
+    <p>仅限本机或可信局域网。跨设备时填写服务器在局域网的具体 IP。</p>
+    <p id="createError" role="alert"></p>
+    <button class="primary">创建并启动</button>
+  </form>
+</dialog>
+</body>
+</html>

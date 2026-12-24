@@ -1,0 +1,265 @@
+id	class	reason	inventory	name
+GILA_400h	N	hero identity	legacy	Houndmaster Shaw
+GILA_400p	N	hero power	legacy	Dog Whistle
+GILA_400t	N	no conditional pre-play effect	legacy	Bloodhound
+GILA_500h3	N	hero identity	legacy	Tess Greymane
+GILA_500p2	N	hero power	legacy	Scavenge
+GILA_500p2t	N	no conditional pre-play effect	legacy	A Small Rock
+GILA_600h	N	hero identity	legacy	Darius Crowley
+GILA_600p	N	hero power	legacy	Fire!
+GILA_601	N	no conditional pre-play effect	legacy	Cannon
+GILA_604	N	no conditional pre-play effect	legacy	Extra Powder
+GILA_604e2	N	enchantment	legacy	Extra Powder Player Enchant
+GILA_900h	N	hero identity	legacy	Toki, Time-Tinker
+GILA_900p	N	hero power	legacy	Temporal Loop
+GILA_BOSS_20e	N	enchantment	legacy	Howling
+GILA_BOSS_20h	N	hero identity	legacy	A Mangy Wolf
+GILA_BOSS_20p	N	hero power	legacy	Guttural Howl
+GILA_BOSS_21e	N	enchantment	legacy	Fangs
+GILA_BOSS_21h	N	hero identity	legacy	Rottooth
+GILA_BOSS_21p	N	hero power	legacy	Fading Bite
+GILA_BOSS_65h	N	hero identity	legacy	Gobbles
+GILA_BOSS_65p	N	hero power	legacy	Starving
+GILA_401	N	no conditional pre-play effect	legacy	Sic 'Em
+GILA_403	N	no conditional pre-play effect	legacy	Butch
+GILA_410	N	no conditional pre-play effect	legacy	Bubba
+GILA_411	N	no conditional pre-play effect	legacy	Princess
+GILA_411e	N	enchantment	legacy	Princess's Bone
+GILA_412	N	no conditional pre-play effect	legacy	Blood Moon
+GILA_412e	N	enchantment	legacy	Blood Hungry
+GILA_413	N	no conditional pre-play effect	legacy	Shaw's Shank
+GILA_414	N	no conditional pre-play effect	legacy	Companionship
+GILA_414e	N	enchantment	legacy	Companionship Player Enchant
+GILA_414e2	N	enchantment	legacy	Companionship
+GILA_415	N	no conditional pre-play effect	legacy	Lunar Signet
+GILA_415e	N	enchantment	legacy	Lunar Signet Player Enchant
+GILA_500t	N	no conditional pre-play effect	legacy	Stake Thrower
+GILA_500t2	N	no conditional pre-play effect	legacy	Handgonne
+GILA_500t3	N	no conditional pre-play effect	legacy	Blunderbuss
+GILA_501	N	no conditional pre-play effect	legacy	Exterminate
+GILA_503	N	no conditional pre-play effect	legacy	Hunter's Insight
+GILA_503e	N	enchantment	legacy	Insightful
+GILA_506	N	no conditional pre-play effect	legacy	First Aid Kit
+GILA_506e	N	enchantment	legacy	First Aid Kit Player Enchantment
+GILA_506t	N	no conditional pre-play effect	legacy	Bandage
+GILA_507	N	no conditional pre-play effect	legacy	Hunter of Old
+GILA_507e	N	enchantment	legacy	Veteran's Intuition
+GILA_508	N	no conditional pre-play effect	legacy	The Exorcisor
+GILA_509	N	no conditional pre-play effect	legacy	Frenzied Trapper
+GILA_510	N	no conditional pre-play effect	legacy	Tools of the Trade
+GILA_511	N	no conditional pre-play effect	legacy	Sticky Fingers
+GILA_511e	N	enchantment	legacy	Sticky Fingers Player Enchant
+GILA_513	N	no conditional pre-play effect	legacy	Cult of the Wolf
+GILA_513e	N	enchantment	legacy	Cult of the Wolf Player Enchant
+GILA_602	N	no conditional pre-play effect	legacy	Victorious Rally
+GILA_602e2	N	enchantment	legacy	Victorious Rally Player Enchant
+GILA_602e3	N	enchantment	legacy	Strategic Initiative
+GILA_603	N	no conditional pre-play effect	legacy	Tactical Reinforcements
+GILA_603e2	N	enchantment	legacy	Tactical Reinforcements Player Enchant
+GILA_603e3	N	enchantment	legacy	Inspired
+GILA_605	N	no conditional pre-play effect	legacy	Dragonfire Ammo
+GILA_605e2	N	enchantment	legacy	Dragonfire Ammo Player Enchant
+GILA_607	N	no conditional pre-play effect	legacy	Pillage the Fallen
+GILA_607e2	N	enchantment	legacy	Pillage the Fallen Player Enchantment
+GILA_608	N	no conditional pre-play effect	legacy	Safe Harbor
+GILA_610	N	no conditional pre-play effect	legacy	Grizzled Reinforcement
+GILA_611	N	no conditional pre-play effect	legacy	Tuskarr Raider
+GILA_612	N	no conditional pre-play effect	legacy	Seabreaker Goliath
+GILA_801	N	no conditional pre-play effect	legacy	Gattling Gunner
+GILA_802	N	no conditional pre-play effect	legacy	Cartographer
+GILA_803	N	no conditional pre-play effect	legacy	Gilnean Vigilante
+GILA_804	N	no conditional pre-play effect	legacy	Holy Book
+GILA_804e	N	enchantment	legacy	Holy Essence
+GILA_805	N	no conditional pre-play effect	legacy	Entrenchment
+GILA_805e	N	enchantment	legacy	Entrenchment Player Enchantment
+GILA_805e2	N	enchantment	legacy	Entrenched
+GILA_806	N	no conditional pre-play effect	legacy	Brass Lantern
+GILA_810	N	no conditional pre-play effect	legacy	Sneak Attack
+GILA_810e	N	enchantment	legacy	Ambush!
+GILA_811	N	no conditional pre-play effect	legacy	Spyglass
+GILA_812	N	no conditional pre-play effect	legacy	Bestiary
+GILA_813	N	no conditional pre-play effect	legacy	Expedite
+GILA_813e	N	enchantment	legacy	Expedite Player Enchantment
+GILA_814	N	no conditional pre-play effect	legacy	Caltrops
+GILA_814e	N	enchantment	legacy	Caltrops Player Enchantment
+GILA_816a	N	no conditional pre-play effect	legacy	Coin Pouch
+GILA_816b	N	no conditional pre-play effect	legacy	Sack of Coins
+GILA_816c	N	no conditional pre-play effect	legacy	Hefty Sack of Coins
+GILA_817	N	no conditional pre-play effect	legacy	Creepy Curio
+GILA_817t	N	no conditional pre-play effect	legacy	Weeping Ghost
+GILA_818	N	no conditional pre-play effect	legacy	Haunted Curio
+GILA_818t	N	no conditional pre-play effect	legacy	Weeping Ghost
+GILA_819	N	no conditional pre-play effect	legacy	Cursed Curio
+GILA_819t	N	no conditional pre-play effect	legacy	Weeping Ghost
+GILA_820	N	no conditional pre-play effect	legacy	Ricochet Shot
+GILA_821a	N	no conditional pre-play effect	legacy	Surly Mob
+GILA_821b	N	no conditional pre-play effect	legacy	Angry Mob
+GILA_821c	N	no conditional pre-play effect	legacy	Crazed Mob
+GILA_824	N	no conditional pre-play effect	legacy	Royal Gift
+GILA_824e	N	enchantment	legacy	Royalty
+GILA_825	N	no conditional pre-play effect	legacy	Gentleman's Top Hat
+GILA_825d	N	no conditional pre-play effect	legacy	Gentlemanly Reequip Effect Dummy
+GILA_825e	N	enchantment	legacy	Gentleman's Top Hat
+GILA_826	N	no conditional pre-play effect	legacy	Nalaa the Redeemer
+GILA_827	N	no conditional pre-play effect	legacy	Murloc Holmes
+GILA_850b	N	no conditional pre-play effect	legacy	Hallowed Water
+GILA_851a	N	no conditional pre-play effect	legacy	Gilnean Tracker
+GILA_851b	N	no conditional pre-play effect	legacy	Transforming Tracker
+GILA_851c	N	no conditional pre-play effect	legacy	Worgen Tracker
+GILA_852a	N	no conditional pre-play effect	legacy	Old Militia Horn
+GILA_852ae	N	enchantment	legacy	Morale Boost
+GILA_852b	N	no conditional pre-play effect	legacy	Militia Horn
+GILA_852be	N	enchantment	legacy	Rallied
+GILA_852c	N	no conditional pre-play effect	legacy	Veteran's Militia Horn
+GILA_852ce	N	enchantment	legacy	United
+GILA_853b	N	no conditional pre-play effect	legacy	Pristine Compass
+GILA_854	N	no conditional pre-play effect	legacy	Beastly Beauty
+GILA_854t	N	no conditional pre-play effect	legacy	Beautiful Beast
+GILA_901	N	no conditional pre-play effect	legacy	Chaos Theory
+GILA_903	N	no conditional pre-play effect	legacy	Enhance-a-matic
+GILA_904	N	no conditional pre-play effect	legacy	Stroke of Midnight
+GILA_906	N	no conditional pre-play effect	legacy	Impetuous Companion
+GILA_907	N	no conditional pre-play effect	legacy	Clockwork Assistant
+GILA_910	N	no conditional pre-play effect	legacy	Puzzle Box
+GILA_911	N	no conditional pre-play effect	legacy	Rewind
+GILA_911e	N	enchantment	legacy	Rewind Player Enchant
+GILA_913	N	no conditional pre-play effect	legacy	Double Time
+GILA_913e	N	enchantment	legacy	Double Time Player Enchant
+GILA_BOSS_23t	N	no conditional pre-play effect	legacy	Chuck
+GILA_BOSS_26t2	N	no conditional pre-play effect	legacy	Sack of Gnomes
+GILA_BOSS_27t	N	no conditional pre-play effect	legacy	Amalgamate
+GILA_BOSS_27t2	N	no conditional pre-play effect	legacy	Amalgamation
+GILA_BOSS_29e	N	enchantment	legacy	Enchanted
+GILA_BOSS_29t	N	no conditional pre-play effect	legacy	Enchanting Tune
+GILA_BOSS_33e2	N	enchantment	legacy	Bloody
+GILA_BOSS_33t	N	no conditional pre-play effect	legacy	Scythe
+GILA_BOSS_35t	N	no conditional pre-play effect	legacy	Vampiric Fangs
+GILA_BOSS_37e2	N	enchantment	legacy	Murloc Infestation
+GILA_BOSS_37t	N	no conditional pre-play effect	legacy	Murloc Infestation
+GILA_BOSS_43t	N	no conditional pre-play effect	legacy	Grave Mistake
+GILA_BOSS_57t	N	no conditional pre-play effect	legacy	Shallow Graves
+GILA_BOSS_22h	N	hero identity	legacy	Cutthroat Willie
+GILA_BOSS_22p	N	hero power	legacy	Shank
+GILA_BOSS_23h	N	hero identity	legacy	Grubb the Swampdrinker
+GILA_BOSS_23p	N	hero power	legacy	Chuck
+GILA_BOSS_29h	N	hero identity	legacy	Sazzmi Gentlehorn
+GILA_BOSS_29p	N	hero power	legacy	Infatuation
+GILA_BOSS_31h	N	hero identity	legacy	Gnarlroot
+GILA_BOSS_31p	N	hero power	legacy	Splinter
+GILA_BOSS_32e	N	enchantment	legacy	Growing Strong
+GILA_BOSS_32h	N	hero identity	legacy	Niira the Trickster
+GILA_BOSS_32p	N	hero power	legacy	Unstable Growth
+GILA_BOSS_36h	N	hero identity	legacy	Griselda
+GILA_BOSS_36p	N	hero power	legacy	Witch's Kiss
+GILA_BOSS_37h	N	hero identity	legacy	Wharrgarbl
+GILA_BOSS_37p	N	hero power	legacy	It's Raining Fin
+GILA_BOSS_38h	N	hero identity	legacy	Ravencaller Cozzlewurt
+GILA_BOSS_38p	N	hero power	legacy	Call of the Raven
+GILA_BOSS_43h	N	hero identity	legacy	Gravekeeper Damph
+GILA_BOSS_43p	N	hero power	legacy	Grave Mistake
+GILA_BOSS_44h	N	hero identity	legacy	Doctor Sezavo
+GILA_BOSS_44p	N	hero power	legacy	Hollow Needle
+GILA_BOSS_45h	N	hero identity	legacy	Cultist S'thara
+GILA_BOSS_45p	N	hero power	legacy	Poisoned Drink
+GILA_BOSS_66h	N	hero identity	legacy	The Mute
+GILA_BOSS_66p	N	hero power	legacy	. . .
+GVG_054	N	attack redirection trigger	legacy	Ogre Warmaul
+GVG_065	N	attack redirection trigger	legacy	Ogre Brute
+GVG_088	N	attack redirection trigger	legacy	Ogre Ninja
+GVG_112	N	attack redirection trigger	legacy	Mogor the Ogre
+GILA_BOSS_24h	N	hero identity	legacy	Groddo the Bogwarden
+GILA_BOSS_24p	N	hero power	legacy	From the Swamp
+GILA_BOSS_24t	N	no conditional pre-play effect	legacy	Bloated Zombie
+GILA_BOSS_25h	N	hero identity	legacy	Manhunter Ivan
+GILA_BOSS_25p	N	hero power	legacy	Trap Preparation
+GILA_BOSS_26h	N	hero identity	legacy	Gnomenapper
+GILA_BOSS_26p	N	hero power	legacy	Nab
+GILA_BOSS_26t	N	no conditional pre-play effect	legacy	Stuffed Sack
+GILA_BOSS_27h	N	hero identity	legacy	Experiment 3C
+GILA_BOSS_27p	N	hero power	legacy	Consume
+GILA_BOSS_30h	N	hero identity	legacy	Blood Witch Gretta
+GILA_BOSS_30p	N	hero power	legacy	Blood Red Apple
+GILA_BOSS_33h	N	hero identity	legacy	The Scarecrow
+GILA_BOSS_33p	N	hero power	legacy	Harvest
+GILA_BOSS_34h	N	hero identity	legacy	Inquisitor Hav'nixx
+GILA_BOSS_34p	N	hero power	legacy	Devour Soul
+GILA_BOSS_35e2	N	enchantment	legacy	Bloodthirsty
+GILA_BOSS_35h	N	hero identity	legacy	Chupacabran
+GILA_BOSS_35p	N	hero power	legacy	Bloodthirst
+GILA_BOSS_39h	N	hero identity	legacy	Forlorn Lovers
+GILA_BOSS_39p	N	hero power	legacy	Together Forever
+GILA_BOSS_40e	N	enchantment	legacy	Petrified
+GILA_BOSS_40h	N	hero identity	legacy	Splintergraft
+GILA_BOSS_40p	N	hero power	legacy	Grafted Bark
+GILA_BOSS_41h	N	hero identity	legacy	Brushwood Centurion
+GILA_BOSS_41p	N	hero power	legacy	Survival of the Fittest
+GILA_BOSS_41t	N	no conditional pre-play effect	legacy	Hack
+GILA_BOSS_42h	N	hero identity	legacy	Baran the Blind
+GILA_BOSS_42p	N	hero power	legacy	Bulldoze
+GILA_BOSS_46e	N	enchantment	legacy	Empowered
+GILA_BOSS_46h	N	hero identity	legacy	Vitus the Exiled
+GILA_BOSS_46p	N	hero power	legacy	Monstrous Aura
+GILA_BOSS_47h	N	hero identity	legacy	Shudderwock
+GILA_BOSS_47p	N	hero power	legacy	Frumiousity
+GILA_BOSS_50h	N	hero identity	legacy	The Whisperer
+GILA_BOSS_50p	N	hero power	legacy	Echoes of the Witchwood
+GILA_BOSS_51h	N	hero identity	legacy	Garrow, the Rancorous
+GILA_BOSS_51p	N	hero power	legacy	Death and Taxes
+GILA_BOSS_52e	N	enchantment	legacy	Beast Mode
+GILA_BOSS_52e2	N	enchantment	legacy	Covered in Soot
+GILA_BOSS_52h	N	hero identity	legacy	Crooked Pete
+GILA_BOSS_52h2	N	hero identity	legacy	Beastly Pete
+GILA_BOSS_52p	N	hero power	legacy	Soot Up
+GILA_BOSS_52p2	N	hero power	legacy	Beast Within
+GILA_BOSS_54e	N	enchantment	legacy	Assimilation
+GILA_BOSS_54h	N	hero identity	legacy	Cragtorr
+GILA_BOSS_54p	N	hero power	legacy	One with the Trees
+GILA_BOSS_55h	N	hero identity	legacy	Azalina Soulthief
+GILA_BOSS_55p	N	hero power	legacy	Unfinished Business
+GILA_BOSS_55t	N	no conditional pre-play effect	legacy	Wisp
+GILA_BOSS_55t2	N	no conditional pre-play effect	legacy	Soul Assimilation
+GILA_BOSS_56h	N	hero identity	legacy	Face Collector
+GILA_BOSS_56p	N	hero power	legacy	A New Face
+GILA_BOSS_57h	N	hero identity	legacy	Raeth Ghostsong
+GILA_BOSS_57p	N	hero power	legacy	Desecrate
+GILA_BOSS_58e	N	enchantment	legacy	Terrified
+GILA_BOSS_58h	N	hero identity	legacy	Grum
+GILA_BOSS_58p	N	hero power	legacy	Terrify
+GILA_BOSS_62h	N	hero identity	legacy	Gustave, the Gutripper
+GILA_BOSS_62p	N	hero power	legacy	Cull the Meek
+GILA_BOSS_63h	N	hero identity	legacy	Sephira Dusktalon
+GILA_BOSS_63p	N	hero power	legacy	Tangled Wrath
+GILA_BOSS_64h	N	hero identity	legacy	Winslow Tobtock
+GILA_BOSS_64p	N	hero power	legacy	Hypnotize
+GILA_BOSS_67e	N	enchantment	legacy	Mmm, so tasty!
+GILA_BOSS_67h	N	hero identity	legacy	Ratcatcher Hannigul
+GILA_BOSS_67p	N	hero power	legacy	Cannibalism
+GILA_BOSS_68e	N	enchantment	legacy	Dripping Poison
+GILA_BOSS_68h	N	hero identity	legacy	Plaguemaster Rancel
+GILA_BOSS_68p	N	hero power	legacy	Poison Flask
+GILA_BOSS_68t	N	no conditional pre-play effect	legacy	Infected Quillflinger
+GILA_BOSS_99t2	N	no conditional pre-play effect	legacy	Witchwood's Touch
+GILA_BOSS_99t3	N	no conditional pre-play effect	legacy	Witchwood's Touch
+GILA_500h4	N	hero with Battlecry	legacy	Tess Greymane
+GILA_600h2	N	hero with Battlecry	legacy	Darius Crowley
+GILA_900h2	N	hero with Battlecry	legacy	Toki, Time-Tinker
+GILA_BOSS_48e	N	enchantment	legacy	Accelerated
+GILA_BOSS_48e2	N	enchantment	legacy	Alternate Timelines
+GILA_BOSS_48h	N	hero identity	legacy	Infinite Toki
+GILA_BOSS_48p	N	hero power	legacy	Chronoacceleration
+GILA_BOSS_48t	N	no conditional pre-play effect	legacy	Alternate Timeline
+GILA_BOSS_49h	N	hero identity	legacy	Glinda Crowskin
+GILA_BOSS_49p	N	hero power	legacy	False Heart
+GILA_BOSS_49t	N	minion with Deathrattle	legacy	Crowskin Faithful
+GILA_BOSS_49t2	N	no conditional pre-play effect	legacy	Crowskin Pact
+GILA_BOSS_59h	N	hero identity	legacy	Lord Godfrey
+GILA_BOSS_59p	N	hero power	legacy	Pistol Barrage
+GILA_BOSS_60h	N	hero identity	legacy	Captain Shivers
+GILA_BOSS_60p	N	hero power	legacy	Plunder
+GILA_BOSS_60t	N	minion with Battlecry	legacy	Cursed Crewmember
+GILA_BOSS_61h	N	hero identity	legacy	Hagatha the Witch
+GILA_BOSS_61t	N	weapon	legacy	Ritual Dagger
+GILA_BOSS_61t3	N	no conditional pre-play effect	legacy	Ominous Fog
+GILA_BOSS_61te	N	enchantment	legacy	Spooky
+GIL_504h	N	hero power	legacy	Bewitch
+NEW1_016	N	Battlecry with no conditional pre-play effect	legacy	Captain's Parrot

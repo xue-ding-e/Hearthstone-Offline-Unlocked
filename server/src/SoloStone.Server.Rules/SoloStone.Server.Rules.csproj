@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="TransportInvariants" />
+    <InternalsVisibleTo Include="SoloStone.NativePlatform" />
+    <InternalsVisibleTo Include="SoloStone.Server.Rules.Tests" />
+    <Compile Include="../../../shared/DeckProof/EngineDeckOrder.cs" />
+    <Compile Include="../../../shared/MatchPractice/PracticePilot.cs" Link="PracticePilot.cs" />
+    <Compile Include="../../../plugin/DeckCodeText.cs" Link="DeckCodeText.cs" />
+    <EmbeddedResource Include="../../../data/npc/*decks-v1.json" Exclude="../../../data/npc/arena*.json" LogicalName="Decks.%(Filename)" />
+    <ProjectReference Include="..\SoloStone.Server.Protocol\SoloStone.Server.Protocol.csproj" />
+    <ProjectReference Include="..\SoloStone.Server.Core\SoloStone.Server.Core.csproj" />
+    <ProjectReference Include="..\..\..\engine\SabberStoneCore\SabberStoneCore.csproj" />
+  </ItemGroup>
+</Project>

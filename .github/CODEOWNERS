@@ -1,0 +1,6 @@
+# Changes to the release and privacy boundaries are reviewed by this fork's maintainer.
+/.github/                      @xue-ding-e
+/.ci/                          @xue-ding-e
+/tools/release_scan.py         @xue-ding-e
+/tools/release_scan.public.json @xue-ding-e
+/installer/                    @xue-ding-e

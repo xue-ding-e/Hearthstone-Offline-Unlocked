@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+    <EngineSource>true</EngineSource>
+    <DefineConstants>$(DefineConstants);ENGINE_SOURCE;SOURCE_ENGINE;NATIVE_OPERATOR</DefineConstants>
+    <IsPublishable>false</IsPublishable>
+  </PropertyGroup>
+  <Import Project="../../../shared/NativePresentation/Headless.props" />
+  <ItemGroup>
+    <ProjectReference Include="../../src/SoloStone.Platform/SoloStone.Platform.csproj" />
+    <PackageReference Include="Lib.Harmony" Version="2.4.2" />
+  </ItemGroup>
+  <Target Name="RequireLocalReferences" BeforeTargets="ResolveReferences">
+    <Error Condition="!Exists('$(GameReferences)/Assembly-CSharp.dll')" Text="This optional local operator build needs your own verified references/game directory." />
+  </Target>
+</Project>

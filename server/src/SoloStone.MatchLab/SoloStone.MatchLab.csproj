@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
+  </PropertyGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="SoloStone.LocalPlay" />
+    <Compile Include="../../../shared/MatchLink/*.cs" LinkBase="MatchLink" />
+    <ProjectReference Include="../SoloStone.Server.Rules/SoloStone.Server.Rules.csproj" />
+  </ItemGroup>
+</Project>

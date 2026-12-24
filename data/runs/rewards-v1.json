@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "rewards": [
+    {"bosses": 0, "gold": 0, "dust": 0, "packs": 0},
+    {"bosses": 1, "gold": 16, "dust": 8, "packs": 0},
+    {"bosses": 2, "gold": 36, "dust": 16, "packs": 0},
+    {"bosses": 3, "gold": 60, "dust": 28, "packs": 0},
+    {"bosses": 4, "gold": 88, "dust": 40, "packs": 1},
+    {"bosses": 5, "gold": 120, "dust": 56, "packs": 1},
+    {"bosses": 6, "gold": 160, "dust": 72, "packs": 1},
+    {"bosses": 7, "gold": 208, "dust": 96, "packs": 2},
+    {"bosses": 8, "gold": 280, "dust": 128, "packs": 3},
+    {"bosses": 9, "gold": 352, "dust": 160, "packs": 3},
+    {"bosses": 10, "gold": 428, "dust": 196, "packs": 3},
+    {"bosses": 11, "gold": 508, "dust": 236, "packs": 4},
+    {"bosses": 12, "gold": 592, "dust": 280, "packs": 4}
+  ],
+  "fightXp": [
+    {"round": 1, "heroXp": 30, "petXp": 15},
+    {"round": 2, "heroXp": 45, "petXp": 25},
+    {"round": 3, "heroXp": 60, "petXp": 35},
+    {"round": 4, "heroXp": 80, "petXp": 50},
+    {"round": 5, "heroXp": 100, "petXp": 65},
+    {"round": 6, "heroXp": 125, "petXp": 80},
+    {"round": 7, "heroXp": 150, "petXp": 100},
+    {"round": 8, "heroXp": 200, "petXp": 140},
+    {"round": 9, "heroXp": 225, "petXp": 160},
+    {"round": 10, "heroXp": 250, "petXp": 180},
+    {"round": 11, "heroXp": 275, "petXp": 200},
+    {"round": 12, "heroXp": 300, "petXp": 220}
+  ]
+}

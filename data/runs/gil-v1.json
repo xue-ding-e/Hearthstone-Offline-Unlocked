@@ -1,0 +1,5399 @@
+{
+  "schema": "solostone.run/1",
+  "id": "gil",
+  "requiresFullAdmission": true,
+  "version": 1,
+  "name": "Monster Hunt",
+  "source": "https://hearthstone.wiki.gg/wiki/Monster_Hunt",
+  "client": {
+    "adventure": 423,
+    "mode": 5,
+    "scenario": 2706,
+    "wing": 1646,
+    "extraWings": [
+      1647,
+      1648,
+      1649,
+      1650
+    ],
+    "serverKey": 31,
+    "clientKey": 43,
+    "board": 64,
+    "bossCardBack": 131
+  },
+  "playerHealth": {
+    "base": 10,
+    "perWin": 5
+  },
+  "fight": {
+    "playerFirst": true,
+    "bossCoin": false
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "rewards": [
+        "passiveTreasure",
+        "loot"
+      ]
+    },
+    {
+      "round": 2,
+      "rewards": [
+        "loot"
+      ]
+    },
+    {
+      "round": 3,
+      "rewards": [
+        "activeTreasure",
+        "loot"
+      ]
+    },
+    {
+      "round": 4,
+      "rewards": [
+        "loot"
+      ]
+    },
+    {
+      "round": 5,
+      "rewards": [
+        "passiveTreasure",
+        "loot"
+      ]
+    },
+    {
+      "round": 6,
+      "rewards": [
+        "loot"
+      ]
+    },
+    {
+      "round": 7,
+      "rewards": [
+        "activeTreasure",
+        "loot"
+      ]
+    },
+    {
+      "round": 8,
+      "rewards": [],
+      "bossStartingMana": 2
+    }
+  ],
+  "classes": [
+    {
+      "class": "WARRIOR",
+      "hero": "GILA_600h",
+      "deck": [
+        "CS2_188",
+        "GILA_604",
+        "AT_082",
+        "EX1_393",
+        "EX1_603",
+        "GIL_155",
+        "AT_064",
+        "LOE_022",
+        "AT_065",
+        "OG_218"
+      ],
+      "startingBoard": [
+        "GILA_601"
+      ]
+    },
+    {
+      "class": "HUNTER",
+      "hero": "GILA_400h",
+      "deck": [
+        "OG_179",
+        "OG_061",
+        "GIL_558",
+        "UNG_915",
+        "GIL_607t",
+        "OG_292",
+        "EX1_539",
+        "EX1_538",
+        "DS1_070",
+        "GIL_528"
+      ]
+    },
+    {
+      "class": "ROGUE",
+      "hero": "GILA_500h3",
+      "deck": [
+        "CS2_189",
+        "CS2_075",
+        "EX1_010",
+        "NEW1_018",
+        "GVG_043",
+        "EX1_554",
+        "GIL_827",
+        "EX1_129",
+        "CFM_653",
+        "EX1_134"
+      ]
+    },
+    {
+      "class": "MAGE",
+      "hero": "GILA_900h",
+      "deck": [
+        "EX1_277",
+        "KAR_036",
+        "EX1_082",
+        "UNG_941",
+        "UNG_846",
+        "GVG_003",
+        "AT_007",
+        "EX1_083",
+        "CS2_033",
+        "GVG_119"
+      ]
+    }
+  ],
+  "bosses": [
+    {
+      "id": "a-mangy-wolf",
+      "hero": "GILA_BOSS_20h",
+      "heroPower": "GILA_BOSS_20p",
+      "rounds": [
+        1
+      ],
+      "source": "https://hearthstone.wiki.gg/wiki/A_Mangy_Wolf",
+      "deck": [
+        {
+          "id": "CS2_005",
+          "count": 1
+        },
+        {
+          "id": "ICC_054",
+          "count": 1
+        },
+        {
+          "id": "DS1_175",
+          "count": 1
+        },
+        {
+          "id": "OG_045",
+          "count": 1
+        },
+        {
+          "id": "GIL_828",
+          "count": 1
+        },
+        {
+          "id": "LOOT_077",
+          "count": 1
+        },
+        {
+          "id": "OG_216",
+          "count": 2
+        },
+        {
+          "id": "EX1_162",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "id": "gobbles",
+      "hero": "GILA_BOSS_65h",
+      "heroPower": "GILA_BOSS_65p",
+      "rounds": [
+        1
+      ],
+      "source": "https://hearthstone.wiki.gg/wiki/Gobbles",
+      "deck": [
+        {
+          "id": "CFM_315",
+          "count": 1
+        },
+        {
+          "id": "OG_179",
+          "count": 1
+        },
+        {
+          "id": "AT_062",
+          "count": 1
+        },
+        {
+          "id": "OG_045",
+          "count": 1
+        },
+        {
+          "id": "CFM_316",
+          "count": 1
+        },
+        {
+          "id": "DS1_178",
+          "count": 1
+        },
+        {
+          "id": "CS2_171",
+          "count": 1
+        },
+        {
+          "id": "CS2_172",
+          "count": 1
+        },
+        {
+          "id": "OG_326",
+          "count": 1
+        },
+        {
+          "id": "LOE_046",
+          "count": 1
+        },
+        {
+          "id": "EX1_083",
+          "count": 1
+        },
+        {
+          "id": "GIL_624",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "rottooth",
+      "hero": "GILA_BOSS_21h",
+      "heroPower": "GILA_BOSS_21p",
+      "rounds": [
+        1
+      ],
+      "source": "https://hearthstone.wiki.gg/wiki/Rottooth",
+      "deck": [
+        {
+          "id": "EX1_578",
+          "count": 1
+        },
+        {
+          "id": "OG_313",
+          "count": 2
+        },
+        {
+          "id": "GVG_030",
+          "count": 1
+        },
+        {
+          "id": "OG_048",
+          "count": 1
+        },
+        {
+          "id": "CS2_013",
+          "count": 1
+        },
+        {
+          "id": "AT_039",
+          "count": 1
+        },
+        {
+          "id": "ICC_419",
+          "count": 1
+        },
+        {
+          "id": "LOOT_258",
+          "count": 1
+        },
+        {
+          "id": "CS2_125",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "cultist-s-thara",
+      "hero": "GILA_BOSS_45h",
+      "heroPower": "GILA_BOSS_45p",
+      "rounds": [
+        2,
+        3
+      ],
+      "source": "https://hearthstone.wiki.gg/wiki/Cultist_S'thara",
+      "deck": [
+        {
+          "id": "ICC_212",
+          "count": 2
+        },
+        {
+          "id": "FP1_023",
+          "count": 2
+        },
+        {
+          "id": "OG_070",
+          "count": 2
+        },
+        {
+          "id": "OG_114",
+          "count": 2
+        },
+        {
+          "id": "GIL_543",
+          "count": 1
+        },
+        {
+          "id": "GIL_665",
+          "count": 1
+        },
+        {
+          "id": "CS2_057",
+          "count": 1
+        },
+        {
+          "id": "ICC_469",
+          "count": 1
+        },
+        {
+          "id": "EX1_315",
+          "count": 1
+        },
+        {
+          "id": "EX1_320",
+          "count": 1
+        },
+        {
+          "id": "GVG_100",
+          "count": 1
+        },
+        {
+          "id": "OG_338",
+          "count": 1
+        },
+        {
+          "id": "EX1_050",
+          "count": 2
+        },
+        {
+          "id": "FP1_029",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "id": "cutthroat-willie",
+      "hero": "GILA_BOSS_22h",
+      "heroPower": "GILA_BOSS_22p",
+      "rounds": [
+        2,
+        3
+      ],
+      "source": "https://hearthstone.wiki.gg/wiki/Cutthroat_Willie",
+      "deck": [
+        {
+          "id": "CS2_072",
+          "count": 1
+        },
+        {
+          "id": "CFM_630",
+          "count": 3
+        },
+        {
+          "id": "OG_070",
+          "count": 1
+        },
+        {
+          "id": "AT_031",
+          "count": 1
+        },
+        {
+          "id": "EX1_131",
+          "count": 1
+        },
+        {
+          "id": "EX1_124",
+          "count": 1
+        },
+        {
+          "id": "BRM_007",
+          "count": 1
+        },
+        {
+          "id": "EX1_522",
+          "count": 1
+        },
+        {
+          "id": "AT_033",
+          "count": 1
+        },
+        {
+          "id": "ICC_850",
+          "count": 1
+        },
+        {
+          "id": "CS2_076",
+          "count": 1
+        },
+        {
+          "id": "CS2_080",
+          "count": 1
+        },
+        {
+          "id": "BRM_008",
+          "count": 1
+        },
+        {
+          "id": "CS2_077",
+          "count": 1
+        },
+        {
+          "id": "GVG_028",
+          "count": 1
+        },
+        {
+          "id": "EX1_010",
+          "count": 1
+        },
+        {
+          "id": "CFM_669",
+          "count": 1
+        },
+        {
+          "id": "CS2_161",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "doctor-sezavo",
+      "hero": "GILA_BOSS_44h",
+      "heroPower": "GILA_BOSS_44p",
+      "rounds": [
+        2,
+        3
+      ],
+      "source": "https://hearthstone.wiki.gg/wiki/Doctor_Sezavo",
+      "deck": [
+        {
+          "id": "CS2_235",
+          "count": 2
+        },
+        {
+          "id": "CS2_004",
+          "count": 2
+        },
+        {
+          "id": "GVG_072",
+          "count": 2
+        },
+        {
+          "id": "EX1_302",
+          "count": 2
+        },
+        {
+          "id": "EX1_029",
+          "count": 1
+        },
+        {
+          "id": "EX1_001",
+          "count": 1
+        },
+        {
+          "id": "EX1_011",
+          "count": 1
+        },
+        {
+          "id": "EX1_393",
+          "count": 1
+        },
+        {
+          "id": "EX1_096",
+          "count": 2
+        },
+        {
+          "id": "EX1_015",
+          "count": 2
+        },
+        {
+          "id": "CFM_646",
+          "count": 1
+        },
+        {
+          "id": "CS2_117",
+          "count": 1
+        },
+        {
+          "id": "CS2_182",
+          "count": 1
+        },
+        {
+          "id": "AT_111",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "gnarlroot",
+      "hero": "GILA_BOSS_31h",
+      "heroPower": "GILA_BOSS_31p",
+      "rounds": [
+        2,
+        3
+      ],
+      "source": "https://hearthstone.wiki.gg/wiki/Gnarlroot",
+      "deck": [
+        {
+          "id": "CS2_009",
+          "count": 2
+        },
+        {
+          "id": "EX1_160",
+          "count": 1
+        },
+        {
+          "id": "CS2_013",
+          "count": 1
+        },
+        {
+          "id": "EX1_158",
+          "count": 2
+        },
+        {
+          "id": "FP1_019",
+          "count": 2
+        },
+        {
+          "id": "EX1_571",
+          "count": 2
+        },
+        {
+          "id": "LOE_010",
+          "count": 1
+        },
+        {
+          "id": "UNG_831",
+          "count": 2
+        },
+        {
+          "id": "EX1_066",
+          "count": 1
+        },
+        {
+          "id": "FP1_003",
+          "count": 1
+        },
+        {
+          "id": "UNG_808",
+          "count": 1
+        },
+        {
+          "id": "UNG_814",
+          "count": 1
+        },
+        {
+          "id": "CS1_069",
+          "count": 1
+        },
+        {
+          "id": "KAR_041",
+          "count": 1
+        },
+        {
+          "id": "OG_153",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "griselda",
+      "hero": "GILA_BOSS_36h",
+      "heroPower": "GILA_BOSS_36p",
+      "rounds": [
+        2,
+        3
+      ],
+      "source": "https://hearthstone.wiki.gg/wiki/Griselda",
+      "deck": [
+        {
+          "id": "LOOT_231",
+          "count": 2
+        },
+        {
+          "id": "UNG_018",
+          "count": 2
+        },
+        {
+          "id": "CS2_024",
+          "count": 2
+        },
+        {
+          "id": "UNG_846",
+          "count": 2
+        },
+        {
+          "id": "CFM_065",
+          "count": 1
+        },
+        {
+          "id": "UNG_021",
+          "count": 1
+        },
+        {
+          "id": "CS2_033",
+          "count": 1
+        },
+        {
+          "id": "GIL_645",
+          "count": 1
+        },
+        {
+          "id": "KAR_036",
+          "count": 1
+        },
+        {
+          "id": "UNG_809",
+          "count": 2
+        },
+        {
+          "id": "UNG_845",
+          "count": 2
+        },
+        {
+          "id": "GIL_819",
+          "count": 2
+        },
+        {
+          "id": "GIL_119",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "niira-the-trickster",
+      "hero": "GILA_BOSS_32h",
+      "heroPower": "GILA_BOSS_32p",
+      "rounds": [
+        2,
+        3
+      ],
+      "source": "https://hearthstone.wiki.gg/wiki/Niira_the_Trickster",
+      "deck": [
+        {
+          "id": "KAR_300",
+          "count": 1
+        },
+        {
+          "id": "AT_037",
+          "count": 1
+        },
+        {
+          "id": "OG_313",
+          "count": 1
+        },
+        {
+          "id": "CFM_614",
+          "count": 2
+        },
+        {
+          "id": "EX1_160",
+          "count": 1
+        },
+        {
+          "id": "CFM_753",
+          "count": 2
+        },
+        {
+          "id": "LOOT_258",
+          "count": 1
+        },
+        {
+          "id": "UNG_809",
+          "count": 2
+        },
+        {
+          "id": "GIL_558",
+          "count": 2
+        },
+        {
+          "id": "GIL_513",
+          "count": 2
+        },
+        {
+          "id": "LOOT_152",
+          "count": 1
+        },
+        {
+          "id": "OG_256",
+          "count": 1
+        },
+        {
+          "id": "EX1_005",
+          "count": 1
+        },
+        {
+          "id": "AT_090",
+          "count": 1
+        },
+        {
+          "id": "NEW1_038",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "ravencaller-cozzlewurt",
+      "hero": "GILA_BOSS_38h",
+      "heroPower": "GILA_BOSS_38p",
+      "rounds": [
+        2,
+        3
+      ],
+      "source": "https://hearthstone.wiki.gg/wiki/Ravencaller_Cozzlewurt",
+      "deck": [
+        {
+          "id": "KAR_300",
+          "count": 3
+        },
+        {
+          "id": "LOE_115",
+          "count": 2
+        },
+        {
+          "id": "EX1_154",
+          "count": 2
+        },
+        {
+          "id": "EX1_164",
+          "count": 1
+        },
+        {
+          "id": "EX1_539",
+          "count": 1
+        },
+        {
+          "id": "LOOT_170",
+          "count": 2
+        },
+        {
+          "id": "GIL_664",
+          "count": 2
+        },
+        {
+          "id": "EX1_009",
+          "count": 2
+        },
+        {
+          "id": "EX1_015",
+          "count": 2
+        },
+        {
+          "id": "GVG_092",
+          "count": 1
+        },
+        {
+          "id": "GVG_104",
+          "count": 1
+        },
+        {
+          "id": "UNG_801",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "the-mute",
+      "hero": "GILA_BOSS_66h",
+      "heroPower": "GILA_BOSS_66p",
+      "rounds": [
+        2,
+        3
+      ],
+      "source": "https://hearthstone.wiki.gg/wiki/The_Mute",
+      "deck": [
+        {
+          "id": "EX1_621",
+          "count": 2
+        },
+        {
+          "id": "EX1_332",
+          "count": 2
+        },
+        {
+          "id": "CS2_235",
+          "count": 2
+        },
+        {
+          "id": "CS2_004",
+          "count": 2
+        },
+        {
+          "id": "KAR_013",
+          "count": 2
+        },
+        {
+          "id": "EX1_626",
+          "count": 1
+        },
+        {
+          "id": "EX1_045",
+          "count": 2
+        },
+        {
+          "id": "EX1_007",
+          "count": 2
+        },
+        {
+          "id": "UNG_844",
+          "count": 2
+        },
+        {
+          "id": "LOE_107",
+          "count": 1
+        },
+        {
+          "id": "EX1_048",
+          "count": 1
+        },
+        {
+          "id": "FP1_016",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "gravekeeper-damph",
+      "hero": "GILA_BOSS_43h",
+      "heroPower": "GILA_BOSS_43p",
+      "rounds": [
+        3
+      ],
+      "source": "https://hearthstone.wiki.gg/wiki/Gravekeeper_Damph",
+      "treasureDrop": "GILA_BOSS_43t",
+      "deck": [
+        {
+          "id": "ICC_243",
+          "count": 1
+        },
+        {
+          "id": "BRM_017",
+          "count": 1
+        },
+        {
+          "id": "LOOT_187",
+          "count": 2
+        },
+        {
+          "id": "GIL_805",
+          "count": 1
+        },
+        {
+          "id": "LOE_104",
+          "count": 1
+        },
+        {
+          "id": "LOOT_507",
+          "count": 1
+        },
+        {
+          "id": "ICC_201",
+          "count": 1
+        },
+        {
+          "id": "FP1_028",
+          "count": 2
+        },
+        {
+          "id": "EX1_096",
+          "count": 1
+        },
+        {
+          "id": "FP1_024",
+          "count": 1
+        },
+        {
+          "id": "tt_004",
+          "count": 1
+        },
+        {
+          "id": "ICC_702",
+          "count": 2
+        },
+        {
+          "id": "GVG_096",
+          "count": 1
+        },
+        {
+          "id": "FP1_015",
+          "count": 1
+        },
+        {
+          "id": "FP1_014",
+          "count": 1
+        },
+        {
+          "id": "GVG_114",
+          "count": 1
+        },
+        {
+          "id": "OG_133",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "grubb-the-swampdrinker",
+      "hero": "GILA_BOSS_23h",
+      "heroPower": "GILA_BOSS_23p",
+      "rounds": [
+        3,
+        4
+      ],
+      "source": "https://hearthstone.wiki.gg/wiki/Grubb_the_Swampdrinker",
+      "treasureDrop": "GILA_BOSS_23t",
+      "deck": [
+        {
+          "id": "GVG_088",
+          "count": 1
+        },
+        {
+          "id": "EX1_607",
+          "count": 1
+        },
+        {
+          "id": "CS2_108",
+          "count": 1
+        },
+        {
+          "id": "UNG_923",
+          "count": 2
+        },
+        {
+          "id": "EX1_391",
+          "count": 1
+        },
+        {
+          "id": "AT_064",
+          "count": 1
+        },
+        {
+          "id": "EX1_392",
+          "count": 1
+        },
+        {
+          "id": "CS2_104",
+          "count": 1
+        },
+        {
+          "id": "LOE_022",
+          "count": 2
+        },
+        {
+          "id": "GVG_054",
+          "count": 1
+        },
+        {
+          "id": "CFM_631",
+          "count": 1
+        },
+        {
+          "id": "EX1_407",
+          "count": 1
+        },
+        {
+          "id": "GVG_065",
+          "count": 1
+        },
+        {
+          "id": "CS2_200",
+          "count": 1
+        },
+        {
+          "id": "LOOT_383",
+          "count": 1
+        },
+        {
+          "id": "GVG_112",
+          "count": 1
+        },
+        {
+          "id": "AT_088",
+          "count": 1
+        },
+        {
+          "id": "UNG_812",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "sazzmi-gentlehorn",
+      "hero": "GILA_BOSS_29h",
+      "heroPower": "GILA_BOSS_29p",
+      "rounds": [
+        3
+      ],
+      "source": "https://hearthstone.wiki.gg/wiki/Sazzmi_Gentlehorn",
+      "treasureDrop": "GILA_BOSS_29t",
+      "deck": [
+        {
+          "id": "GILA_BOSS_29t",
+          "count": 2
+        },
+        {
+          "id": "CFM_316",
+          "count": 3
+        },
+        {
+          "id": "EX1_360",
+          "count": 1
+        },
+        {
+          "id": "EX1_382",
+          "count": 1
+        },
+        {
+          "id": "GVG_011",
+          "count": 1
+        },
+        {
+          "id": "EX1_091",
+          "count": 1
+        },
+        {
+          "id": "CS1_113",
+          "count": 1
+        },
+        {
+          "id": "LOOT_165",
+          "count": 1
+        },
+        {
+          "id": "OG_241",
+          "count": 3
+        },
+        {
+          "id": "CFM_790",
+          "count": 2
+        },
+        {
+          "id": "LOOT_069",
+          "count": 3
+        },
+        {
+          "id": "KAR_114",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "wharrgarbl",
+      "hero": "GILA_BOSS_37h",
+      "heroPower": "GILA_BOSS_37p",
+      "rounds": [
+        3
+      ],
+      "source": "https://hearthstone.wiki.gg/wiki/Wharrgarbl",
+      "treasureDrop": "GILA_BOSS_37t",
+      "deck": [
+        {
+          "id": "GILA_BOSS_37t",
+          "count": 2
+        },
+        {
+          "id": "LOE_026",
+          "count": 1
+        },
+        {
+          "id": "UNG_942",
+          "count": 1
+        },
+        {
+          "id": "UNG_201",
+          "count": 1
+        },
+        {
+          "id": "CFM_310",
+          "count": 1
+        },
+        {
+          "id": "LOE_113",
+          "count": 1
+        },
+        {
+          "id": "LOEA10_3",
+          "count": 1
+        },
+        {
+          "id": "NEW1_017",
+          "count": 1
+        },
+        {
+          "id": "EX1_509",
+          "count": 1
+        },
+        {
+          "id": "EX1_506",
+          "count": 1
+        },
+        {
+          "id": "UNG_073",
+          "count": 2
+        },
+        {
+          "id": "EX1_050",
+          "count": 1
+        },
+        {
+          "id": "EX1_103",
+          "count": 2
+        },
+        {
+          "id": "EX1_507",
+          "count": 1
+        },
+        {
+          "id": "UNG_937",
+          "count": 2
+        },
+        {
+          "id": "OG_161",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "baran-the-blind",
+      "hero": "GILA_BOSS_42h",
+      "heroPower": "GILA_BOSS_42p",
+      "rounds": [
+        4,
+        5
+      ],
+      "source": "https://hearthstone.wiki.gg/wiki/Baran_the_Blind",
+      "deck": [
+        {
+          "id": "UNG_923",
+          "count": 1
+        },
+        {
+          "id": "EX1_400",
+          "count": 2
+        },
+        {
+          "id": "EX1_402",
+          "count": 2
+        },
+        {
+          "id": "ICC_837",
+          "count": 1
+        },
+        {
+          "id": "LOOT_367",
+          "count": 1
+        },
+        {
+          "id": "CS2_104",
+          "count": 1
+        },
+        {
+          "id": "EX1_604",
+          "count": 2
+        },
+        {
+          "id": "ICC_062",
+          "count": 1
+        },
+        {
+          "id": "LOOT_364",
+          "count": 2
+        },
+        {
+          "id": "EX1_606",
+          "count": 1
+        },
+        {
+          "id": "BRM_016",
+          "count": 1
+        },
+        {
+          "id": "NEW1_011",
+          "count": 2
+        },
+        {
+          "id": "GIL_803",
+          "count": 2
+        },
+        {
+          "id": "CFM_756",
+          "count": 2
+        },
+        {
+          "id": "KAR_091",
+          "count": 1
+        },
+        {
+          "id": "LOOT_365",
+          "count": 2
+        },
+        {
+          "id": "GVG_053",
+          "count": 1
+        },
+        {
+          "id": "LOOT_203",
+          "count": 1
+        },
+        {
+          "id": "LOOT_519",
+          "count": 1
+        },
+        {
+          "id": "ICC_405",
+          "count": 1
+        },
+        {
+          "id": "EX1_390",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "id": "blood-witch-gretta",
+      "hero": "GILA_BOSS_30h",
+      "heroPower": "GILA_BOSS_30p",
+      "rounds": [
+        4,
+        5
+      ],
+      "source": "https://hearthstone.wiki.gg/wiki/Blood_Witch_Gretta",
+      "deck": [
+        {
+          "id": "LOOT_231",
+          "count": 2
+        },
+        {
+          "id": "EX1_277",
+          "count": 1
+        },
+        {
+          "id": "CS2_027",
+          "count": 2
+        },
+        {
+          "id": "UNG_020",
+          "count": 1
+        },
+        {
+          "id": "EX1_608",
+          "count": 2
+        },
+        {
+          "id": "GVG_003",
+          "count": 2
+        },
+        {
+          "id": "CS2_023",
+          "count": 2
+        },
+        {
+          "id": "LOOT_101",
+          "count": 1
+        },
+        {
+          "id": "BRM_002",
+          "count": 2
+        },
+        {
+          "id": "EX1_289",
+          "count": 1
+        },
+        {
+          "id": "EX1_295",
+          "count": 1
+        },
+        {
+          "id": "EX1_294",
+          "count": 1
+        },
+        {
+          "id": "EX1_594",
+          "count": 1
+        },
+        {
+          "id": "UNG_948",
+          "count": 2
+        },
+        {
+          "id": "GIL_508",
+          "count": 1
+        },
+        {
+          "id": "CFM_120",
+          "count": 1
+        },
+        {
+          "id": "KAR_712",
+          "count": 2
+        },
+        {
+          "id": "AT_111",
+          "count": 1
+        },
+        {
+          "id": "GIL_667",
+          "count": 2
+        },
+        {
+          "id": "KAR_711",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "id": "brushwood-centurion",
+      "hero": "GILA_BOSS_41h",
+      "heroPower": "GILA_BOSS_41p",
+      "rounds": [
+        4,
+        5
+      ],
+      "source": "https://hearthstone.wiki.gg/wiki/Brushwood_Centurion",
+      "deck": [
+        {
+          "id": "GILA_BOSS_41t",
+          "count": 4
+        },
+        {
+          "id": "GVG_049",
+          "count": 1
+        },
+        {
+          "id": "CS2_108",
+          "count": 1
+        },
+        {
+          "id": "EX1_391",
+          "count": 1
+        },
+        {
+          "id": "EX1_400",
+          "count": 2
+        },
+        {
+          "id": "EX1_402",
+          "count": 2
+        },
+        {
+          "id": "EX1_392",
+          "count": 1
+        },
+        {
+          "id": "CS2_114",
+          "count": 1
+        },
+        {
+          "id": "NEW1_036",
+          "count": 2
+        },
+        {
+          "id": "CS2_104",
+          "count": 1
+        },
+        {
+          "id": "EX1_604",
+          "count": 3
+        },
+        {
+          "id": "ICC_408",
+          "count": 2
+        },
+        {
+          "id": "CFM_756",
+          "count": 1
+        },
+        {
+          "id": "EX1_407",
+          "count": 1
+        },
+        {
+          "id": "ICC_405",
+          "count": 1
+        },
+        {
+          "id": "BRM_019",
+          "count": 2
+        },
+        {
+          "id": "EX1_399",
+          "count": 3
+        },
+        {
+          "id": "OG_318",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "chupacabran",
+      "hero": "GILA_BOSS_35h",
+      "heroPower": "GILA_BOSS_35p",
+      "rounds": [
+        4,
+        5
+      ],
+      "source": "https://hearthstone.wiki.gg/wiki/Chupacabran",
+      "treasureDrop": "GILA_BOSS_35t",
+      "deck": [
+        {
+          "id": "GILA_BOSS_35t",
+          "count": 2
+        },
+        {
+          "id": "ICC_079",
+          "count": 1
+        },
+        {
+          "id": "CS2_012",
+          "count": 2
+        },
+        {
+          "id": "EX1_570",
+          "count": 1
+        },
+        {
+          "id": "GIL_200",
+          "count": 2
+        },
+        {
+          "id": "GIL_113",
+          "count": 2
+        },
+        {
+          "id": "CS2_171",
+          "count": 2
+        },
+        {
+          "id": "OG_326",
+          "count": 1
+        },
+        {
+          "id": "CS2_124",
+          "count": 2
+        },
+        {
+          "id": "LOOT_383",
+          "count": 1
+        },
+        {
+          "id": "UNG_812",
+          "count": 2
+        },
+        {
+          "id": "GIL_120",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "id": "crooked-pete",
+      "hero": "GILA_BOSS_52h",
+      "heroPower": "GILA_BOSS_52p",
+      "rounds": [
+        4,
+        5
+      ],
+      "source": "https://hearthstone.wiki.gg/wiki/Crooked_Pete",
+      "deck": [
+        {
+          "id": "CS2_072",
+          "count": 2
+        },
+        {
+          "id": "CFM_630",
+          "count": 1
+        },
+        {
+          "id": "EX1_145",
+          "count": 1
+        },
+        {
+          "id": "CS2_073",
+          "count": 2
+        },
+        {
+          "id": "UNG_856",
+          "count": 1
+        },
+        {
+          "id": "KAR_069",
+          "count": 2
+        },
+        {
+          "id": "GIL_506",
+          "count": 2
+        },
+        {
+          "id": "AT_031",
+          "count": 2
+        },
+        {
+          "id": "EX1_131",
+          "count": 2
+        },
+        {
+          "id": "EX1_124",
+          "count": 2
+        },
+        {
+          "id": "EX1_129",
+          "count": 1
+        },
+        {
+          "id": "GIL_696",
+          "count": 1
+        },
+        {
+          "id": "AT_033",
+          "count": 1
+        },
+        {
+          "id": "EX1_613",
+          "count": 1
+        },
+        {
+          "id": "EX1_134",
+          "count": 1
+        },
+        {
+          "id": "CS2_077",
+          "count": 1
+        },
+        {
+          "id": "NEW1_005",
+          "count": 1
+        },
+        {
+          "id": "NEW1_004",
+          "count": 1
+        },
+        {
+          "id": "EX1_010",
+          "count": 1
+        },
+        {
+          "id": "ICC_468",
+          "count": 1
+        },
+        {
+          "id": "GVG_081",
+          "count": 2
+        },
+        {
+          "id": "EX1_095",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "garrow-the-rancorous",
+      "hero": "GILA_BOSS_51h",
+      "heroPower": "GILA_BOSS_51p",
+      "rounds": [
+        4,
+        5
+      ],
+      "source": "https://hearthstone.wiki.gg/wiki/Garrow,_the_Rancorous",
+      "deck": [
+        {
+          "id": "OG_198",
+          "count": 2
+        },
+        {
+          "id": "AT_031",
+          "count": 2
+        },
+        {
+          "id": "GIL_696",
+          "count": 2
+        },
+        {
+          "id": "AT_033",
+          "count": 2
+        },
+        {
+          "id": "LOE_012",
+          "count": 2
+        },
+        {
+          "id": "UNG_926",
+          "count": 4
+        },
+        {
+          "id": "LOOT_154",
+          "count": 2
+        },
+        {
+          "id": "CFM_790",
+          "count": 2
+        },
+        {
+          "id": "BRM_026",
+          "count": 2
+        },
+        {
+          "id": "ICC_025",
+          "count": 2
+        },
+        {
+          "id": "CFM_669",
+          "count": 2
+        },
+        {
+          "id": "EX1_116",
+          "count": 1
+        },
+        {
+          "id": "GIL_682",
+          "count": 2
+        },
+        {
+          "id": "LOOT_383",
+          "count": 2
+        },
+        {
+          "id": "EX1_577",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "grum",
+      "hero": "GILA_BOSS_58h",
+      "heroPower": "GILA_BOSS_58p",
+      "rounds": [
+        4,
+        5
+      ],
+      "source": "https://hearthstone.wiki.gg/wiki/Grum",
+      "deck": [
+        {
+          "id": "GVG_088",
+          "count": 1
+        },
+        {
+          "id": "CFM_940",
+          "count": 2
+        },
+        {
+          "id": "EX1_391",
+          "count": 2
+        },
+        {
+          "id": "AT_064",
+          "count": 2
+        },
+        {
+          "id": "EX1_392",
+          "count": 2
+        },
+        {
+          "id": "ICC_837",
+          "count": 2
+        },
+        {
+          "id": "CS2_104",
+          "count": 2
+        },
+        {
+          "id": "AT_069",
+          "count": 2
+        },
+        {
+          "id": "GVG_052",
+          "count": 2
+        },
+        {
+          "id": "GVG_065",
+          "count": 2
+        },
+        {
+          "id": "CS2_197",
+          "count": 1
+        },
+        {
+          "id": "CS2_200",
+          "count": 1
+        },
+        {
+          "id": "AT_088",
+          "count": 1
+        },
+        {
+          "id": "OG_173",
+          "count": 2
+        },
+        {
+          "id": "AT_120",
+          "count": 1
+        },
+        {
+          "id": "EX1_586",
+          "count": 1
+        },
+        {
+          "id": "KAR_711",
+          "count": 1
+        },
+        {
+          "id": "GVG_121",
+          "count": 1
+        },
+        {
+          "id": "EX1_105",
+          "count": 1
+        },
+        {
+          "id": "EX1_620",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "inquisitor-hav-nixx",
+      "hero": "GILA_BOSS_34h",
+      "heroPower": "GILA_BOSS_34p",
+      "rounds": [
+        4,
+        5
+      ],
+      "source": "https://hearthstone.wiki.gg/wiki/Inquisitor_Hav'nixx",
+      "deck": [
+        {
+          "id": "GILA_BOSS_99t2",
+          "count": 2
+        },
+        {
+          "id": "CS2_003",
+          "count": 1
+        },
+        {
+          "id": "GVG_009",
+          "count": 2
+        },
+        {
+          "id": "DS1_233",
+          "count": 2
+        },
+        {
+          "id": "EX1_622",
+          "count": 1
+        },
+        {
+          "id": "CS2_234",
+          "count": 2
+        },
+        {
+          "id": "AT_014",
+          "count": 2
+        },
+        {
+          "id": "EX1_339",
+          "count": 1
+        },
+        {
+          "id": "EX1_345",
+          "count": 1
+        },
+        {
+          "id": "OG_100",
+          "count": 1
+        },
+        {
+          "id": "OG_335",
+          "count": 1
+        },
+        {
+          "id": "ICC_207",
+          "count": 1
+        },
+        {
+          "id": "OG_094",
+          "count": 1
+        },
+        {
+          "id": "CS1_113",
+          "count": 1
+        },
+        {
+          "id": "GIL_665",
+          "count": 2
+        },
+        {
+          "id": "EX1_596",
+          "count": 1
+        },
+        {
+          "id": "CS2_062",
+          "count": 1
+        },
+        {
+          "id": "OG_116",
+          "count": 1
+        },
+        {
+          "id": "EX1_313",
+          "count": 1
+        },
+        {
+          "id": "OG_337",
+          "count": 1
+        },
+        {
+          "id": "AT_085",
+          "count": 1
+        },
+        {
+          "id": "BRM_028",
+          "count": 1
+        },
+        {
+          "id": "OG_142",
+          "count": 1
+        },
+        {
+          "id": "EX1_572",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "manhunter-ivan",
+      "hero": "GILA_BOSS_25h",
+      "heroPower": "GILA_BOSS_25p",
+      "rounds": [
+        4,
+        5
+      ],
+      "source": "https://hearthstone.wiki.gg/wiki/Manhunter_Ivan",
+      "deck": [
+        {
+          "id": "AT_061",
+          "count": 1
+        },
+        {
+          "id": "EX1_544",
+          "count": 1
+        },
+        {
+          "id": "CS2_084",
+          "count": 1
+        },
+        {
+          "id": "DS1_184",
+          "count": 1
+        },
+        {
+          "id": "FP1_011",
+          "count": 1
+        },
+        {
+          "id": "AT_060",
+          "count": 1
+        },
+        {
+          "id": "KAR_004",
+          "count": 1
+        },
+        {
+          "id": "LOE_021",
+          "count": 1
+        },
+        {
+          "id": "EX1_610",
+          "count": 1
+        },
+        {
+          "id": "EX1_611",
+          "count": 1
+        },
+        {
+          "id": "CFM_026",
+          "count": 1
+        },
+        {
+          "id": "GIL_577",
+          "count": 1
+        },
+        {
+          "id": "EX1_554",
+          "count": 1
+        },
+        {
+          "id": "EX1_609",
+          "count": 1
+        },
+        {
+          "id": "LOOT_079",
+          "count": 1
+        },
+        {
+          "id": "NEW1_031",
+          "count": 2
+        },
+        {
+          "id": "KAR_006",
+          "count": 1
+        },
+        {
+          "id": "EX1_536",
+          "count": 2
+        },
+        {
+          "id": "ICC_204",
+          "count": 1
+        },
+        {
+          "id": "EX1_537",
+          "count": 1
+        },
+        {
+          "id": "LOOT_080",
+          "count": 2
+        },
+        {
+          "id": "OG_211",
+          "count": 1
+        },
+        {
+          "id": "EX1_080",
+          "count": 1
+        },
+        {
+          "id": "CFM_653",
+          "count": 2
+        },
+        {
+          "id": "UNG_087",
+          "count": 1
+        },
+        {
+          "id": "ICC_029",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "plaguemaster-rancel",
+      "hero": "GILA_BOSS_68h",
+      "heroPower": "GILA_BOSS_68p",
+      "rounds": [
+        4,
+        5
+      ],
+      "source": "https://hearthstone.wiki.gg/wiki/Plaguemaster_Rancel",
+      "deck": [
+        {
+          "id": "GILA_BOSS_68t",
+          "count": 3
+        },
+        {
+          "id": "ICC_054",
+          "count": 2
+        },
+        {
+          "id": "GIL_577",
+          "count": 1
+        },
+        {
+          "id": "CFM_316",
+          "count": 2
+        },
+        {
+          "id": "ICC_809",
+          "count": 2
+        },
+        {
+          "id": "CS2_063",
+          "count": 1
+        },
+        {
+          "id": "UNG_831",
+          "count": 2
+        },
+        {
+          "id": "GIL_665",
+          "count": 1
+        },
+        {
+          "id": "EX1_312",
+          "count": 1
+        },
+        {
+          "id": "OG_239",
+          "count": 1
+        },
+        {
+          "id": "GIL_558",
+          "count": 2
+        },
+        {
+          "id": "CFM_790",
+          "count": 2
+        },
+        {
+          "id": "LOOT_069",
+          "count": 2
+        },
+        {
+          "id": "GIL_622",
+          "count": 2
+        },
+        {
+          "id": "ICC_905",
+          "count": 2
+        },
+        {
+          "id": "GIL_623",
+          "count": 2
+        },
+        {
+          "id": "LOOT_383",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "id": "ratcatcher-hannigul",
+      "hero": "GILA_BOSS_67h",
+      "heroPower": "GILA_BOSS_67p",
+      "rounds": [
+        4,
+        5
+      ],
+      "source": "https://hearthstone.wiki.gg/wiki/Ratcatcher_Hannigul",
+      "deck": [
+        {
+          "id": "GILA_BOSS_99t2",
+          "count": 2
+        },
+        {
+          "id": "CFM_316",
+          "count": 2
+        },
+        {
+          "id": "OG_216",
+          "count": 2
+        },
+        {
+          "id": "OG_241",
+          "count": 2
+        },
+        {
+          "id": "EX1_316",
+          "count": 2
+        },
+        {
+          "id": "OG_116",
+          "count": 2
+        },
+        {
+          "id": "EX1_304",
+          "count": 2
+        },
+        {
+          "id": "GIL_558",
+          "count": 2
+        },
+        {
+          "id": "FP1_002",
+          "count": 2
+        },
+        {
+          "id": "tt_004",
+          "count": 2
+        },
+        {
+          "id": "LOOT_069",
+          "count": 2
+        },
+        {
+          "id": "GIL_125",
+          "count": 2
+        },
+        {
+          "id": "ICC_905",
+          "count": 2
+        },
+        {
+          "id": "KAR_041",
+          "count": 2
+        },
+        {
+          "id": "LOOT_153",
+          "count": 1
+        },
+        {
+          "id": "EX1_562",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "sephira-dusktalon",
+      "hero": "GILA_BOSS_63h",
+      "heroPower": "GILA_BOSS_63p",
+      "rounds": [
+        4,
+        5
+      ],
+      "source": "https://hearthstone.wiki.gg/wiki/Sephira_Dusktalon",
+      "deck": [
+        {
+          "id": "GILA_BOSS_99t2",
+          "count": 1
+        },
+        {
+          "id": "CS2_005",
+          "count": 2
+        },
+        {
+          "id": "KAR_300",
+          "count": 2
+        },
+        {
+          "id": "CFM_614",
+          "count": 2
+        },
+        {
+          "id": "CS2_009",
+          "count": 2
+        },
+        {
+          "id": "EX1_160",
+          "count": 2
+        },
+        {
+          "id": "EX1_154",
+          "count": 2
+        },
+        {
+          "id": "CS2_013",
+          "count": 2
+        },
+        {
+          "id": "CS2_012",
+          "count": 1
+        },
+        {
+          "id": "NEW1_007",
+          "count": 1
+        },
+        {
+          "id": "EX1_164",
+          "count": 1
+        },
+        {
+          "id": "ICC_085",
+          "count": 1
+        },
+        {
+          "id": "CS2_039",
+          "count": 2
+        },
+        {
+          "id": "CS2_046",
+          "count": 2
+        },
+        {
+          "id": "BRM_022",
+          "count": 1
+        },
+        {
+          "id": "KAR_029",
+          "count": 1
+        },
+        {
+          "id": "GIL_816",
+          "count": 1
+        },
+        {
+          "id": "FP1_007",
+          "count": 1
+        },
+        {
+          "id": "UNG_083",
+          "count": 1
+        },
+        {
+          "id": "UNG_076",
+          "count": 1
+        },
+        {
+          "id": "EX1_033",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "shudderwock",
+      "hero": "GILA_BOSS_47h",
+      "heroPower": "GILA_BOSS_47p",
+      "rounds": [
+        4,
+        5
+      ],
+      "source": "https://hearthstone.wiki.gg/wiki/Shudderwock_(boss)",
+      "deck": [
+        {
+          "id": "GVG_005",
+          "count": 1
+        },
+        {
+          "id": "EX1_144",
+          "count": 2
+        },
+        {
+          "id": "NEW1_004",
+          "count": 2
+        },
+        {
+          "id": "LOOT_014",
+          "count": 1
+        },
+        {
+          "id": "ICC_407",
+          "count": 1
+        },
+        {
+          "id": "CFM_751",
+          "count": 1
+        },
+        {
+          "id": "GVG_056",
+          "count": 2
+        },
+        {
+          "id": "LOOT_154",
+          "count": 1
+        },
+        {
+          "id": "EX1_011",
+          "count": 1
+        },
+        {
+          "id": "GIL_815",
+          "count": 2
+        },
+        {
+          "id": "FP1_003",
+          "count": 1
+        },
+        {
+          "id": "EX1_082",
+          "count": 1
+        },
+        {
+          "id": "EX1_050",
+          "count": 1
+        },
+        {
+          "id": "CFM_853",
+          "count": 1
+        },
+        {
+          "id": "LOOT_347",
+          "count": 1
+        },
+        {
+          "id": "LOOT_516",
+          "count": 1
+        },
+        {
+          "id": "BRM_026",
+          "count": 1
+        },
+        {
+          "id": "GIL_125",
+          "count": 2
+        },
+        {
+          "id": "ICC_466",
+          "count": 2
+        },
+        {
+          "id": "GVG_069",
+          "count": 1
+        },
+        {
+          "id": "UNG_851",
+          "count": 1
+        },
+        {
+          "id": "GVG_090",
+          "count": 1
+        },
+        {
+          "id": "CFM_685",
+          "count": 1
+        },
+        {
+          "id": "UNG_848",
+          "count": 1
+        },
+        {
+          "id": "UNG_088",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "splintergraft",
+      "hero": "GILA_BOSS_40h",
+      "heroPower": "GILA_BOSS_40p",
+      "rounds": [
+        4,
+        5
+      ],
+      "source": "https://hearthstone.wiki.gg/wiki/Splintergraft_(boss)",
+      "deck": [
+        {
+          "id": "OG_051",
+          "count": 2
+        },
+        {
+          "id": "EX1_161",
+          "count": 2
+        },
+        {
+          "id": "CS2_013",
+          "count": 4
+        },
+        {
+          "id": "ICC_808",
+          "count": 2
+        },
+        {
+          "id": "GVG_032",
+          "count": 2
+        },
+        {
+          "id": "EX1_158",
+          "count": 2
+        },
+        {
+          "id": "FP1_019",
+          "count": 2
+        },
+        {
+          "id": "EX1_571",
+          "count": 2
+        },
+        {
+          "id": "UNG_111",
+          "count": 2
+        },
+        {
+          "id": "EX1_164",
+          "count": 2
+        },
+        {
+          "id": "NEW1_008",
+          "count": 2
+        },
+        {
+          "id": "EX1_178",
+          "count": 2
+        },
+        {
+          "id": "GIL_667",
+          "count": 2
+        },
+        {
+          "id": "GIL_616",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "id": "winslow-tobtock",
+      "hero": "GILA_BOSS_64h",
+      "heroPower": "GILA_BOSS_64p",
+      "rounds": [
+        4,
+        5
+      ],
+      "source": "https://hearthstone.wiki.gg/wiki/Winslow_Tobtock",
+      "deck": [
+        {
+          "id": "GIL_640",
+          "count": 3
+        },
+        {
+          "id": "CS2_003",
+          "count": 2
+        },
+        {
+          "id": "EX1_622",
+          "count": 1
+        },
+        {
+          "id": "CS2_234",
+          "count": 2
+        },
+        {
+          "id": "AT_014",
+          "count": 3
+        },
+        {
+          "id": "GIL_813",
+          "count": 2
+        },
+        {
+          "id": "OG_100",
+          "count": 1
+        },
+        {
+          "id": "CFM_662",
+          "count": 1
+        },
+        {
+          "id": "GVG_008",
+          "count": 1
+        },
+        {
+          "id": "ICC_215",
+          "count": 1
+        },
+        {
+          "id": "CS1_113",
+          "count": 1
+        },
+        {
+          "id": "AT_035",
+          "count": 2
+        },
+        {
+          "id": "LOOT_026",
+          "count": 2
+        },
+        {
+          "id": "KAR_011",
+          "count": 2
+        },
+        {
+          "id": "CFM_851",
+          "count": 1
+        },
+        {
+          "id": "EX1_085",
+          "count": 2
+        },
+        {
+          "id": "EX1_095",
+          "count": 1
+        },
+        {
+          "id": "LOOT_137",
+          "count": 1
+        },
+        {
+          "id": "EX1_572",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "gustave-the-gutripper",
+      "hero": "GILA_BOSS_62h",
+      "heroPower": "GILA_BOSS_62p",
+      "rounds": [
+        5
+      ],
+      "source": "https://hearthstone.wiki.gg/wiki/Gustave,_the_Gutripper",
+      "deck": [
+        {
+          "id": "GILA_BOSS_99t2",
+          "count": 2
+        },
+        {
+          "id": "OG_313",
+          "count": 2
+        },
+        {
+          "id": "GVG_035",
+          "count": 1
+        },
+        {
+          "id": "EX1_549",
+          "count": 2
+        },
+        {
+          "id": "CFM_334",
+          "count": 2
+        },
+        {
+          "id": "GVG_017",
+          "count": 2
+        },
+        {
+          "id": "CFM_338",
+          "count": 2
+        },
+        {
+          "id": "ICC_419",
+          "count": 2
+        },
+        {
+          "id": "EX1_539",
+          "count": 2
+        },
+        {
+          "id": "EX1_534",
+          "count": 2
+        },
+        {
+          "id": "UNG_919",
+          "count": 1
+        },
+        {
+          "id": "GVG_049",
+          "count": 1
+        },
+        {
+          "id": "EX1_543",
+          "count": 1
+        },
+        {
+          "id": "CS2_120",
+          "count": 2
+        },
+        {
+          "id": "EX1_014",
+          "count": 1
+        },
+        {
+          "id": "LOOT_161",
+          "count": 2
+        },
+        {
+          "id": "AT_090",
+          "count": 2
+        },
+        {
+          "id": "NEW1_041",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "azalina-soulthief",
+      "hero": "GILA_BOSS_55h",
+      "heroPower": "GILA_BOSS_55p",
+      "rounds": [
+        6,
+        7
+      ],
+      "source": "https://hearthstone.wiki.gg/wiki/Azalina_Soulthief_(boss)",
+      "deck": [
+        {
+          "id": "GILA_BOSS_99t2",
+          "count": 1
+        },
+        {
+          "id": "GILA_BOSS_55t2",
+          "count": 2
+        },
+        {
+          "id": "GIL_553",
+          "count": 2
+        },
+        {
+          "id": "GVG_041",
+          "count": 2
+        },
+        {
+          "id": "OG_195",
+          "count": 2
+        },
+        {
+          "id": "CFM_308",
+          "count": 1
+        },
+        {
+          "id": "FP1_020",
+          "count": 2
+        },
+        {
+          "id": "AT_073",
+          "count": 2
+        },
+        {
+          "id": "EX1_132",
+          "count": 1
+        },
+        {
+          "id": "EX1_130",
+          "count": 1
+        },
+        {
+          "id": "EX1_349",
+          "count": 2
+        },
+        {
+          "id": "EX1_366",
+          "count": 1
+        },
+        {
+          "id": "ICC_802",
+          "count": 2
+        },
+        {
+          "id": "UNG_956",
+          "count": 2
+        },
+        {
+          "id": "NEW1_019",
+          "count": 2
+        },
+        {
+          "id": "GIL_513",
+          "count": 3
+        },
+        {
+          "id": "EX1_093",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "id": "cragtorr",
+      "hero": "GILA_BOSS_54h",
+      "heroPower": "GILA_BOSS_54p",
+      "rounds": [
+        6,
+        7
+      ],
+      "source": "https://hearthstone.wiki.gg/wiki/Cragtorr",
+      "deck": [
+        {
+          "id": "GILA_BOSS_99t2",
+          "count": 2
+        },
+        {
+          "id": "UNG_116",
+          "count": 1
+        },
+        {
+          "id": "CS2_013",
+          "count": 2
+        },
+        {
+          "id": "GVG_032",
+          "count": 2
+        },
+        {
+          "id": "FP1_019",
+          "count": 2
+        },
+        {
+          "id": "EX1_164",
+          "count": 2
+        },
+        {
+          "id": "NEW1_008",
+          "count": 1
+        },
+        {
+          "id": "EX1_178",
+          "count": 2
+        },
+        {
+          "id": "UNG_086",
+          "count": 2
+        },
+        {
+          "id": "CS2_232",
+          "count": 1
+        },
+        {
+          "id": "BRM_028",
+          "count": 1
+        },
+        {
+          "id": "GIL_667",
+          "count": 1
+        },
+        {
+          "id": "EX1_586",
+          "count": 2
+        },
+        {
+          "id": "OG_042",
+          "count": 1
+        },
+        {
+          "id": "KAR_711",
+          "count": 2
+        },
+        {
+          "id": "GVG_121",
+          "count": 2
+        },
+        {
+          "id": "EX1_105",
+          "count": 2
+        },
+        {
+          "id": "EX1_620",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "id": "face-collector",
+      "hero": "GILA_BOSS_56h",
+      "heroPower": "GILA_BOSS_56p",
+      "rounds": [
+        6,
+        7
+      ],
+      "source": "https://hearthstone.wiki.gg/wiki/Face_Collector_(boss)",
+      "mirrorsPlayerDeck": true,
+      "deck": []
+    },
+    {
+      "id": "forlorn-lovers",
+      "hero": "GILA_BOSS_39h",
+      "heroPower": "GILA_BOSS_39p",
+      "rounds": [
+        6,
+        7
+      ],
+      "source": "https://hearthstone.wiki.gg/wiki/Forlorn_Lovers",
+      "deck": [
+        {
+          "id": "EX1_161",
+          "count": 2
+        },
+        {
+          "id": "GVG_032",
+          "count": 2
+        },
+        {
+          "id": "EX1_164",
+          "count": 1
+        },
+        {
+          "id": "EX1_145",
+          "count": 2
+        },
+        {
+          "id": "EX1_144",
+          "count": 2
+        },
+        {
+          "id": "LOOT_204",
+          "count": 1
+        },
+        {
+          "id": "LOOT_214",
+          "count": 1
+        },
+        {
+          "id": "BRM_007",
+          "count": 1
+        },
+        {
+          "id": "LOOT_211",
+          "count": 2
+        },
+        {
+          "id": "LOOT_026",
+          "count": 2
+        },
+        {
+          "id": "CS2_077",
+          "count": 1
+        },
+        {
+          "id": "UNG_064",
+          "count": 1
+        },
+        {
+          "id": "NEW1_004",
+          "count": 1
+        },
+        {
+          "id": "UNG_831",
+          "count": 1
+        },
+        {
+          "id": "ICC_407",
+          "count": 1
+        },
+        {
+          "id": "CS2_062",
+          "count": 2
+        },
+        {
+          "id": "EX1_049",
+          "count": 1
+        },
+        {
+          "id": "LOE_077",
+          "count": 1
+        },
+        {
+          "id": "EX1_050",
+          "count": 3
+        },
+        {
+          "id": "FP1_029",
+          "count": 1
+        },
+        {
+          "id": "EX1_097",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "gnomenapper",
+      "hero": "GILA_BOSS_26h",
+      "heroPower": "GILA_BOSS_26p",
+      "rounds": [
+        6,
+        7
+      ],
+      "source": "https://hearthstone.wiki.gg/wiki/Gnomenapper",
+      "treasureDrop": "GILA_BOSS_26t2",
+      "deck": [
+        {
+          "id": "GILA_BOSS_26t2",
+          "count": 4
+        },
+        {
+          "id": "EX1_608",
+          "count": 2
+        },
+        {
+          "id": "GVG_122",
+          "count": 1
+        },
+        {
+          "id": "EX1_332",
+          "count": 3
+        },
+        {
+          "id": "GVG_011",
+          "count": 1
+        },
+        {
+          "id": "EX1_522",
+          "count": 1
+        },
+        {
+          "id": "EX1_581",
+          "count": 2
+        },
+        {
+          "id": "AT_033",
+          "count": 2
+        },
+        {
+          "id": "ICC_407",
+          "count": 1
+        },
+        {
+          "id": "LOOT_415",
+          "count": 1
+        },
+        {
+          "id": "AT_027",
+          "count": 1
+        },
+        {
+          "id": "CS2_104",
+          "count": 2
+        },
+        {
+          "id": "GVG_053",
+          "count": 1
+        },
+        {
+          "id": "GVG_082",
+          "count": 1
+        },
+        {
+          "id": "EX1_029",
+          "count": 1
+        },
+        {
+          "id": "NEW1_019",
+          "count": 1
+        },
+        {
+          "id": "NEW1_029",
+          "count": 1
+        },
+        {
+          "id": "EX1_083",
+          "count": 1
+        },
+        {
+          "id": "EX1_093",
+          "count": 2
+        },
+        {
+          "id": "EX1_085",
+          "count": 1
+        },
+        {
+          "id": "EX1_112",
+          "count": 1
+        },
+        {
+          "id": "GVG_116",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "groddo-the-bogwarden",
+      "hero": "GILA_BOSS_24h",
+      "heroPower": "GILA_BOSS_24p",
+      "rounds": [
+        6,
+        7
+      ],
+      "source": "https://hearthstone.wiki.gg/wiki/Groddo_the_Bogwarden",
+      "deck": [
+        {
+          "id": "GILA_BOSS_99t2",
+          "count": 2
+        },
+        {
+          "id": "ICC_085",
+          "count": 1
+        },
+        {
+          "id": "GVG_026",
+          "count": 1
+        },
+        {
+          "id": "LOOT_187",
+          "count": 2
+        },
+        {
+          "id": "OG_072",
+          "count": 1
+        },
+        {
+          "id": "ICC_201",
+          "count": 2
+        },
+        {
+          "id": "AT_036",
+          "count": 1
+        },
+        {
+          "id": "FP1_021",
+          "count": 1
+        },
+        {
+          "id": "EX1_029",
+          "count": 1
+        },
+        {
+          "id": "FP1_028",
+          "count": 2
+        },
+        {
+          "id": "FP1_024",
+          "count": 2
+        },
+        {
+          "id": "tt_004",
+          "count": 2
+        },
+        {
+          "id": "ICC_702",
+          "count": 2
+        },
+        {
+          "id": "ICC_854",
+          "count": 1
+        },
+        {
+          "id": "FP1_031",
+          "count": 1
+        },
+        {
+          "id": "EX1_097",
+          "count": 2
+        },
+        {
+          "id": "GIL_682",
+          "count": 1
+        },
+        {
+          "id": "GIL_667",
+          "count": 1
+        },
+        {
+          "id": "ICC_019",
+          "count": 1
+        },
+        {
+          "id": "FP1_012",
+          "count": 2
+        },
+        {
+          "id": "OG_133",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "raeth-ghostsong",
+      "hero": "GILA_BOSS_57h",
+      "heroPower": "GILA_BOSS_57p",
+      "rounds": [
+        6,
+        7
+      ],
+      "source": "https://hearthstone.wiki.gg/wiki/Raeth_Ghostsong",
+      "treasureDrop": "GILA_BOSS_57t",
+      "deck": [
+        {
+          "id": "GILA_BOSS_57t",
+          "count": 4
+        },
+        {
+          "id": "BRM_017",
+          "count": 2
+        },
+        {
+          "id": "ICC_212",
+          "count": 2
+        },
+        {
+          "id": "LOOT_507",
+          "count": 2
+        },
+        {
+          "id": "UNG_831",
+          "count": 2
+        },
+        {
+          "id": "EX1_312",
+          "count": 2
+        },
+        {
+          "id": "EX1_007",
+          "count": 2
+        },
+        {
+          "id": "tt_004",
+          "count": 2
+        },
+        {
+          "id": "ICC_702",
+          "count": 2
+        },
+        {
+          "id": "EX1_595",
+          "count": 2
+        },
+        {
+          "id": "LOOT_161",
+          "count": 2
+        },
+        {
+          "id": "EX1_399",
+          "count": 2
+        },
+        {
+          "id": "EX1_110",
+          "count": 1
+        },
+        {
+          "id": "KAR_041",
+          "count": 2
+        },
+        {
+          "id": "EX1_016",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "the-whisperer",
+      "hero": "GILA_BOSS_50h",
+      "heroPower": "GILA_BOSS_50p",
+      "rounds": [
+        6,
+        7
+      ],
+      "source": "https://hearthstone.wiki.gg/wiki/The_Whisperer",
+      "deck": [
+        {
+          "id": "CFM_614",
+          "count": 1
+        },
+        {
+          "id": "EX1_154",
+          "count": 1
+        },
+        {
+          "id": "GIL_607t",
+          "count": 1
+        },
+        {
+          "id": "NEW1_031",
+          "count": 1
+        },
+        {
+          "id": "EX1_617",
+          "count": 1
+        },
+        {
+          "id": "GVG_003",
+          "count": 1
+        },
+        {
+          "id": "OG_223",
+          "count": 1
+        },
+        {
+          "id": "GIL_145",
+          "count": 1
+        },
+        {
+          "id": "ICC_802",
+          "count": 1
+        },
+        {
+          "id": "GIL_835",
+          "count": 1
+        },
+        {
+          "id": "CS2_072",
+          "count": 1
+        },
+        {
+          "id": "OG_027",
+          "count": 2
+        },
+        {
+          "id": "CFM_696",
+          "count": 1
+        },
+        {
+          "id": "LOE_007",
+          "count": 1
+        },
+        {
+          "id": "EX1_400",
+          "count": 1
+        },
+        {
+          "id": "KAR_036",
+          "count": 1
+        },
+        {
+          "id": "FP1_003",
+          "count": 1
+        },
+        {
+          "id": "EX1_055",
+          "count": 2
+        },
+        {
+          "id": "GVG_067",
+          "count": 2
+        },
+        {
+          "id": "GIL_207",
+          "count": 1
+        },
+        {
+          "id": "AT_086",
+          "count": 1
+        },
+        {
+          "id": "GIL_680",
+          "count": 1
+        },
+        {
+          "id": "GVG_068",
+          "count": 2
+        },
+        {
+          "id": "EX1_284",
+          "count": 1
+        },
+        {
+          "id": "FP1_030",
+          "count": 1
+        },
+        {
+          "id": "GVG_118",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "vitus-the-exiled",
+      "hero": "GILA_BOSS_46h",
+      "heroPower": "GILA_BOSS_46p",
+      "rounds": [
+        6,
+        7
+      ],
+      "source": "https://hearthstone.wiki.gg/wiki/Vitus_the_Exiled",
+      "deck": [
+        {
+          "id": "AT_037",
+          "count": 2
+        },
+        {
+          "id": "CS2_011",
+          "count": 2
+        },
+        {
+          "id": "LOOT_054",
+          "count": 2
+        },
+        {
+          "id": "GVG_041",
+          "count": 2
+        },
+        {
+          "id": "CFM_759",
+          "count": 3
+        },
+        {
+          "id": "CS2_073",
+          "count": 2
+        },
+        {
+          "id": "CS2_046",
+          "count": 2
+        },
+        {
+          "id": "EX1_059",
+          "count": 1
+        },
+        {
+          "id": "FP1_003",
+          "count": 2
+        },
+        {
+          "id": "EX1_007",
+          "count": 2
+        },
+        {
+          "id": "EX1_597",
+          "count": 1
+        },
+        {
+          "id": "EX1_412",
+          "count": 2
+        },
+        {
+          "id": "CFM_063",
+          "count": 1
+        },
+        {
+          "id": "EX1_396",
+          "count": 1
+        },
+        {
+          "id": "ICC_466",
+          "count": 2
+        },
+        {
+          "id": "CFM_668",
+          "count": 2
+        },
+        {
+          "id": "EX1_562",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "experiment-3c",
+      "hero": "GILA_BOSS_27h",
+      "heroPower": "GILA_BOSS_27p",
+      "rounds": [
+        7
+      ],
+      "source": "https://hearthstone.wiki.gg/wiki/Experiment_3C",
+      "treasureDrop": "GILA_BOSS_27t",
+      "deck": [
+        {
+          "id": "GILA_BOSS_99t2",
+          "count": 2
+        },
+        {
+          "id": "GILA_BOSS_27t",
+          "count": 3
+        },
+        {
+          "id": "CS2_013",
+          "count": 2
+        },
+        {
+          "id": "OG_313",
+          "count": 1
+        },
+        {
+          "id": "EX1_164",
+          "count": 2
+        },
+        {
+          "id": "CFM_315",
+          "count": 1
+        },
+        {
+          "id": "UNG_915",
+          "count": 1
+        },
+        {
+          "id": "EX1_531",
+          "count": 1
+        },
+        {
+          "id": "GVG_048",
+          "count": 1
+        },
+        {
+          "id": "EX1_538",
+          "count": 1
+        },
+        {
+          "id": "EX1_534",
+          "count": 1
+        },
+        {
+          "id": "AT_076",
+          "count": 1
+        },
+        {
+          "id": "GVG_027",
+          "count": 1
+        },
+        {
+          "id": "EX1_565",
+          "count": 1
+        },
+        {
+          "id": "UNG_201",
+          "count": 1
+        },
+        {
+          "id": "LOOT_344",
+          "count": 1
+        },
+        {
+          "id": "LOE_113",
+          "count": 1
+        },
+        {
+          "id": "EX1_320",
+          "count": 1
+        },
+        {
+          "id": "LOOT_368",
+          "count": 1
+        },
+        {
+          "id": "LOE_022",
+          "count": 1
+        },
+        {
+          "id": "EX1_509",
+          "count": 1
+        },
+        {
+          "id": "CFM_637",
+          "count": 1
+        },
+        {
+          "id": "NEW1_023",
+          "count": 1
+        },
+        {
+          "id": "UNG_073",
+          "count": 1
+        },
+        {
+          "id": "EX1_103",
+          "count": 1
+        },
+        {
+          "id": "EX1_507",
+          "count": 1
+        },
+        {
+          "id": "NEW1_027",
+          "count": 1
+        },
+        {
+          "id": "KAR_095",
+          "count": 3
+        },
+        {
+          "id": "GVG_006",
+          "count": 1
+        },
+        {
+          "id": "EX1_284",
+          "count": 1
+        },
+        {
+          "id": "ICC_029",
+          "count": 1
+        },
+        {
+          "id": "CFM_344",
+          "count": 1
+        },
+        {
+          "id": "ICC_027",
+          "count": 1
+        },
+        {
+          "id": "KAR_061",
+          "count": 2
+        },
+        {
+          "id": "UNG_848",
+          "count": 1
+        },
+        {
+          "id": "EX1_572",
+          "count": 1
+        },
+        {
+          "id": "NEW1_030",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "the-scarecrow",
+      "hero": "GILA_BOSS_33h",
+      "heroPower": "GILA_BOSS_33p",
+      "rounds": [
+        7
+      ],
+      "source": "https://hearthstone.wiki.gg/wiki/The_Scarecrow",
+      "startingWeapon": "GILA_BOSS_33t",
+      "treasureDrop": "GILA_BOSS_33t",
+      "deck": [
+        {
+          "id": "KAR_300",
+          "count": 2
+        },
+        {
+          "id": "GIL_600",
+          "count": 2
+        },
+        {
+          "id": "GVG_050",
+          "count": 2
+        },
+        {
+          "id": "EX1_556",
+          "count": 3
+        },
+        {
+          "id": "GVG_027",
+          "count": 2
+        },
+        {
+          "id": "GVG_096",
+          "count": 2
+        },
+        {
+          "id": "GVG_006",
+          "count": 2
+        },
+        {
+          "id": "GIL_809",
+          "count": 3
+        },
+        {
+          "id": "GVG_069",
+          "count": 2
+        },
+        {
+          "id": "CS2_221",
+          "count": 3
+        },
+        {
+          "id": "GVG_083",
+          "count": 2
+        },
+        {
+          "id": "GVG_105",
+          "count": 2
+        },
+        {
+          "id": "GVG_113",
+          "count": 1
+        },
+        {
+          "id": "GVG_079",
+          "count": 1
+        },
+        {
+          "id": "GVG_114",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "captain-shivers",
+      "hero": "GILA_BOSS_60h",
+      "heroPower": "GILA_BOSS_60p",
+      "rounds": [
+        8
+      ],
+      "source": "https://hearthstone.wiki.gg/wiki/Captain_Shivers",
+      "classes": [
+        "ROGUE"
+      ],
+      "startingWeapon": "LOOT_542",
+      "deck": [
+        {
+          "id": "GILA_BOSS_60t",
+          "count": 2
+        },
+        {
+          "id": "ICC_419",
+          "count": 2
+        },
+        {
+          "id": "CS2_074",
+          "count": 2
+        },
+        {
+          "id": "ICC_233",
+          "count": 2
+        },
+        {
+          "id": "ICC_221",
+          "count": 1
+        },
+        {
+          "id": "CS2_233",
+          "count": 2
+        },
+        {
+          "id": "UNG_823",
+          "count": 1
+        },
+        {
+          "id": "OG_267",
+          "count": 2
+        },
+        {
+          "id": "GVG_022",
+          "count": 2
+        },
+        {
+          "id": "GVG_028",
+          "count": 1
+        },
+        {
+          "id": "ICC_091",
+          "count": 2
+        },
+        {
+          "id": "EX1_066",
+          "count": 1
+        },
+        {
+          "id": "EX1_100",
+          "count": 1
+        },
+        {
+          "id": "KAR_712",
+          "count": 2
+        },
+        {
+          "id": "NEW1_024",
+          "count": 1
+        },
+        {
+          "id": "GVG_016",
+          "count": 2
+        },
+        {
+          "id": "FP1_030",
+          "count": 1
+        },
+        {
+          "id": "GVG_118",
+          "count": 1
+        },
+        {
+          "id": "GVG_121",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "id": "glinda-crowskin",
+      "hero": "GILA_BOSS_49h",
+      "heroPower": "GILA_BOSS_49p",
+      "rounds": [
+        8
+      ],
+      "source": "https://hearthstone.wiki.gg/wiki/Glinda_Crowskin_(boss)",
+      "classes": [
+        "HUNTER"
+      ],
+      "deck": [
+        {
+          "id": "GILA_BOSS_99t3",
+          "count": 2
+        },
+        {
+          "id": "GILA_BOSS_49t",
+          "count": 3
+        },
+        {
+          "id": "GILA_BOSS_49t2",
+          "count": 2
+        },
+        {
+          "id": "FP1_023",
+          "count": 1
+        },
+        {
+          "id": "LOOT_014",
+          "count": 1
+        },
+        {
+          "id": "GIL_191",
+          "count": 1
+        },
+        {
+          "id": "CS2_062",
+          "count": 2
+        },
+        {
+          "id": "GVG_045",
+          "count": 2
+        },
+        {
+          "id": "EX1_313",
+          "count": 2
+        },
+        {
+          "id": "EX1_309",
+          "count": 1
+        },
+        {
+          "id": "CFM_663",
+          "count": 2
+        },
+        {
+          "id": "CFM_751",
+          "count": 2
+        },
+        {
+          "id": "EX1_312",
+          "count": 1
+        },
+        {
+          "id": "LOOT_368",
+          "count": 2
+        },
+        {
+          "id": "OG_239",
+          "count": 1
+        },
+        {
+          "id": "FP1_009",
+          "count": 1
+        },
+        {
+          "id": "EX1_595",
+          "count": 2
+        },
+        {
+          "id": "GIL_616",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "id": "infinite-toki",
+      "hero": "GILA_BOSS_48h",
+      "heroPower": "GILA_BOSS_48p",
+      "rounds": [
+        8
+      ],
+      "source": "https://hearthstone.wiki.gg/wiki/Infinite_Toki",
+      "classes": [
+        "MAGE"
+      ],
+      "deck": [
+        {
+          "id": "GILA_907",
+          "count": 1
+        },
+        {
+          "id": "GILA_903",
+          "count": 1
+        },
+        {
+          "id": "GILA_BOSS_99t3",
+          "count": 2
+        },
+        {
+          "id": "GILA_BOSS_48t",
+          "count": 1
+        },
+        {
+          "id": "KAR_009",
+          "count": 2
+        },
+        {
+          "id": "UNG_028",
+          "count": 1
+        },
+        {
+          "id": "UNG_020",
+          "count": 2
+        },
+        {
+          "id": "UNG_941",
+          "count": 2
+        },
+        {
+          "id": "EX1_608",
+          "count": 2
+        },
+        {
+          "id": "GVG_003",
+          "count": 2
+        },
+        {
+          "id": "EX1_287",
+          "count": 1
+        },
+        {
+          "id": "AT_002",
+          "count": 1
+        },
+        {
+          "id": "CS2_026",
+          "count": 1
+        },
+        {
+          "id": "EX1_295",
+          "count": 1
+        },
+        {
+          "id": "UNG_024",
+          "count": 1
+        },
+        {
+          "id": "EX1_294",
+          "count": 1
+        },
+        {
+          "id": "AT_007",
+          "count": 2
+        },
+        {
+          "id": "OG_090",
+          "count": 2
+        },
+        {
+          "id": "CS2_028",
+          "count": 1
+        },
+        {
+          "id": "CFM_760",
+          "count": 2
+        },
+        {
+          "id": "FP1_030",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "lord-godfrey",
+      "hero": "GILA_BOSS_59h",
+      "heroPower": "GILA_BOSS_59p",
+      "rounds": [
+        8
+      ],
+      "source": "https://hearthstone.wiki.gg/wiki/Lord_Godfrey_(boss)",
+      "classes": [
+        "WARRIOR"
+      ],
+      "deck": [
+        {
+          "id": "GILA_503",
+          "count": 1
+        },
+        {
+          "id": "CS2_084",
+          "count": 2
+        },
+        {
+          "id": "LOE_021",
+          "count": 1
+        },
+        {
+          "id": "EX1_610",
+          "count": 1
+        },
+        {
+          "id": "GIL_607t",
+          "count": 2
+        },
+        {
+          "id": "ICC_021",
+          "count": 2
+        },
+        {
+          "id": "EX1_534",
+          "count": 2
+        },
+        {
+          "id": "LOOT_520",
+          "count": 2
+        },
+        {
+          "id": "LOOT_522",
+          "count": 2
+        },
+        {
+          "id": "GVG_049",
+          "count": 1
+        },
+        {
+          "id": "EX1_007",
+          "count": 2
+        },
+        {
+          "id": "AT_086",
+          "count": 2
+        },
+        {
+          "id": "OG_272",
+          "count": 2
+        },
+        {
+          "id": "UNG_087",
+          "count": 1
+        },
+        {
+          "id": "GIL_646",
+          "count": 2
+        },
+        {
+          "id": "BRM_019",
+          "count": 2
+        },
+        {
+          "id": "EX1_399",
+          "count": 2
+        },
+        {
+          "id": "OG_318",
+          "count": 1
+        }
+      ]
+    }
+  ],
+  "buckets": [
+    {
+      "id": "hunter-companions",
+      "class": "HUNTER",
+      "title": "GILA_495",
+      "source": "https://hearthstone.wiki.gg/wiki/Monster_Hunt",
+      "cards": [
+        "UNG_915",
+        "OG_048",
+        "EX1_531",
+        "NEW1_031",
+        "GIL_828",
+        "AT_040",
+        "GVG_080",
+        "AT_010",
+        "CFM_816",
+        "KAR_065",
+        "AT_041",
+        "OG_211",
+        "LOOT_511"
+      ]
+    },
+    {
+      "id": "hunter-divide-and-conquer",
+      "class": "HUNTER",
+      "title": "GILA_494",
+      "source": "https://hearthstone.wiki.gg/wiki/Monster_Hunt",
+      "cards": [
+        "FP1_028",
+        "FP1_011",
+        "GVG_026",
+        "FP1_002",
+        "GIL_513",
+        "EX1_556",
+        "CFM_316",
+        "OG_216",
+        "AT_062",
+        "EX1_534",
+        "GIL_616",
+        "LOOT_153"
+      ]
+    },
+    {
+      "id": "hunter-exotic-beasts",
+      "class": "HUNTER",
+      "title": "GILA_496",
+      "source": "https://hearthstone.wiki.gg/wiki/Monster_Hunt",
+      "cards": [
+        "LOE_010",
+        "LOOT_170",
+        "GIL_155",
+        "GIL_827",
+        "UNG_835",
+        "GIL_508",
+        "LOE_022",
+        "UNG_047",
+        "GIL_664",
+        "UNG_957",
+        "GIL_545",
+        "UNG_925",
+        "UNG_933"
+      ]
+    },
+    {
+      "id": "hunter-go-for-the-throat",
+      "class": "HUNTER",
+      "title": "GILA_492",
+      "source": "https://hearthstone.wiki.gg/wiki/Monster_Hunt",
+      "cards": [
+        "GIL_607t",
+        "EX1_617",
+        "GIL_528",
+        "EX1_116",
+        "GIL_682",
+        "GIL_562",
+        "GIL_578",
+        "UNG_099",
+        "AT_125"
+      ]
+    },
+    {
+      "id": "hunter-on-the-hunt",
+      "class": "HUNTER",
+      "title": "GILA_490",
+      "source": "https://hearthstone.wiki.gg/wiki/Monster_Hunt",
+      "cards": [
+        "DS1_184",
+        "LOE_105",
+        "EX1_544",
+        "GIL_607t",
+        "EX1_539",
+        "ICC_415",
+        "EX1_538",
+        "ICC_854",
+        "LOOT_077",
+        "DS1_070"
+      ]
+    },
+    {
+      "id": "hunter-pack-mentality",
+      "class": "HUNTER",
+      "title": "GILA_491",
+      "source": "https://hearthstone.wiki.gg/wiki/Monster_Hunt",
+      "cards": [
+        "UNG_916",
+        "EX1_162",
+        "EX1_531",
+        "OG_313",
+        "tt_004",
+        "OG_045",
+        "EX1_093",
+        "LOOT_136",
+        "AT_090",
+        "CS2_237",
+        "CS2_222"
+      ]
+    },
+    {
+      "id": "hunter-stalking",
+      "class": "HUNTER",
+      "title": "GILA_489",
+      "source": "https://hearthstone.wiki.gg/wiki/Monster_Hunt",
+      "cards": [
+        "UNG_808",
+        "UNG_814",
+        "EX1_017",
+        "EX1_539",
+        "FP1_005",
+        "ICC_415",
+        "LOOT_125",
+        "GIL_905",
+        "EX1_028",
+        "GIL_562",
+        "FP1_010",
+        "UNG_812"
+      ]
+    },
+    {
+      "id": "hunter-stomp-stomp-stomp",
+      "class": "HUNTER",
+      "title": "GILA_497",
+      "source": "https://hearthstone.wiki.gg/wiki/Monster_Hunt",
+      "cards": [
+        "EX1_549",
+        "UNG_116",
+        "GIL_571",
+        "GVG_049",
+        "UNG_086",
+        "UNG_919",
+        "UNG_002",
+        "LOOT_314",
+        "UNG_071",
+        "EX1_543",
+        "UNG_852"
+      ]
+    },
+    {
+      "id": "hunter-thick-hide",
+      "class": "HUNTER",
+      "title": "GILA_498",
+      "source": "https://hearthstone.wiki.gg/wiki/Monster_Hunt",
+      "cards": [
+        "UNG_108",
+        "ICC_808",
+        "GVG_097",
+        "UNG_072",
+        "ICC_807",
+        "LOOT_131",
+        "UNG_801",
+        "FP1_012",
+        "LOOT_314",
+        "UNG_848",
+        "ICC_835",
+        "LOOT_137"
+      ]
+    },
+    {
+      "id": "hunter-unload",
+      "class": "HUNTER",
+      "title": "GILA_499",
+      "source": "https://hearthstone.wiki.gg/wiki/Monster_Hunt",
+      "cards": [
+        "AT_061",
+        "BRM_013",
+        "ICC_049",
+        "EX1_617",
+        "AT_056",
+        "CS2_013",
+        "GVG_073",
+        "EX1_537",
+        "EX1_164"
+      ]
+    },
+    {
+      "id": "hunter-unwavering",
+      "class": "HUNTER",
+      "title": "GILA_493",
+      "source": "https://hearthstone.wiki.gg/wiki/Monster_Hunt",
+      "cards": [
+        "ICC_052",
+        "FP1_031",
+        "UNG_900",
+        "ICC_257",
+        "ICC_243",
+        "OG_309",
+        "ICC_019",
+        "FP1_012",
+        "EX1_110",
+        "LOOT_520",
+        "EX1_016",
+        "GVG_114",
+        "OG_133"
+      ]
+    },
+    {
+      "id": "mage-boom",
+      "class": "MAGE",
+      "title": "GILA_Toki_11",
+      "source": "https://hearthstone.wiki.gg/wiki/Monster_Hunt",
+      "cards": [
+        "LOOT_231",
+        "LOOT_170",
+        "UNG_928",
+        "LOOT_106",
+        "CS2_028",
+        "UNG_955",
+        "LOOT_539",
+        "KAR_076",
+        "CS2_032",
+        "GVG_110",
+        "KAR_097",
+        "LOOT_535",
+        "EX1_279"
+      ]
+    },
+    {
+      "id": "mage-chaos",
+      "class": "MAGE",
+      "title": "GILA_Toki_01",
+      "source": "https://hearthstone.wiki.gg/wiki/Monster_Hunt",
+      "cards": [
+        "LOOT_104",
+        "KAR_009",
+        "UNG_028",
+        "UNG_941",
+        "UNG_846",
+        "AT_007",
+        "LOOT_537",
+        "OG_090",
+        "LOE_003",
+        "BRM_030",
+        "OG_134"
+      ]
+    },
+    {
+      "id": "mage-elementalist",
+      "class": "MAGE",
+      "title": "GILA_Toki_07",
+      "source": "https://hearthstone.wiki.gg/wiki/Monster_Hunt",
+      "cards": [
+        "UNG_809",
+        "LOOT_103",
+        "UNG_027",
+        "UNG_846",
+        "UNG_928",
+        "CFM_065",
+        "CS2_029",
+        "LOOT_537",
+        "UNG_021",
+        "UNG_070",
+        "GIL_645",
+        "UNG_816",
+        "UNG_847",
+        "EX1_298"
+      ]
+    },
+    {
+      "id": "mage-erratic-creatures",
+      "class": "MAGE",
+      "title": "GILA_Toki_03",
+      "source": "https://hearthstone.wiki.gg/wiki/Monster_Hunt",
+      "cards": [
+        "CFM_790",
+        "NEW1_019",
+        "GVG_108",
+        "UNG_072",
+        "CFM_649",
+        "LOOT_347",
+        "EX1_085",
+        "GIL_213",
+        "EX1_083",
+        "UNG_075",
+        "OG_207",
+        "EX1_112",
+        "AT_118",
+        "UNG_088"
+      ]
+    },
+    {
+      "id": "mage-frosty",
+      "class": "MAGE",
+      "title": "GILA_Toki_04",
+      "source": "https://hearthstone.wiki.gg/wiki/Monster_Hunt",
+      "cards": [
+        "ICC_836",
+        "CS2_031",
+        "CS2_024",
+        "GIL_801",
+        "GVG_002",
+        "CS2_026",
+        "EX1_289",
+        "EX1_295",
+        "EX1_275",
+        "CS2_033",
+        "CS2_028",
+        "UNG_079",
+        "ICC_838"
+      ]
+    },
+    {
+      "id": "mage-knowledge",
+      "class": "MAGE",
+      "title": "GILA_Toki_06",
+      "source": "https://hearthstone.wiki.gg/wiki/Monster_Hunt",
+      "cards": [
+        "EX1_012",
+        "GIL_548",
+        "EX1_096",
+        "EX1_557",
+        "EX1_015",
+        "CS2_023",
+        "EX1_050",
+        "CS2_147",
+        "EX1_284",
+        "GIL_640",
+        "LOOT_108",
+        "EX1_095"
+      ]
+    },
+    {
+      "id": "mage-legends",
+      "class": "MAGE",
+      "title": "GILA_Toki_05",
+      "source": "https://hearthstone.wiki.gg/wiki/Monster_Hunt",
+      "cards": [
+        "CFM_807",
+        "GVG_119",
+        "EX1_016",
+        "EX1_559",
+        "GVG_118",
+        "FP1_013",
+        "LOOT_357",
+        "ICC_314",
+        "GVG_116",
+        "EX1_572",
+        "OG_042"
+      ]
+    },
+    {
+      "id": "mage-lost-secrets",
+      "class": "MAGE",
+      "title": "GILA_Toki_09",
+      "source": "https://hearthstone.wiki.gg/wiki/Monster_Hunt",
+      "cards": [
+        "FP1_004",
+        "KAR_092",
+        "EX1_287",
+        "FP1_018",
+        "ICC_082",
+        "EX1_295",
+        "UNG_024",
+        "EX1_294",
+        "EX1_594",
+        "GIL_116",
+        "EX1_274",
+        "CFM_760"
+      ]
+    },
+    {
+      "id": "mage-magical-friends",
+      "class": "MAGE",
+      "title": "GILA_Toki_08",
+      "source": "https://hearthstone.wiki.gg/wiki/Monster_Hunt",
+      "cards": [
+        "LOOT_231",
+        "CS2_027",
+        "NEW1_012",
+        "EX1_608",
+        "BRM_002",
+        "ICC_823",
+        "GVG_005",
+        "ICC_069",
+        "UNG_948",
+        "GIL_664",
+        "NEW1_026",
+        "LOE_086",
+        "LOOT_539",
+        "EX1_559",
+        "KAR_711"
+      ]
+    },
+    {
+      "id": "mage-mechanical",
+      "class": "MAGE",
+      "title": "GILA_Toki_10",
+      "source": "https://hearthstone.wiki.gg/wiki/Monster_Hunt",
+      "cards": [
+        "GVG_085",
+        "GVG_006",
+        "GVG_103",
+        "GVG_002",
+        "EX1_556",
+        "GVG_044",
+        "GVG_004",
+        "LOE_039",
+        "GVG_096",
+        "GVG_069",
+        "GVG_111",
+        "OG_145",
+        "GVG_117",
+        "GVG_105",
+        "GVG_114"
+      ]
+    },
+    {
+      "id": "mage-wild-magic",
+      "class": "MAGE",
+      "title": "GILA_Toki_02",
+      "source": "https://hearthstone.wiki.gg/wiki/Monster_Hunt",
+      "cards": [
+        "EX1_277",
+        "ICC_836",
+        "GVG_001",
+        "GVG_003",
+        "GIL_147",
+        "GIL_664",
+        "LOOT_106",
+        "KAR_076",
+        "CFM_623",
+        "AT_009"
+      ]
+    },
+    {
+      "id": "rogue-arsenal",
+      "class": "ROGUE",
+      "title": "GILA_597",
+      "source": "https://hearthstone.wiki.gg/wiki/Monster_Hunt",
+      "cards": [
+        "CS2_074",
+        "LOOT_542",
+        "ICC_221",
+        "GVG_043",
+        "EX1_536",
+        "UNG_823",
+        "ICC_850",
+        "GVG_022",
+        "GVG_119",
+        "DS1_188"
+      ]
+    },
+    {
+      "id": "rogue-copycat",
+      "class": "ROGUE",
+      "title": "GILA_595",
+      "source": "https://hearthstone.wiki.gg/wiki/Monster_Hunt",
+      "cards": [
+        "UNG_856",
+        "KAR_069",
+        "EX1_100",
+        "GIL_696",
+        "OG_330",
+        "GIL_827",
+        "AT_033",
+        "CFM_781",
+        "ICC_811",
+        "UNG_061",
+        "GIL_672",
+        "KAR_070",
+        "EX1_564",
+        "GVG_028",
+        "BRM_030"
+      ]
+    },
+    {
+      "id": "rogue-jade-in-the-rough",
+      "class": "ROGUE",
+      "title": "GILA_599",
+      "source": "https://hearthstone.wiki.gg/wiki/Monster_Hunt",
+      "cards": [
+        "EX1_144",
+        "BRM_007",
+        "CFM_690",
+        "CFM_691",
+        "LOOT_165",
+        "CFM_715",
+        "CFM_902",
+        "OG_073"
+      ]
+    },
+    {
+      "id": "rogue-mercenaries",
+      "class": "ROGUE",
+      "title": "GILA_592",
+      "source": "https://hearthstone.wiki.gg/wiki/Monster_Hunt",
+      "cards": [
+        "AT_029",
+        "CFM_637",
+        "KAR_069",
+        "GVG_025",
+        "NEW1_016",
+        "GVG_075",
+        "GIL_902",
+        "AT_032",
+        "NEW1_027",
+        "NEW1_022",
+        "ICC_018",
+        "GVG_047",
+        "OG_267",
+        "GIL_672",
+        "CFM_342",
+        "AT_070"
+      ]
+    },
+    {
+      "id": "rogue-old-bones",
+      "class": "ROGUE",
+      "title": "GILA_589",
+      "source": "https://hearthstone.wiki.gg/wiki/Monster_Hunt",
+      "cards": [
+        "OG_072",
+        "EX1_012",
+        "LOOT_413",
+        "ICC_201",
+        "LOE_019",
+        "LOOT_412",
+        "OG_080",
+        "LOOT_161",
+        "ICC_257",
+        "LOOT_503",
+        "EX1_110",
+        "EX1_016",
+        "GVG_114",
+        "AT_036",
+        "OG_133"
+      ]
+    },
+    {
+      "id": "rogue-rapid-fire",
+      "class": "ROGUE",
+      "title": "GILA_594",
+      "source": "https://hearthstone.wiki.gg/wiki/Monster_Hunt",
+      "cards": [
+        "CS2_072",
+        "CFM_630",
+        "EX1_145",
+        "AT_061",
+        "EX1_278",
+        "EX1_050",
+        "EX1_613",
+        "EX1_129",
+        "EX1_044",
+        "NEW1_026",
+        "EX1_095",
+        "KAR_711"
+      ]
+    },
+    {
+      "id": "rogue-resourceful",
+      "class": "ROGUE",
+      "title": "GILA_593",
+      "source": "https://hearthstone.wiki.gg/wiki/Monster_Hunt",
+      "cards": [
+        "EX1_144",
+        "LOOT_204",
+        "LOOT_214",
+        "BRM_007",
+        "EX1_015",
+        "UNG_058",
+        "LOOT_210",
+        "EX1_049",
+        "AT_035",
+        "LOE_077",
+        "CS2_117",
+        "LOOT_026",
+        "LOOT_291",
+        "GVG_069",
+        "EX1_095"
+      ]
+    },
+    {
+      "id": "rogue-run-n-gun",
+      "class": "ROGUE",
+      "title": "GILA_591",
+      "source": "https://hearthstone.wiki.gg/wiki/Monster_Hunt",
+      "cards": [
+        "AT_029",
+        "LOOT_222",
+        "ICC_233",
+        "LOOT_542",
+        "NEW1_018",
+        "LOOT_033",
+        "GVG_043",
+        "GVG_023",
+        "EX1_133",
+        "LOOT_389",
+        "OG_322",
+        "CS2_233",
+        "ICC_240",
+        "CS2_080",
+        "CS2_221"
+      ]
+    },
+    {
+      "id": "rogue-specialist",
+      "class": "ROGUE",
+      "title": "GILA_598",
+      "source": "https://hearthstone.wiki.gg/wiki/Monster_Hunt",
+      "cards": [
+        "CS2_072",
+        "EX1_012",
+        "GIL_506",
+        "EX1_124",
+        "ICC_913",
+        "EX1_129",
+        "EX1_137",
+        "OG_176",
+        "AT_093",
+        "GIL_687",
+        "EX1_284",
+        "EX1_563"
+      ]
+    },
+    {
+      "id": "rogue-the-professional",
+      "class": "ROGUE",
+      "title": "GILA_590",
+      "source": "https://hearthstone.wiki.gg/wiki/Monster_Hunt",
+      "cards": [
+        "CS2_073",
+        "EX1_522",
+        "EX1_609",
+        "EX1_617",
+        "ICC_809",
+        "EX1_134",
+        "CS2_076",
+        "EX1_005",
+        "BRM_008",
+        "UNG_064",
+        "EX1_002",
+        "LOOT_522",
+        "CS2_077"
+      ]
+    },
+    {
+      "id": "rogue-trapper",
+      "class": "ROGUE",
+      "title": "GILA_596",
+      "source": "https://hearthstone.wiki.gg/wiki/Monster_Hunt",
+      "cards": [
+        "EX1_080",
+        "AT_060",
+        "LOE_021",
+        "EX1_610",
+        "FP1_004",
+        "EX1_533",
+        "EX1_611",
+        "GIL_577",
+        "KAR_006",
+        "EX1_536",
+        "ICC_204",
+        "LOOT_080"
+      ]
+    },
+    {
+      "id": "warrior-armory",
+      "class": "WARRIOR",
+      "title": "GILA_Darius_06",
+      "source": "https://hearthstone.wiki.gg/wiki/Monster_Hunt",
+      "cards": [
+        "EX1_402",
+        "ICC_837",
+        "LOOT_367",
+        "AT_064",
+        "ICC_062",
+        "EX1_606",
+        "CFM_756",
+        "KAR_028",
+        "KAR_091",
+        "GVG_053",
+        "LOOT_285",
+        "OG_220",
+        "LOOT_519"
+      ]
+    },
+    {
+      "id": "warrior-attack",
+      "class": "WARRIOR",
+      "title": "GILA_Darius_04",
+      "source": "https://hearthstone.wiki.gg/wiki/Monster_Hunt",
+      "cards": [
+        "GIL_155",
+        "GIL_653",
+        "GIL_113",
+        "NEW1_011",
+        "GIL_803",
+        "GIL_528",
+        "EX1_116",
+        "GIL_682",
+        "GIL_578",
+        "GIL_202",
+        "EX1_414"
+      ]
+    },
+    {
+      "id": "warrior-berserker",
+      "class": "WARRIOR",
+      "title": "GILA_Darius_01",
+      "source": "https://hearthstone.wiki.gg/wiki/Monster_Hunt",
+      "cards": [
+        "EX1_400",
+        "EX1_392",
+        "EX1_007",
+        "EX1_604",
+        "OG_149",
+        "ICC_064",
+        "OG_218",
+        "FP1_021",
+        "BRM_019",
+        "GIL_152",
+        "OG_318",
+        "ICC_405"
+      ]
+    },
+    {
+      "id": "warrior-commander",
+      "class": "WARRIOR",
+      "title": "GILA_Darius_07",
+      "source": "https://hearthstone.wiki.gg/wiki/Monster_Hunt",
+      "cards": [
+        "AT_082",
+        "EX1_392",
+        "AT_080",
+        "GIL_561",
+        "AT_100",
+        "AT_085",
+        "AT_091",
+        "AT_119",
+        "AT_090",
+        "AT_127",
+        "AT_099"
+      ]
+    },
+    {
+      "id": "warrior-dragonfire",
+      "class": "WARRIOR",
+      "title": "GILA_Darius_11",
+      "source": "https://hearthstone.wiki.gg/wiki/Monster_Hunt",
+      "cards": [
+        "AT_071",
+        "NEW1_023",
+        "KAR_062",
+        "BRM_033",
+        "AT_017",
+        "EX1_284",
+        "BRM_034",
+        "ICC_029",
+        "ICC_027",
+        "CFM_806",
+        "BRM_031",
+        "UNG_848",
+        "EX1_572",
+        "NEW1_030",
+        "OG_317"
+      ]
+    },
+    {
+      "id": "warrior-legends",
+      "class": "WARRIOR",
+      "title": "GILA_Darius_08",
+      "source": "https://hearthstone.wiki.gg/wiki/Monster_Hunt",
+      "cards": [
+        "LOE_079",
+        "AT_127",
+        "GVG_056",
+        "EX1_016",
+        "FP1_013",
+        "LOOT_357",
+        "EX1_298",
+        "GVG_114",
+        "ICC_314",
+        "LOOT_380",
+        "UNG_933",
+        "AT_072",
+        "OG_042"
+      ]
+    },
+    {
+      "id": "warrior-pirates",
+      "class": "WARRIOR",
+      "title": "GILA_Darius_02",
+      "source": "https://hearthstone.wiki.gg/wiki/Monster_Hunt",
+      "cards": [
+        "OG_312",
+        "CFM_637",
+        "NEW1_018",
+        "GVG_075",
+        "OG_315",
+        "NEW1_027",
+        "CFM_631",
+        "NEW1_022",
+        "ICC_018",
+        "NEW1_024",
+        "OG_033",
+        "AT_070"
+      ]
+    },
+    {
+      "id": "warrior-strike",
+      "class": "WARRIOR",
+      "title": "GILA_Darius_09",
+      "source": "https://hearthstone.wiki.gg/wiki/Monster_Hunt",
+      "cards": [
+        "CS2_108",
+        "EX1_391",
+        "CFM_716",
+        "GIL_654",
+        "AT_064",
+        "GIL_614",
+        "ICC_064",
+        "FP1_021",
+        "CS2_112",
+        "EX1_407",
+        "GIL_537",
+        "EX1_411"
+      ]
+    },
+    {
+      "id": "warrior-tactical",
+      "class": "WARRIOR",
+      "title": "GILA_Darius_03",
+      "source": "https://hearthstone.wiki.gg/wiki/Monster_Hunt",
+      "cards": [
+        "OG_314",
+        "LOOT_154",
+        "UNG_926",
+        "CS2_108",
+        "GIL_683",
+        "BRM_026",
+        "AT_085",
+        "EX1_407",
+        "GIL_655",
+        "LOOT_383",
+        "GVG_052"
+      ]
+    },
+    {
+      "id": "warrior-vanguard",
+      "class": "WARRIOR",
+      "title": "GILA_Darius_05",
+      "source": "https://hearthstone.wiki.gg/wiki/Monster_Hunt",
+      "cards": [
+        "CFM_940",
+        "FP1_024",
+        "LOE_022",
+        "AT_065",
+        "UNG_072",
+        "OG_218",
+        "CFM_756",
+        "UNG_957",
+        "FP1_012",
+        "LOE_009",
+        "UNG_848",
+        "ICC_314"
+      ]
+    },
+    {
+      "id": "warrior-warcry",
+      "class": "WARRIOR",
+      "title": "GILA_Darius_10",
+      "source": "https://hearthstone.wiki.gg/wiki/Monster_Hunt",
+      "cards": [
+        "EX1_603",
+        "LOE_077",
+        "OG_149",
+        "EX1_046",
+        "GIL_803",
+        "ICC_466",
+        "EX1_284",
+        "GVG_099",
+        "CFM_668",
+        "GVG_053",
+        "ICC_705",
+        "UNG_848"
+      ]
+    }
+  ],
+  "treasures": {
+    "passive": [
+      "GILA_814",
+      "LOOTA_801",
+      "GILA_805",
+      "GILA_813",
+      "GILA_506",
+      "LOOTA_831",
+      "LOOTA_824",
+      "GILA_415",
+      "GILA_607",
+      "LOOTA_800",
+      "LOOTA_825",
+      "LOOTA_803",
+      "LOOTA_804",
+      "GILA_605",
+      "GILA_603",
+      "GILA_602",
+      "GILA_414",
+      "GILA_513",
+      "GILA_511",
+      "GILA_913",
+      "GILA_911"
+    ],
+    "passiveByClass": {
+      "WARRIOR": [
+        "GILA_814",
+        "LOOTA_801",
+        "GILA_805",
+        "GILA_813",
+        "GILA_506",
+        "LOOTA_831",
+        "LOOTA_824",
+        "GILA_415",
+        "GILA_607",
+        "LOOTA_800",
+        "LOOTA_825",
+        "LOOTA_803",
+        "LOOTA_804",
+        "GILA_605",
+        "GILA_603",
+        "GILA_602"
+      ],
+      "HUNTER": [
+        "GILA_814",
+        "LOOTA_801",
+        "GILA_805",
+        "GILA_813",
+        "GILA_506",
+        "LOOTA_831",
+        "LOOTA_824",
+        "GILA_415",
+        "LOOTA_800",
+        "LOOTA_825",
+        "LOOTA_803",
+        "LOOTA_804",
+        "GILA_414"
+      ],
+      "ROGUE": [
+        "GILA_814",
+        "LOOTA_801",
+        "GILA_805",
+        "GILA_813",
+        "GILA_506",
+        "LOOTA_831",
+        "LOOTA_824",
+        "GILA_415",
+        "GILA_607",
+        "LOOTA_800",
+        "LOOTA_825",
+        "LOOTA_803",
+        "LOOTA_804",
+        "GILA_513",
+        "GILA_511"
+      ],
+      "MAGE": [
+        "GILA_814",
+        "LOOTA_801",
+        "GILA_805",
+        "GILA_813",
+        "GILA_506",
+        "LOOTA_831",
+        "LOOTA_824",
+        "GILA_415",
+        "LOOTA_800",
+        "LOOTA_825",
+        "LOOTA_803",
+        "LOOTA_804",
+        "GILA_913",
+        "GILA_911"
+      ]
+    },
+    "active": [
+      "GILA_806",
+      "GILA_817",
+      "GILA_825",
+      "GILA_506t",
+      "GILA_854",
+      "GILA_412",
+      "GILA_802",
+      "GILA_816a",
+      "GILA_827",
+      "GILA_852a",
+      "GILA_608",
+      "GILA_811",
+      "GILA_821a",
+      "GILA_851a",
+      "GILA_853b",
+      "GILA_810",
+      "GILA_508",
+      "GILA_801",
+      "GILA_803",
+      "GILA_824",
+      "GILA_820",
+      "GILA_804",
+      "GILA_826",
+      "GILA_850b",
+      "GILA_812",
+      "GILA_BOSS_43t",
+      "GILA_BOSS_37t",
+      "GILA_BOSS_33t",
+      "GILA_BOSS_35t",
+      "GILA_BOSS_29t",
+      "GILA_BOSS_26t2",
+      "GILA_BOSS_23t",
+      "GILA_BOSS_27t",
+      "GILA_BOSS_57t",
+      "GILA_610",
+      "GILA_611",
+      "GILA_612",
+      "GILA_413",
+      "GILA_403",
+      "GILA_411",
+      "GILA_401",
+      "GILA_410",
+      "GILA_510",
+      "GILA_501",
+      "GILA_507",
+      "GILA_503",
+      "GILA_509",
+      "GILA_907",
+      "GILA_903",
+      "GILA_910",
+      "GILA_901",
+      "GILA_904",
+      "GILA_906"
+    ],
+    "activeByClass": {
+      "WARRIOR": [
+        "GILA_806",
+        "GILA_817",
+        "GILA_825",
+        "GILA_506t",
+        "GILA_854",
+        "GILA_412",
+        "GILA_802",
+        "GILA_816a",
+        "GILA_827",
+        "GILA_852a",
+        "GILA_608",
+        "GILA_811",
+        "GILA_821a",
+        "GILA_851a",
+        "GILA_853b",
+        "GILA_810",
+        "GILA_508",
+        "GILA_801",
+        "GILA_803",
+        "GILA_824",
+        "GILA_820",
+        "GILA_804",
+        "GILA_826",
+        "GILA_850b",
+        "GILA_812",
+        "GILA_BOSS_43t",
+        "GILA_BOSS_37t",
+        "GILA_BOSS_33t",
+        "GILA_BOSS_35t",
+        "GILA_BOSS_29t",
+        "GILA_BOSS_26t2",
+        "GILA_BOSS_23t",
+        "GILA_BOSS_27t",
+        "GILA_BOSS_57t",
+        "GILA_610",
+        "GILA_611",
+        "GILA_612"
+      ],
+      "HUNTER": [
+        "GILA_806",
+        "GILA_817",
+        "GILA_825",
+        "GILA_506t",
+        "GILA_854",
+        "GILA_412",
+        "GILA_802",
+        "GILA_816a",
+        "GILA_827",
+        "GILA_852a",
+        "GILA_608",
+        "GILA_811",
+        "GILA_821a",
+        "GILA_851a",
+        "GILA_853b",
+        "GILA_810",
+        "GILA_508",
+        "GILA_801",
+        "GILA_803",
+        "GILA_824",
+        "GILA_820",
+        "GILA_804",
+        "GILA_826",
+        "GILA_850b",
+        "GILA_812",
+        "GILA_BOSS_43t",
+        "GILA_BOSS_37t",
+        "GILA_BOSS_33t",
+        "GILA_BOSS_35t",
+        "GILA_BOSS_29t",
+        "GILA_BOSS_26t2",
+        "GILA_BOSS_23t",
+        "GILA_BOSS_27t",
+        "GILA_BOSS_57t",
+        "GILA_413",
+        "GILA_403",
+        "GILA_411",
+        "GILA_401",
+        "GILA_410"
+      ],
+      "ROGUE": [
+        "GILA_806",
+        "GILA_817",
+        "GILA_825",
+        "GILA_506t",
+        "GILA_854",
+        "GILA_412",
+        "GILA_802",
+        "GILA_816a",
+        "GILA_827",
+        "GILA_852a",
+        "GILA_608",
+        "GILA_811",
+        "GILA_821a",
+        "GILA_851a",
+        "GILA_853b",
+        "GILA_810",
+        "GILA_508",
+        "GILA_801",
+        "GILA_803",
+        "GILA_824",
+        "GILA_820",
+        "GILA_804",
+        "GILA_826",
+        "GILA_850b",
+        "GILA_812",
+        "GILA_BOSS_43t",
+        "GILA_BOSS_37t",
+        "GILA_BOSS_33t",
+        "GILA_BOSS_35t",
+        "GILA_BOSS_29t",
+        "GILA_BOSS_26t2",
+        "GILA_BOSS_23t",
+        "GILA_BOSS_27t",
+        "GILA_BOSS_57t",
+        "GILA_510",
+        "GILA_501",
+        "GILA_507",
+        "GILA_503",
+        "GILA_509"
+      ],
+      "MAGE": [
+        "GILA_806",
+        "GILA_817",
+        "GILA_825",
+        "GILA_506t",
+        "GILA_854",
+        "GILA_412",
+        "GILA_802",
+        "GILA_816a",
+        "GILA_827",
+        "GILA_852a",
+        "GILA_608",
+        "GILA_811",
+        "GILA_821a",
+        "GILA_851a",
+        "GILA_853b",
+        "GILA_810",
+        "GILA_508",
+        "GILA_801",
+        "GILA_803",
+        "GILA_824",
+        "GILA_820",
+        "GILA_804",
+        "GILA_826",
+        "GILA_850b",
+        "GILA_812",
+        "GILA_BOSS_43t",
+        "GILA_BOSS_37t",
+        "GILA_BOSS_33t",
+        "GILA_BOSS_35t",
+        "GILA_BOSS_29t",
+        "GILA_BOSS_26t2",
+        "GILA_BOSS_23t",
+        "GILA_BOSS_27t",
+        "GILA_BOSS_57t",
+        "GILA_907",
+        "GILA_903",
+        "GILA_910",
+        "GILA_901",
+        "GILA_904",
+        "GILA_906"
+      ]
+    },
+    "doubleStartingHealth": [
+      "LOOTA_800"
+    ],
+    "locked": [
+      "GILA_BOSS_43t",
+      "GILA_BOSS_37t",
+      "GILA_BOSS_33t",
+      "GILA_BOSS_35t",
+      "GILA_BOSS_29t",
+      "GILA_BOSS_26t2",
+      "GILA_BOSS_23t",
+      "GILA_BOSS_27t",
+      "GILA_BOSS_57t"
+    ]
+  },
+  "bonusChallenge": {
+    "scenario": 2821,
+    "wing": 1650,
+    "heroClass": "HUNTER",
+    "hero": "GILA_400h",
+    "heroPower": "GILA_400p",
+    "playerHealth": 30,
+    "playerDeck": [
+      {
+        "id": "FP1_011",
+        "count": 1
+      },
+      {
+        "id": "UNG_915",
+        "count": 1
+      },
+      {
+        "id": "GVG_043",
+        "count": 1
+      },
+      {
+        "id": "GIL_607t",
+        "count": 1
+      },
+      {
+        "id": "NEW1_031",
+        "count": 1
+      },
+      {
+        "id": "EX1_539",
+        "count": 1
+      },
+      {
+        "id": "LOOT_077",
+        "count": 1
+      },
+      {
+        "id": "EX1_534",
+        "count": 1
+      },
+      {
+        "id": "OG_211",
+        "count": 1
+      },
+      {
+        "id": "OG_249",
+        "count": 1
+      },
+      {
+        "id": "GIL_667",
+        "count": 1
+      },
+      {
+        "id": "FP1_012",
+        "count": 1
+      }
+    ],
+    "playerHand": [
+      "GILA_900h2",
+      "GILA_600h2",
+      "GILA_500h4"
+    ],
+    "bossHero": "GILA_BOSS_61h",
+    "bossHeroPower": "GIL_504h",
+    "bossHealth": 100,
+    "bossStartingMana": 2,
+    "bossDeck": [
+      {
+        "id": "GILA_BOSS_61t3",
+        "count": 2
+      },
+      {
+        "id": "GILA_BOSS_61t",
+        "count": 2
+      },
+      {
+        "id": "GILA_BOSS_27t",
+        "count": 2
+      },
+      {
+        "id": "GIL_800",
+        "count": 1
+      },
+      {
+        "id": "ICC_835",
+        "count": 1
+      },
+      {
+        "id": "GIL_677",
+        "count": 1
+      },
+      {
+        "id": "AT_052",
+        "count": 2
+      },
+      {
+        "id": "AT_054",
+        "count": 1
+      },
+      {
+        "id": "NEW1_010",
+        "count": 1
+      },
+      {
+        "id": "GIL_608",
+        "count": 2
+      },
+      {
+        "id": "GIL_693",
+        "count": 2
+      },
+      {
+        "id": "EX1_303",
+        "count": 1
+      },
+      {
+        "id": "GIL_618",
+        "count": 1
+      },
+      {
+        "id": "GIL_825",
+        "count": 1
+      },
+      {
+        "id": "GIL_681",
+        "count": 2
+      },
+      {
+        "id": "EX1_043",
+        "count": 2
+      },
+      {
+        "id": "GIL_620",
+        "count": 1
+      },
+      {
+        "id": "CFM_668",
+        "count": 2
+      },
+      {
+        "id": "BRM_028",
+        "count": 1
+      },
+      {
+        "id": "CFM_060",
+        "count": 2
+      },
+      {
+        "id": "GIL_623",
+        "count": 2
+      },
+      {
+        "id": "OG_153",
+        "count": 1
+      },
+      {
+        "id": "GVG_118",
+        "count": 1
+      },
+      {
+        "id": "ICC_314",
+        "count": 1
+      },
+      {
+        "id": "EX1_563",
+        "count": 1
+      },
+      {
+        "id": "KAR_711",
+        "count": 2
+      },
+      {
+        "id": "EX1_105",
+        "count": 2
+      }
+    ],
+    "playerFirst": true,
+    "bossCoin": false,
+    "source": "https://hearthstone.wiki.gg/wiki/Hagatha_the_Witch_(boss)"
+  },
+  "extraCards": [
+    "GILA_600p",
+    "GILA_400p",
+    "GILA_400t",
+    "GILA_500p2",
+    "GILA_500p2t",
+    "GILA_900p",
+    "GILA_BOSS_61t",
+    "GILA_BOSS_61t3",
+    "GILA_BOSS_61te",
+    "GILA_BOSS_48e",
+    "GILA_BOSS_48e2",
+    "LOOTA_832",
+    "EX1_277",
+    "NEW1_012",
+    "UNG_941",
+    "BRM_002",
+    "OG_090",
+    "LOOT_106",
+    "CS2_028",
+    "EX1_559",
+    "AT_009",
+    "EX1_082",
+    "GVG_096",
+    "GVG_119",
+    "CS2_108",
+    "GIL_654",
+    "ICC_062",
+    "OG_218",
+    "FP1_021",
+    "EX1_407",
+    "GIL_683",
+    "AT_085",
+    "GIL_682",
+    "AT_090",
+    "FP1_012",
+    "AT_099",
+    "AT_060",
+    "EX1_611",
+    "EX1_536",
+    "OG_330",
+    "CFM_781",
+    "GIL_672",
+    "OG_080",
+    "KAR_070",
+    "UNG_064",
+    "EX1_044",
+    "GVG_114",
+    "KAR_711",
+    "GILA_BOSS_52h2",
+    "GILA_BOSS_52p2",
+    "OG_047",
+    "GIL_637",
+    "CFM_333",
+    "ICC_812",
+    "ICC_031",
+    "KAR_710",
+    "ICC_820",
+    "AT_096",
+    "GVG_013",
+    "EX1_582",
+    "ICC_083",
+    "CFM_659",
+    "GVG_098",
+    "GVG_089",
+    "GVG_109",
+    "EX1_076",
+    "OG_323",
+    "LOOT_306",
+    "GVG_070",
+    "CFM_341",
+    "GVG_102",
+    "OG_286",
+    "OG_302",
+    "EX1_025",
+    "CFM_325",
+    "GIL_549",
+    "GVG_115"
+  ],
+  "cardBackRewards": [
+    {
+      "when": "bonusChallenge",
+      "cardBack": 131,
+      "source": "https://hearthstone.wiki.gg/wiki/Monster_Hunt"
+    }
+  ]
+}

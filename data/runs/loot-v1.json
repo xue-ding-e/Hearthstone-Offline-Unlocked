@@ -1,0 +1,1330 @@
+{
+  "schema": "solostone.run/1",
+  "id": "loot",
+  "version": 1,
+  "name": "Dungeon Run",
+  "source": "https://hearthstone.wiki.gg/wiki/Dungeon_Run",
+  "client": { "adventure": 414, "mode": 5, "scenario": 2663, "wing": 1644, "serverKey": 24, "clientKey": 42, "board": 61, "bossCardBack": 119 },
+  "playerHealth": { "base": 15, "perWin": 5 },
+  "fight": { "playerFirst": true, "bossCoin": false },
+  "rounds": [
+    { "round": 1, "rewards": ["passiveTreasure", "loot"] },
+    { "round": 2, "rewards": ["loot"] },
+    { "round": 3, "rewards": ["activeTreasure", "loot"] },
+    { "round": 4, "rewards": ["loot"] },
+    { "round": 5, "rewards": ["passiveTreasure", "loot"] },
+    { "round": 6, "rewards": ["loot"] },
+    { "round": 7, "rewards": ["activeTreasure", "loot"] },
+    { "round": 8, "rewards": [], "bossStartingMana": 2 }
+  ],
+  "classes": [
+    { "class": "DRUID", "deck": ["KAR_300", "EX1_160", "UNG_078", "LOE_050", "AT_044", "FP1_005", "EX1_166", "AT_039", "CS2_012", "EX1_165"] },
+    { "class": "HUNTER", "deck": ["CS2_084", "CS2_171", "EX1_162", "EX1_610", "NEW1_031", "EX1_617", "EX1_536", "EX1_017", "EX1_538", "CS2_119"] },
+    { "class": "MAGE", "deck": ["EX1_277", "NEW1_012", "NEW1_021", "CS2_024", "EX1_608", "CS2_117", "EX1_289", "CS2_182", "CS2_029", "CS2_028"] },
+    { "class": "PALADIN", "deck": ["CS2_087", "CS1_042", "EX1_130", "EX1_362", "EX1_619", "CS2_089", "CS2_117", "CS2_093", "CS2_131", "CS2_097"] },
+    { "class": "PRIEST", "deck": ["CS1_130", "CS2_235", "CFM_603", "NEW1_023", "DS1_233", "CS2_234", "FP1_023", "EX1_591", "EX1_335", "CS1_112"] },
+    { "class": "ROGUE", "deck": ["CS2_072", "CS2_074", "LOE_010", "CS2_075", "GVG_081", "OG_330", "EX1_134", "LOE_019", "CS2_076", "NEW1_004"] },
+    { "class": "SHAMAN", "deck": ["UNG_019", "EX1_238", "EX1_565", "EX1_506", "EX1_247", "EX1_259", "EX1_258", "EX1_093", "EX1_246", "CS2_042"] },
+    { "class": "WARLOCK", "deck": ["CS2_063", "EX1_302", "CS2_065", "NEW1_019", "EX1_058", "CS2_061", "EX1_597", "EX1_046", "CS2_062", "EX1_310"] },
+    { "class": "WARRIOR", "deck": ["GVG_051", "EX1_393", "EX1_603", "CS2_105", "AT_064", "CS2_106", "CFM_653", "EX1_412", "NEW1_022", "EX1_407"] }
+  ],
+  "bosses": [
+    {
+      "id": "giant-rat", "hero": "LOOTA_BOSS_18h", "heroPower": "LOOTA_BOSS_18p", "rounds": [1],
+      "source": "https://hearthstone.wiki.gg/wiki/Giant_Rat_(boss)",
+      "deck": [
+        { "id": "EX1_549", "count": 1 }, { "id": "DS1_175", "count": 1 }, { "id": "CS2_237", "count": 1 }, { "id": "EX1_537", "count": 1 },
+        { "id": "CS2_171", "count": 1 }, { "id": "CS2_169", "count": 1 }, { "id": "EX1_076", "count": 1 }, { "id": "CS2_120", "count": 1 },
+        { "id": "CS2_203", "count": 1 }, { "id": "CS2_201", "count": 1 }
+      ]
+    },
+    {
+      "id": "wee-whelp", "hero": "LOOTA_BOSS_44h", "heroPower": "LOOTA_BOSS_44p", "rounds": [1],
+      "source": "https://hearthstone.wiki.gg/wiki/Wee_Whelp",
+      "deck": [
+        { "id": "BRM_003", "count": 1 }, { "id": "BRM_022", "count": 1 }, { "id": "CS2_171", "count": 1 }, { "id": "CS2_172", "count": 1 },
+        { "id": "NEW1_023", "count": 1 }, { "id": "CS2_122", "count": 1 }, { "id": "CS2_182", "count": 1 }, { "id": "EX1_043", "count": 1 },
+        { "id": "EX1_284", "count": 1 }, { "id": "BRM_025", "count": 1 }
+      ]
+    },
+    {
+      "id": "bink-the-burglar", "hero": "LOOTA_BOSS_45h", "heroPower": "LOOTA_BOSS_45p", "rounds": [1],
+      "source": "https://hearthstone.wiki.gg/wiki/Bink_the_Burglar",
+      "deck": [
+        { "id": "KAR_069", "count": 1 }, { "id": "AT_031", "count": 1 }, { "id": "EX1_129", "count": 1 }, { "id": "GVG_025", "count": 1 },
+        { "id": "OG_330", "count": 1 }, { "id": "AT_030", "count": 1 }, { "id": "AT_033", "count": 1 }, { "id": "LOE_012", "count": 1 },
+        { "id": "CS2_146", "count": 1 }, { "id": "CFM_669", "count": 1 }
+      ]
+    },
+    {
+      "id": "candlebeard", "hero": "LOOTA_BOSS_12h", "heroPower": "LOOTA_BOSS_12p", "rounds": [2, 3],
+      "source": "https://hearthstone.wiki.gg/wiki/Candlebeard",
+      "deck": [
+        { "id": "LOE_010", "count": 2 }, { "id": "KAR_069", "count": 2 }, { "id": "AT_031", "count": 2 }, { "id": "AT_032", "count": 2 },
+        { "id": "BRM_008", "count": 2 }, { "id": "OG_080", "count": 1 }, { "id": "NEW1_004", "count": 1 }, { "id": "GVG_075", "count": 2 },
+        { "id": "CS2_118", "count": 2 }, { "id": "LOOT_125", "count": 2 }, { "id": "UNG_075", "count": 2 }, { "id": "CFM_808", "count": 1 },
+        { "id": "GVG_096", "count": 2 }, { "id": "GVG_105", "count": 2 }, { "id": "CFM_025", "count": 2 }, { "id": "GVG_114", "count": 1 },
+        { "id": "EX1_586", "count": 2 }
+      ]
+    },
+    {
+      "id": "elder-brandlemar", "hero": "LOOTA_BOSS_35h", "heroPower": "LOOTA_BOSS_35p", "rounds": [2, 3],
+      "source": "https://hearthstone.wiki.gg/wiki/Elder_Brandlemar",
+      "deck": [
+        { "id": "CS2_041", "count": 2 }, { "id": "CS2_037", "count": 2 }, { "id": "CS2_045", "count": 2 }, { "id": "CS2_039", "count": 2 },
+        { "id": "EX1_246", "count": 2 }, { "id": "CS2_171", "count": 2 }, { "id": "CS2_121", "count": 2 }, { "id": "CS2_122", "count": 2 },
+        { "id": "CS2_124", "count": 2 }, { "id": "CS2_182", "count": 2 }, { "id": "CS2_179", "count": 2 }, { "id": "CS2_187", "count": 2 },
+        { "id": "CS2_226", "count": 2 }, { "id": "CS2_200", "count": 2 }, { "id": "CS2_213", "count": 2 }
+      ]
+    },
+    {
+      "id": "frostfur", "hero": "LOOTA_BOSS_09h", "heroPower": "LOOTA_BOSS_09p", "rounds": [2, 3],
+      "source": "https://hearthstone.wiki.gg/wiki/Frostfur",
+      "deck": [
+        { "id": "EX1_277", "count": 2 }, { "id": "CS2_025", "count": 2 }, { "id": "CS2_023", "count": 2 }, { "id": "CS2_029", "count": 2 },
+        { "id": "CS2_022", "count": 2 }, { "id": "CS2_168", "count": 2 }, { "id": "CS2_172", "count": 2 }, { "id": "EX1_015", "count": 2 },
+        { "id": "CS2_120", "count": 2 }, { "id": "CS2_122", "count": 2 }, { "id": "CS2_124", "count": 2 }, { "id": "CS2_119", "count": 2 },
+        { "id": "CS2_179", "count": 2 }, { "id": "EX1_593", "count": 2 }, { "id": "CS2_200", "count": 2 }
+      ]
+    },
+    {
+      "id": "overseer-mogark", "hero": "LOOTA_BOSS_11h", "heroPower": "LOOTA_BOSS_11p", "rounds": [2, 3],
+      "source": "https://hearthstone.wiki.gg/wiki/Overseer_Mogark",
+      "deck": [
+        { "id": "CS2_108", "count": 2 }, { "id": "EX1_402", "count": 2 }, { "id": "EX1_392", "count": 2 }, { "id": "CS2_106", "count": 2 },
+        { "id": "CS2_104", "count": 2 }, { "id": "OG_276", "count": 2 }, { "id": "EX1_604", "count": 2 }, { "id": "UNG_927", "count": 2 },
+        { "id": "EX1_407", "count": 2 }, { "id": "ICC_450", "count": 2 }, { "id": "KAR_029", "count": 2 }, { "id": "FP1_007", "count": 2 },
+        { "id": "FP1_024", "count": 2 }, { "id": "EX1_007", "count": 2 }, { "id": "UNG_083", "count": 2 }
+      ]
+    },
+    {
+      "id": "pathmaker-hamm", "hero": "LOOTA_BOSS_05h", "heroPower": "LOOTA_BOSS_05p", "rounds": [2, 3],
+      "source": "https://hearthstone.wiki.gg/wiki/Pathmaker_Hamm",
+      "deck": [
+        { "id": "EX1_604", "count": 4 }, { "id": "BRM_016", "count": 4 }, { "id": "EX1_407", "count": 2 }, { "id": "ICC_405", "count": 1 },
+        { "id": "EX1_082", "count": 8 }, { "id": "GVG_099", "count": 2 }, { "id": "CFM_667", "count": 4 }, { "id": "GVG_090", "count": 5 }
+      ]
+    },
+    {
+      "id": "seriona", "hero": "LOOTA_BOSS_40h", "heroPower": "LOOTA_BOSS_40p", "rounds": [2, 3],
+      "source": "https://hearthstone.wiki.gg/wiki/Seriona",
+      "deck": [
+        { "id": "AT_055", "count": 2 }, { "id": "CFM_603", "count": 2 }, { "id": "BRM_004", "count": 2 }, { "id": "ICC_802", "count": 2 },
+        { "id": "EX1_334", "count": 2 }, { "id": "LOOT_410", "count": 2 }, { "id": "OG_100", "count": 2 }, { "id": "CFM_662", "count": 2 },
+        { "id": "KAR_062", "count": 2 }, { "id": "BRM_034", "count": 2 }, { "id": "EX1_043", "count": 2 }, { "id": "AT_017", "count": 2 },
+        { "id": "KAR_033", "count": 2 }, { "id": "LOOT_137", "count": 2 }, { "id": "EX1_572", "count": 1 }, { "id": "OG_317", "count": 1 }
+      ]
+    },
+    {
+      "id": "candlebeard-rank2", "family": "candlebeard", "hero": "LOOTA_BOSS_31h", "heroPower": "LOOTA_BOSS_31p", "rounds": [6, 7],
+      "source": "https://hearthstone.wiki.gg/wiki/Candlebeard",
+      "deck": [
+        { "id": "LOE_010", "count": 2 }, { "id": "KAR_069", "count": 2 }, { "id": "AT_031", "count": 2 }, { "id": "AT_032", "count": 2 },
+        { "id": "BRM_008", "count": 2 }, { "id": "OG_080", "count": 1 }, { "id": "NEW1_004", "count": 1 }, { "id": "GVG_075", "count": 2 },
+        { "id": "CS2_118", "count": 2 }, { "id": "LOOT_125", "count": 2 }, { "id": "UNG_075", "count": 2 }, { "id": "CFM_808", "count": 1 },
+        { "id": "GVG_096", "count": 2 }, { "id": "GVG_105", "count": 2 }, { "id": "CFM_025", "count": 2 }, { "id": "GVG_114", "count": 1 },
+        { "id": "EX1_586", "count": 2 }
+      ]
+    },
+    {
+      "id": "overseer-mogark-rank2", "family": "overseer-mogark", "hero": "LOOTA_BOSS_30h", "heroPower": "LOOTA_BOSS_30p", "rounds": [6, 7],
+      "source": "https://hearthstone.wiki.gg/wiki/Overseer_Mogark",
+      "deck": [
+        { "id": "CS2_108", "count": 2 }, { "id": "EX1_402", "count": 2 }, { "id": "EX1_392", "count": 2 }, { "id": "CS2_106", "count": 2 },
+        { "id": "CS2_104", "count": 2 }, { "id": "OG_276", "count": 2 }, { "id": "EX1_604", "count": 2 }, { "id": "UNG_927", "count": 2 },
+        { "id": "EX1_407", "count": 2 }, { "id": "ICC_450", "count": 2 }, { "id": "KAR_029", "count": 2 }, { "id": "FP1_007", "count": 2 },
+        { "id": "FP1_024", "count": 2 }, { "id": "EX1_007", "count": 2 }, { "id": "UNG_083", "count": 2 }
+      ]
+    },
+    {
+      "id": "pathmaker-hamm-rank2", "family": "pathmaker-hamm", "hero": "LOOTA_BOSS_28h", "heroPower": "LOOTA_BOSS_28p", "rounds": [6, 7],
+      "source": "https://hearthstone.wiki.gg/wiki/Pathmaker_Hamm",
+      "deck": [
+        { "id": "EX1_604", "count": 4 }, { "id": "BRM_016", "count": 4 }, { "id": "EX1_407", "count": 2 }, { "id": "ICC_405", "count": 1 },
+        { "id": "EX1_082", "count": 8 }, { "id": "GVG_099", "count": 2 }, { "id": "CFM_667", "count": 4 }, { "id": "GVG_090", "count": 5 }
+      ]
+    },
+    {
+      "id": "a-f-kay", "hero": "LOOTA_BOSS_54h", "heroPower": "LOOTA_BOSS_54p", "rounds": [4, 5],
+      "source": "https://hearthstone.wiki.gg/wiki/A._F._Kay_(boss)",
+      "deck": [
+        { "id": "LOOTA_823", "count": 2 }, { "id": "LOOTA_812", "count": 2 }, { "id": "OG_308", "count": 4 }, { "id": "OG_229", "count": 1 },
+        { "id": "ICC_090", "count": 2 }, { "id": "UNG_087", "count": 2 }, { "id": "GVG_016", "count": 2 }, { "id": "UNG_079", "count": 2 },
+        { "id": "EX1_298", "count": 1 }, { "id": "AT_120", "count": 2 }, { "id": "EX1_586", "count": 2 }, { "id": "KAR_711", "count": 2 },
+        { "id": "GVG_121", "count": 2 }, { "id": "EX1_105", "count": 2 }, { "id": "EX1_620", "count": 2 }
+      ]
+    },
+    {
+      "id": "battlecrier-jinzo", "hero": "LOOTA_BOSS_17h", "heroPower": "LOOTA_BOSS_17p", "rounds": [4, 5],
+      "source": "https://hearthstone.wiki.gg/wiki/Battlecrier_Jin'zo",
+      "deck": [
+        { "id": "EX1_392", "count": 1 }, { "id": "ICC_837", "count": 2 }, { "id": "EX1_603", "count": 2 }, { "id": "EX1_606", "count": 2 },
+        { "id": "CFM_064", "count": 2 }, { "id": "OG_149", "count": 2 }, { "id": "EX1_407", "count": 2 }, { "id": "GVG_056", "count": 1 },
+        { "id": "CFM_790", "count": 2 }, { "id": "EX1_015", "count": 2 }, { "id": "EX1_050", "count": 2 }, { "id": "CFM_853", "count": 2 },
+        { "id": "AT_086", "count": 2 }, { "id": "EX1_093", "count": 2 }, { "id": "AT_111", "count": 2 }, { "id": "EX1_085", "count": 2 }
+      ]
+    },
+    {
+      "id": "blackseed", "hero": "LOOTA_BOSS_06h", "heroPower": "LOOTA_BOSS_06p", "rounds": [4, 5],
+      "source": "https://hearthstone.wiki.gg/wiki/Blackseed",
+      "deck": [
+        { "id": "CS2_008", "count": 2 }, { "id": "AT_037", "count": 2 }, { "id": "AT_038", "count": 2 }, { "id": "EX1_154", "count": 2 },
+        { "id": "OG_202", "count": 2 }, { "id": "UNG_111", "count": 2 }, { "id": "GVG_041", "count": 1 }, { "id": "ICC_054", "count": 2 },
+        { "id": "EX1_010", "count": 2 }, { "id": "EX1_045", "count": 2 }, { "id": "OG_156", "count": 2 }, { "id": "UNG_844", "count": 1 },
+        { "id": "ICC_025", "count": 2 }, { "id": "ICC_466", "count": 2 }, { "id": "CFM_667", "count": 2 }, { "id": "CFM_668", "count": 2 }
+      ]
+    },
+    {
+      "id": "brimstone-warden", "hero": "LOOTA_BOSS_20h", "heroPower": "LOOTA_BOSS_20p", "rounds": [4, 5],
+      "source": "https://hearthstone.wiki.gg/wiki/Brimstone_Warden",
+      "board": ["LOOTA_BOSS_20t", "LOOTA_BOSS_20t", "LOOTA_BOSS_20t", "LOOTA_BOSS_20t"],
+      "deck": [
+        { "id": "LOEA_01", "count": 4 }, { "id": "LOOTA_BOSS_20t", "count": 11 }, { "id": "EX1_405", "count": 2 }, { "id": "EX1_170", "count": 2 },
+        { "id": "UNG_814", "count": 2 }, { "id": "BRM_028", "count": 1 }, { "id": "AT_060", "count": 2 }, { "id": "EX1_554", "count": 2 },
+        { "id": "ICC_200", "count": 2 }, { "id": "LOE_010", "count": 2 }
+      ]
+    },
+    {
+      "id": "elder-jari", "hero": "LOOTA_BOSS_42h", "heroPower": "LOOTA_BOSS_42p", "rounds": [4, 5],
+      "source": "https://hearthstone.wiki.gg/wiki/Elder_Jari",
+      "deck": [
+        { "id": "EX1_169", "count": 2 }, { "id": "LOOT_051", "count": 2 }, { "id": "UNG_108", "count": 2 }, { "id": "CS2_013", "count": 2 },
+        { "id": "EX1_154", "count": 2 }, { "id": "LOOT_351", "count": 2 }, { "id": "CS2_012", "count": 2 }, { "id": "LOOT_054", "count": 2 },
+        { "id": "LOOT_048", "count": 2 }, { "id": "EX1_164", "count": 2 }, { "id": "EX1_165", "count": 2 }, { "id": "EX1_178", "count": 2 },
+        { "id": "GVG_033", "count": 1 }, { "id": "CFM_308", "count": 1 }, { "id": "UNG_852", "count": 1 }, { "id": "ICC_085", "count": 2 },
+        { "id": "EX1_572", "count": 1 }
+      ]
+    },
+    {
+      "id": "fungalmancer-flurgl", "hero": "LOOTA_BOSS_46h", "heroPower": "LOOTA_BOSS_46p", "rounds": [4, 5],
+      "source": "https://hearthstone.wiki.gg/wiki/Fungalmancer_Flurgl",
+      "deck": [
+        { "id": "EX1_244", "count": 1 }, { "id": "EX1_565", "count": 2 }, { "id": "ICC_089", "count": 2 }, { "id": "LOOT_062", "count": 2 },
+        { "id": "UNG_201", "count": 2 }, { "id": "AT_052", "count": 2 }, { "id": "AT_046", "count": 2 }, { "id": "GVG_039", "count": 1 },
+        { "id": "CFM_310", "count": 2 }, { "id": "EX1_575", "count": 1 }, { "id": "LOOT_344", "count": 2 }, { "id": "LOEA10_3", "count": 2 },
+        { "id": "EX1_509", "count": 2 }, { "id": "OG_156", "count": 2 }, { "id": "EX1_506", "count": 2 }, { "id": "EX1_507", "count": 2 },
+        { "id": "CFM_344", "count": 1 }
+      ]
+    },
+    {
+      "id": "gutmook", "hero": "LOOTA_BOSS_19h", "heroPower": "LOOTA_BOSS_19p", "rounds": [4, 5],
+      "source": "https://hearthstone.wiki.gg/wiki/Gutmook",
+      "deck": [
+        { "id": "LOOTA_109", "count": 2 }, { "id": "LOE_018", "count": 2 }, { "id": "AT_053", "count": 2 }, { "id": "LOOT_060", "count": 2 },
+        { "id": "BRM_011", "count": 2 }, { "id": "EX1_247", "count": 2 }, { "id": "AT_052", "count": 2 }, { "id": "EX1_259", "count": 2 },
+        { "id": "OG_024", "count": 2 }, { "id": "UNG_025", "count": 1 }, { "id": "ICC_090", "count": 2 }, { "id": "NEW1_029", "count": 1 },
+        { "id": "EX1_014", "count": 1 }, { "id": "GVG_068", "count": 2 }, { "id": "LOOT_144", "count": 2 }, { "id": "CFM_669", "count": 2 },
+        { "id": "GVG_118", "count": 1 }
+      ]
+    },
+    {
+      "id": "kraxx", "hero": "LOOTA_BOSS_39h", "heroPower": "LOOTA_BOSS_39p", "rounds": [4, 5],
+      "source": "https://hearthstone.wiki.gg/wiki/Kraxx",
+      "deck": [
+        { "id": "CS2_108", "count": 2 }, { "id": "EX1_410", "count": 2 }, { "id": "EX1_402", "count": 2 }, { "id": "AT_064", "count": 2 },
+        { "id": "LOOT_044", "count": 2 }, { "id": "LOOT_367", "count": 2 }, { "id": "CS2_106", "count": 2 }, { "id": "EX1_606", "count": 2 },
+        { "id": "CFM_716", "count": 2 }, { "id": "CFM_756", "count": 2 }, { "id": "CS2_112", "count": 2 }, { "id": "LOOT_365", "count": 3 },
+        { "id": "LOOT_285", "count": 2 }, { "id": "GVG_052", "count": 2 }, { "id": "LOOT_519", "count": 1 }
+      ]
+    },
+    {
+      "id": "lyris-the-wild-mage", "hero": "LOOTA_BOSS_37h", "heroPower": "LOOTA_BOSS_37p", "rounds": [4, 5],
+      "source": "https://hearthstone.wiki.gg/wiki/Lyris_the_Wild_Mage",
+      "deck": [
+        { "id": "CS2_023", "count": 5 }, { "id": "BRM_002", "count": 20 }, { "id": "EX1_559", "count": 1 }, { "id": "KAR_711", "count": 4 }
+      ]
+    },
+    {
+      "id": "mushhuckster-max", "hero": "LOOTA_BOSS_50h", "heroPower": "LOOTA_BOSS_50p", "rounds": [4, 5],
+      "source": "https://hearthstone.wiki.gg/wiki/Mushhuckster_Max",
+      "deck": [
+        { "id": "LOOTA_107", "count": 2 }, { "id": "CFM_603", "count": 2 }, { "id": "EX1_622", "count": 2 }, { "id": "OG_234", "count": 2 },
+        { "id": "CFM_120", "count": 2 }, { "id": "EX1_059", "count": 2 }, { "id": "LOOT_394", "count": 2 }, { "id": "OG_254", "count": 1 },
+        { "id": "CFM_619", "count": 2 }, { "id": "CFM_063", "count": 2 }, { "id": "LOOT_291", "count": 2 }, { "id": "NEW1_026", "count": 2 },
+        { "id": "LOOT_167", "count": 4 }, { "id": "CFM_854", "count": 2 }, { "id": "OG_300", "count": 1 }
+      ]
+    },
+    {
+      "id": "russell-the-bard", "hero": "LOOTA_BOSS_51h", "heroPower": "LOOTA_BOSS_51p", "rounds": [4, 5],
+      "source": "https://hearthstone.wiki.gg/wiki/Russell_the_Bard",
+      "deck": [
+        { "id": "CS2_072", "count": 2 }, { "id": "CFM_630", "count": 2 }, { "id": "KAR_069", "count": 2 }, { "id": "LOOT_214", "count": 2 },
+        { "id": "EX1_124", "count": 2 }, { "id": "EX1_133", "count": 2 }, { "id": "LOOT_211", "count": 2 }, { "id": "LOOT_503", "count": 2 },
+        { "id": "AT_028", "count": 2 }, { "id": "OG_073", "count": 2 }, { "id": "GVG_085", "count": 2 }, { "id": "NEW1_019", "count": 2 },
+        { "id": "EX1_044", "count": 2 }, { "id": "GVG_069", "count": 1 }, { "id": "KAR_114", "count": 1 }, { "id": "NEW1_041", "count": 2 }
+      ]
+    },
+    {
+      "id": "spiritspeaker-azun", "hero": "LOOTA_BOSS_16h", "heroPower": "LOOTA_BOSS_16p", "rounds": [4, 5],
+      "source": "https://hearthstone.wiki.gg/wiki/Spiritspeaker_Azun",
+      "deck": [
+        { "id": "UNG_940", "count": 1 }, { "id": "UNG_032", "count": 2 }, { "id": "EX1_622", "count": 2 }, { "id": "CS2_234", "count": 2 },
+        { "id": "CS1_112", "count": 1 }, { "id": "UNG_037", "count": 2 }, { "id": "ICC_213", "count": 2 }, { "id": "KAR_204", "count": 1 },
+        { "id": "OG_335", "count": 2 }, { "id": "ICC_235", "count": 2 }, { "id": "ICC_214", "count": 2 }, { "id": "CFM_120", "count": 2 },
+        { "id": "EX1_096", "count": 2 }, { "id": "ICC_702", "count": 2 }, { "id": "ICC_854", "count": 1 }, { "id": "UNG_900", "count": 1 },
+        { "id": "KAR_114", "count": 1 }, { "id": "ICC_027", "count": 1 }, { "id": "OG_133", "count": 1 }
+      ]
+    },
+    {
+      "id": "thaddock-the-thief", "hero": "LOOTA_BOSS_13h", "heroPower": "LOOTA_BOSS_13p", "rounds": [4, 5],
+      "source": "https://hearthstone.wiki.gg/wiki/Thaddock_the_Thief",
+      "deck": [
+        { "id": "CS2_072", "count": 2 }, { "id": "EX1_145", "count": 2 }, { "id": "EX1_144", "count": 2 }, { "id": "KAR_069", "count": 2 },
+        { "id": "UNG_067", "count": 1 }, { "id": "CFM_693", "count": 2 }, { "id": "UNG_060", "count": 1 }, { "id": "NEW1_004", "count": 1 },
+        { "id": "UNG_809", "count": 2 }, { "id": "UNG_205", "count": 2 }, { "id": "CFM_637", "count": 1 }, { "id": "CS2_146", "count": 2 },
+        { "id": "CS2_171", "count": 2 }, { "id": "OG_156", "count": 2 }, { "id": "EX1_015", "count": 2 }, { "id": "EX1_049", "count": 2 },
+        { "id": "UNG_845", "count": 2 }
+      ]
+    },
+    {
+      "id": "waxmancer-sturmi", "hero": "LOOTA_BOSS_04h", "heroPower": "LOOTA_BOSS_04p", "rounds": [4, 5],
+      "source": "https://hearthstone.wiki.gg/wiki/Waxmancer_Sturmi",
+      "deck": [
+        { "id": "OG_179", "count": 2 }, { "id": "EX1_610", "count": 1 }, { "id": "EX1_611", "count": 1 }, { "id": "BRM_013", "count": 2 },
+        { "id": "NEW1_031", "count": 2 }, { "id": "EX1_536", "count": 2 }, { "id": "OG_292", "count": 2 }, { "id": "EX1_539", "count": 2 },
+        { "id": "EX1_538", "count": 2 }, { "id": "OG_216", "count": 2 }, { "id": "OG_309", "count": 1 }, { "id": "EX1_534", "count": 2 },
+        { "id": "LOE_046", "count": 2 }, { "id": "LOE_029", "count": 1 }, { "id": "EX1_096", "count": 2 }, { "id": "LOE_047", "count": 2 },
+        { "id": "EX1_016", "count": 1 }, { "id": "OG_133", "count": 1 }
+      ]
+    },
+    {
+      "id": "whompwhisker", "hero": "LOOTA_BOSS_41h", "heroPower": "LOOTA_BOSS_41p", "rounds": [4, 5],
+      "source": "https://hearthstone.wiki.gg/wiki/Whompwhisker",
+      "deck": [
+        { "id": "OG_308", "count": 2 }, { "id": "CS2_108", "count": 2 }, { "id": "EX1_407", "count": 2 }, { "id": "GVG_052", "count": 2 },
+        { "id": "UNG_838", "count": 2 }, { "id": "ICC_405", "count": 1 }, { "id": "CS2_179", "count": 2 }, { "id": "AT_101", "count": 2 },
+        { "id": "OG_200", "count": 2 }, { "id": "AT_088", "count": 2 }, { "id": "LOOT_184", "count": 2 }, { "id": "CS2_186", "count": 2 },
+        { "id": "OG_142", "count": 2 }, { "id": "NEW1_038", "count": 1 }, { "id": "LOOT_137", "count": 2 }, { "id": "UNG_806", "count": 2 }
+      ]
+    },
+    {
+      "id": "blackseed-rank2", "family": "blackseed", "hero": "LOOTA_BOSS_29h", "heroPower": "LOOTA_BOSS_29p", "rounds": [6, 7],
+      "source": "https://hearthstone.wiki.gg/wiki/Blackseed",
+      "deck": [
+        { "id": "CS2_008", "count": 2 }, { "id": "AT_037", "count": 2 }, { "id": "AT_038", "count": 2 }, { "id": "EX1_154", "count": 2 },
+        { "id": "OG_202", "count": 2 }, { "id": "UNG_111", "count": 2 }, { "id": "GVG_041", "count": 1 }, { "id": "ICC_054", "count": 2 },
+        { "id": "EX1_010", "count": 2 }, { "id": "EX1_045", "count": 2 }, { "id": "OG_156", "count": 2 }, { "id": "UNG_844", "count": 1 },
+        { "id": "ICC_025", "count": 2 }, { "id": "ICC_466", "count": 2 }, { "id": "CFM_667", "count": 2 }, { "id": "CFM_668", "count": 2 }
+      ]
+    },
+    {
+      "id": "gutmook-rank2", "family": "gutmook", "hero": "LOOTA_BOSS_33h", "heroPower": "LOOTA_BOSS_33p", "rounds": [6, 7],
+      "source": "https://hearthstone.wiki.gg/wiki/Gutmook",
+      "deck": [
+        { "id": "LOOTA_109", "count": 2 }, { "id": "LOE_018", "count": 2 }, { "id": "AT_053", "count": 2 }, { "id": "LOOT_060", "count": 2 },
+        { "id": "BRM_011", "count": 2 }, { "id": "EX1_247", "count": 2 }, { "id": "AT_052", "count": 2 }, { "id": "EX1_259", "count": 2 },
+        { "id": "OG_024", "count": 2 }, { "id": "UNG_025", "count": 1 }, { "id": "ICC_090", "count": 2 }, { "id": "NEW1_029", "count": 1 },
+        { "id": "EX1_014", "count": 1 }, { "id": "GVG_068", "count": 2 }, { "id": "LOOT_144", "count": 2 }, { "id": "CFM_669", "count": 2 },
+        { "id": "GVG_118", "count": 1 }
+      ]
+    },
+    {
+      "id": "waxmancer-sturmi-rank2", "family": "waxmancer-sturmi", "hero": "LOOTA_BOSS_27h", "heroPower": "LOOTA_BOSS_27p", "rounds": [6, 7],
+      "source": "https://hearthstone.wiki.gg/wiki/Waxmancer_Sturmi",
+      "deck": [
+        { "id": "OG_179", "count": 2 }, { "id": "EX1_610", "count": 1 }, { "id": "EX1_611", "count": 1 }, { "id": "BRM_013", "count": 2 },
+        { "id": "NEW1_031", "count": 2 }, { "id": "EX1_536", "count": 2 }, { "id": "OG_292", "count": 2 }, { "id": "EX1_539", "count": 2 },
+        { "id": "EX1_538", "count": 2 }, { "id": "OG_216", "count": 2 }, { "id": "OG_309", "count": 1 }, { "id": "EX1_534", "count": 2 },
+        { "id": "LOE_046", "count": 2 }, { "id": "LOE_029", "count": 1 }, { "id": "EX1_096", "count": 2 }, { "id": "LOE_047", "count": 2 },
+        { "id": "EX1_016", "count": 1 }, { "id": "OG_133", "count": 1 }
+      ]
+    },
+    {
+      "id": "bristlesnarl", "hero": "LOOTA_BOSS_23h", "heroPower": "LOOTA_BOSS_23p", "rounds": [6, 7],
+      "source": "https://hearthstone.wiki.gg/wiki/Bristlesnarl",
+      "deck": [
+        { "id": "AT_058", "count": 2 }, { "id": "CS2_237", "count": 2 }, { "id": "EX1_617", "count": 2 }, { "id": "EX1_539", "count": 2 },
+        { "id": "GVG_046", "count": 2 }, { "id": "ICC_243", "count": 1 }, { "id": "DS1_178", "count": 2 }, { "id": "EX1_534", "count": 2 },
+        { "id": "GVG_049", "count": 1 }, { "id": "DS1_188", "count": 2 }, { "id": "UNG_919", "count": 1 }, { "id": "OG_211", "count": 2 },
+        { "id": "OG_308", "count": 2 }, { "id": "LOOT_511", "count": 1 }, { "id": "EX1_543", "count": 1 }, { "id": "UNG_087", "count": 2 },
+        { "id": "UNG_099", "count": 2 }, { "id": "UNG_071", "count": 1 }
+      ]
+    },
+    {
+      "id": "chronomancer-inara", "hero": "LOOTA_BOSS_53h", "heroPower": "LOOTA_BOSS_53p", "rounds": [7],
+      "source": "https://hearthstone.wiki.gg/wiki/Chronomancer_Inara",
+      "deck": [
+        { "id": "KARA_00_07", "count": 2 }, { "id": "KARA_00_08", "count": 2 }, { "id": "KARA_00_05", "count": 2 }, { "id": "LOEA_01H", "count": 4 },
+        { "id": "EX1_608", "count": 2 }, { "id": "ICC_082", "count": 2 }, { "id": "LOE_119", "count": 2 }, { "id": "LOOT_108", "count": 1 },
+        { "id": "CS2_028", "count": 2 }, { "id": "EX1_559", "count": 1 }, { "id": "CS2_032", "count": 2 }, { "id": "BRM_028", "count": 1 },
+        { "id": "LOOT_414", "count": 1 }, { "id": "NEW1_038", "count": 1 }, { "id": "EX1_298", "count": 1 }, { "id": "ICC_314", "count": 1 },
+        { "id": "EX1_563", "count": 1 }, { "id": "EX1_572", "count": 1 }, { "id": "OG_042", "count": 1 }
+      ]
+    },
+    {
+      "id": "george-and-karl", "hero": "LOOTA_BOSS_15h", "heroPower": "LOOTA_BOSS_15p", "rounds": [6],
+      "source": "https://hearthstone.wiki.gg/wiki/George_and_Karl",
+      "deck": [
+        { "id": "LOOTA_BOSS_110", "count": 4 }, { "id": "UNG_960", "count": 2 }, { "id": "EX1_619", "count": 2 }, { "id": "EX1_382", "count": 2 },
+        { "id": "CS2_093", "count": 2 }, { "id": "EX1_349", "count": 1 }, { "id": "UNG_962", "count": 2 }, { "id": "GVG_061", "count": 2 },
+        { "id": "OG_222", "count": 2 }, { "id": "AT_075", "count": 2 }, { "id": "CFM_639", "count": 2 }, { "id": "OG_273", "count": 2 },
+        { "id": "GVG_060", "count": 2 }, { "id": "UNG_950", "count": 2 }, { "id": "EX1_590", "count": 1 }
+      ]
+    },
+    {
+      "id": "gnosh-the-greatworm", "hero": "LOOTA_BOSS_21h", "heroPower": "LOOTA_BOSS_21p", "rounds": [6],
+      "source": "https://hearthstone.wiki.gg/wiki/Gnosh_the_Greatworm",
+      "deck": [
+        { "id": "LOOTA_109", "count": 2 }, { "id": "EX1_392", "count": 2 }, { "id": "EX1_604", "count": 2 }, { "id": "FP1_021", "count": 2 },
+        { "id": "OG_158", "count": 2 }, { "id": "NEW1_037", "count": 2 }, { "id": "FP1_002", "count": 2 }, { "id": "GVG_067", "count": 2 },
+        { "id": "LOE_061", "count": 2 }, { "id": "UNG_083", "count": 2 }, { "id": "GVG_068", "count": 2 }, { "id": "ICC_029", "count": 2 },
+        { "id": "EX1_399", "count": 2 }, { "id": "LOOT_149", "count": 2 }, { "id": "LOOT_153", "count": 2 }
+      ]
+    },
+    {
+      "id": "ixlid", "hero": "LOOTA_BOSS_36h", "heroPower": "LOOTA_BOSS_36p", "rounds": [6],
+      "source": "https://hearthstone.wiki.gg/wiki/Ixlid",
+      "deck": [
+        { "id": "AT_037", "count": 2 }, { "id": "CS2_009", "count": 2 }, { "id": "EX1_160", "count": 2 }, { "id": "EX1_154", "count": 2 },
+        { "id": "OG_313", "count": 2 }, { "id": "EX1_155", "count": 2 }, { "id": "FP1_019", "count": 2 }, { "id": "AT_039", "count": 2 },
+        { "id": "ICC_050", "count": 2 }, { "id": "OG_151", "count": 2 }, { "id": "UNG_087", "count": 2 }, { "id": "EX1_093", "count": 2 },
+        { "id": "ICC_099", "count": 2 }, { "id": "AT_090", "count": 2 }, { "id": "LOOT_149", "count": 2 }
+      ]
+    },
+    {
+      "id": "jeeru", "hero": "LOOTA_BOSS_43h", "heroPower": "LOOTA_BOSS_43p", "rounds": [6, 7],
+      "source": "https://hearthstone.wiki.gg/wiki/Jeeru",
+      "deck": [
+        { "id": "CS2_008", "count": 2 }, { "id": "AT_037", "count": 2 }, { "id": "EX1_154", "count": 2 }, { "id": "GVG_032", "count": 2 },
+        { "id": "CS2_012", "count": 1 }, { "id": "CFM_811", "count": 2 }, { "id": "GVG_031", "count": 2 }, { "id": "ICC_054", "count": 2 },
+        { "id": "EX1_173", "count": 2 }, { "id": "ICC_085", "count": 2 }, { "id": "CFM_790", "count": 2 }, { "id": "OG_338", "count": 1 },
+        { "id": "EX1_007", "count": 2 }, { "id": "EX1_089", "count": 2 }, { "id": "EX1_050", "count": 2 }, { "id": "GVG_016", "count": 2 }
+      ]
+    },
+    {
+      "id": "lava-filled-chamber", "hero": "LOOTA_BOSS_47h", "heroPower": "LOOTA_BOSS_47p", "rounds": [6, 7],
+      "source": "https://hearthstone.wiki.gg/wiki/Lava-Filled_Chamber",
+      "deck": [
+        { "id": "OG_086", "count": 2 }, { "id": "UNG_018", "count": 2 }, { "id": "LOOT_101", "count": 2 }, { "id": "CFM_065", "count": 2 },
+        { "id": "CS2_029", "count": 2 }, { "id": "KAR_076", "count": 2 }, { "id": "CS2_032", "count": 2 }, { "id": "EX1_279", "count": 2 },
+        { "id": "BRM_011", "count": 2 }, { "id": "EX1_241", "count": 2 }, { "id": "BRM_012", "count": 2 }, { "id": "UNG_025", "count": 2 },
+        { "id": "CS2_042", "count": 2 }, { "id": "UNG_211", "count": 1 }, { "id": "UNG_084", "count": 2 }, { "id": "EX1_298", "count": 1 }
+      ]
+    },
+    {
+      "id": "tad", "hero": "LOOTA_BOSS_22h", "heroPower": "LOOTA_BOSS_22p", "rounds": [6],
+      "source": "https://hearthstone.wiki.gg/wiki/Tad",
+      "deck": [
+        { "id": "LOOTA_102", "count": 1 }, { "id": "UNG_852", "count": 1 }, { "id": "OG_024", "count": 1 }, { "id": "EX1_250", "count": 1 },
+        { "id": "UNG_919", "count": 1 }, { "id": "EX1_543", "count": 1 }, { "id": "UNG_085", "count": 1 }, { "id": "NEW1_029", "count": 1 },
+        { "id": "EX1_110", "count": 1 }, { "id": "EX1_298", "count": 1 }
+      ]
+    },
+    {
+      "id": "the-mothergloop", "hero": "LOOTA_BOSS_24h", "heroPower": "LOOTA_BOSS_24p", "rounds": [7],
+      "source": "https://hearthstone.wiki.gg/wiki/The_Mothergloop",
+      "deck": [
+        { "id": "ICCA07_004", "count": 2 }, { "id": "LOOTA_104", "count": 5 }, { "id": "LOOTA_107", "count": 2 }, { "id": "CFM_316", "count": 2 },
+        { "id": "CFM_335", "count": 2 }, { "id": "CFM_333", "count": 1 }, { "id": "CFM_759", "count": 2 }, { "id": "BRM_001", "count": 2 },
+        { "id": "EX1_066", "count": 2 }, { "id": "FP1_003", "count": 2 }, { "id": "CFM_341", "count": 1 }, { "id": "ICC_466", "count": 2 },
+        { "id": "CFM_668", "count": 2 }, { "id": "LOOT_131", "count": 2 }, { "id": "OG_318", "count": 1 }
+      ]
+    },
+    {
+      "id": "trapped-room", "hero": "LOOTA_BOSS_48h", "heroPower": "LOOTA_BOSS_48p", "rounds": [6, 7],
+      "source": "https://hearthstone.wiki.gg/wiki/Trapped_Room",
+      "deck": [
+        { "id": "LOOTA_107", "count": 2 }, { "id": "AT_060", "count": 1 }, { "id": "KAR_004", "count": 1 }, { "id": "LOE_021", "count": 1 },
+        { "id": "EX1_610", "count": 1 }, { "id": "EX1_611", "count": 1 }, { "id": "EX1_533", "count": 1 }, { "id": "EX1_554", "count": 1 },
+        { "id": "EX1_609", "count": 1 }, { "id": "ICC_200", "count": 1 }, { "id": "LOOT_079", "count": 1 }, { "id": "EX1_287", "count": 1 },
+        { "id": "LOOT_101", "count": 1 }, { "id": "ICC_082", "count": 1 }, { "id": "UNG_024", "count": 1 }, { "id": "EX1_294", "count": 1 },
+        { "id": "CFM_620", "count": 1 }, { "id": "tt_010", "count": 1 }, { "id": "EX1_594", "count": 1 }, { "id": "EX1_274", "count": 2 },
+        { "id": "EX1_132", "count": 1 }, { "id": "EX1_130", "count": 1 }, { "id": "EX1_379", "count": 1 }, { "id": "LOE_027", "count": 1 },
+        { "id": "LOOT_214", "count": 1 }, { "id": "LOOT_210", "count": 1 }, { "id": "EX1_080", "count": 2 }
+      ]
+    },
+    {
+      "id": "treasure-vault", "hero": "LOOTA_BOSS_52h", "heroPower": "LOOTA_BOSS_52p", "rounds": [6, 7], "weight": 1,
+      "source": "https://hearthstone.wiki.gg/wiki/Treasure_Vault",
+      "deck": [],
+      "board": ["LOOTA_BOSS_52t", "LOOTA_BOSS_52t", "LOOTA_BOSS_52t", "LOOTA_BOSS_52t", "LOOTA_BOSS_52t", "LOOTA_BOSS_52t", "LOOTA_BOSS_52t"]
+    },
+    {
+      "id": "voodoomaster-vex", "hero": "LOOTA_BOSS_38h", "heroPower": "LOOTA_BOSS_38p", "rounds": [6, 7],
+      "source": "https://hearthstone.wiki.gg/wiki/Voodoomaster_Vex",
+      "deck": [
+        { "id": "LOE_019", "count": 2 }, { "id": "OG_080", "count": 1 }, { "id": "OG_291", "count": 2 }, { "id": "CFM_120", "count": 2 },
+        { "id": "GVG_076", "count": 2 }, { "id": "ICC_702", "count": 2 }, { "id": "GVG_096", "count": 2 }, { "id": "ICC_025", "count": 2 },
+        { "id": "ICC_099", "count": 2 }, { "id": "EX1_097", "count": 2 }, { "id": "CFM_667", "count": 2 }, { "id": "LOOT_161", "count": 2 },
+        { "id": "ICC_257", "count": 2 }, { "id": "ICC_098", "count": 2 }, { "id": "CFM_902", "count": 1 }, { "id": "EX1_016", "count": 1 },
+        { "id": "GVG_114", "count": 1 }
+      ]
+    },
+    {
+      "id": "azari-the-devourer", "hero": "LOOTA_BOSS_34h", "heroPower": "LOOTA_BOSS_34p", "rounds": [8],
+      "source": "https://hearthstone.wiki.gg/wiki/Azari,_the_Devourer_(boss)",
+      "deck": [
+        { "id": "EX1_319", "count": 2 }, { "id": "AT_026", "count": 2 }, { "id": "BRM_005", "count": 2 }, { "id": "AT_019", "count": 2 },
+        { "id": "EX1_313", "count": 2 }, { "id": "FP1_022", "count": 2 }, { "id": "EX1_320", "count": 2 }, { "id": "ICC_075", "count": 2 },
+        { "id": "EX1_310", "count": 2 }, { "id": "CS2_064", "count": 2 }, { "id": "CFM_663", "count": 2 }, { "id": "CFM_751", "count": 2 },
+        { "id": "AT_020", "count": 1 }, { "id": "GVG_021", "count": 1 }, { "id": "LOOT_368", "count": 2 }, { "id": "OG_239", "count": 2 }
+      ]
+    },
+    {
+      "id": "king-togwaggle", "hero": "LOOTA_BOSS_99h", "heroPower": "LOOTA_BOSS_99p", "rounds": [8],
+      "source": "https://hearthstone.wiki.gg/wiki/King_Togwaggle_(boss)",
+      "deck": [
+        { "id": "CS2_072", "count": 2 }, { "id": "EX1_126", "count": 2 }, { "id": "LOOT_214", "count": 2 }, { "id": "EX1_124", "count": 2 },
+        { "id": "LOOT_210", "count": 2 }, { "id": "AT_035", "count": 2 }, { "id": "LOOT_412", "count": 2 }, { "id": "LOE_012", "count": 2 },
+        { "id": "NEW1_004", "count": 2 }, { "id": "LOOT_062", "count": 2 }, { "id": "LOOT_041", "count": 2 }, { "id": "CS2_142", "count": 2 },
+        { "id": "LOOT_347", "count": 2 }, { "id": "OG_082", "count": 2 }, { "id": "LOOT_382", "count": 2 }
+      ]
+    },
+    {
+      "id": "the-darkness", "hero": "LOOTA_BOSS_49h", "heroPower": "LOOTA_BOSS_49p", "rounds": [8],
+      "source": "https://hearthstone.wiki.gg/wiki/The_Darkness_(boss)",
+      "playerHand": ["LOOTA_BOSS_49t2", "LOOTA_BOSS_49t2", "LOOTA_BOSS_49t2"],
+      "deck": [
+        { "id": "LOEA_01H", "count": 4 }, { "id": "OG_101", "count": 2 }, { "id": "CFM_603", "count": 2 }, { "id": "EX1_622", "count": 2 },
+        { "id": "CS2_234", "count": 2 }, { "id": "AT_014", "count": 2 }, { "id": "EX1_091", "count": 2 }, { "id": "LOE_104", "count": 2 },
+        { "id": "LOOT_008", "count": 2 }, { "id": "CS1_113", "count": 2 }, { "id": "LOOT_214", "count": 2 }, { "id": "LOOT_210", "count": 2 },
+        { "id": "CS2_057", "count": 2 }, { "id": "EX1_312", "count": 2 }
+      ]
+    },
+    {
+      "id": "vustrasz-the-ancient", "hero": "LOOTA_BOSS_25h", "heroPower": "LOOTA_BOSS_25p", "rounds": [8],
+      "source": "https://hearthstone.wiki.gg/wiki/Vustrasz_the_Ancient",
+      "board": ["LOOT_357l", "LOOT_357l", "LOOT_357l", "LOOT_357l", "LOOT_357l"],
+      "deck": [
+        { "id": "BRMA12_8t", "count": 2 }, { "id": "LOEA_01H", "count": 2 }, { "id": "BRM_004", "count": 2 }, { "id": "ICC_802", "count": 2 },
+        { "id": "CS1_112", "count": 2 }, { "id": "LOOT_278", "count": 2 }, { "id": "GVG_010", "count": 2 }, { "id": "CFM_605", "count": 2 },
+        { "id": "OG_094", "count": 2 }, { "id": "GVG_008", "count": 2 }, { "id": "LOOT_144", "count": 2 }, { "id": "EX1_284", "count": 2 },
+        { "id": "BRM_034", "count": 2 }, { "id": "ICC_029", "count": 2 }, { "id": "CFM_806", "count": 1 }, { "id": "EX1_572", "count": 1 }
+      ]
+    },
+    {
+      "id": "xol-the-unscathed", "hero": "LOOTA_BOSS_26h", "heroPower": "LOOTA_BOSS_26p8", "rounds": [8],
+      "source": "https://hearthstone.wiki.gg/wiki/Xol_the_Unscathed",
+      "deck": [
+        { "id": "EX1_319", "count": 2 }, { "id": "UNG_829", "count": 1 }, { "id": "KAR_089", "count": 2 }, { "id": "EX1_316", "count": 2 },
+        { "id": "EX1_308", "count": 2 }, { "id": "UNG_836", "count": 1 }, { "id": "UNG_831", "count": 2 }, { "id": "OG_109", "count": 2 },
+        { "id": "ICC_218", "count": 4 }, { "id": "KAR_205", "count": 2 }, { "id": "AT_025", "count": 2 }, { "id": "UNG_833", "count": 2 },
+        { "id": "ICC_841", "count": 1 }, { "id": "LOOT_417", "count": 1 }, { "id": "ICC_075", "count": 1 }, { "id": "EX1_310", "count": 2 },
+        { "id": "NEW1_030", "count": 1 }
+      ]
+    }
+  ],
+  "buckets": [
+    {
+      "id": "druid-balance", "class": "DRUID", "title": "LOOTA_Druid_09",
+      "source": "https://hearthstone.wiki.gg/wiki/Dungeon_Run#Card_Buckets",
+      "cards": [
+        "CS2_008", "EX1_012", "EX1_154", "FP1_019", "CS2_012", "EX1_284", "EX1_173", "EX1_563"
+      ]
+    },
+    {
+      "id": "druid-cult-of-cthun", "class": "DRUID", "title": "LOOTA_Druid_07",
+      "guaranteedCard": "OG_280", "chosenWeight": 5,
+      "source": "https://hearthstone.wiki.gg/wiki/Dungeon_Run#Card_Buckets",
+      "cards": [
+        "OG_281", "OG_162", "OG_286", "OG_283", "OG_188", "OG_321", "OG_293", "OG_131", "OG_255", "OG_280"
+      ]
+    },
+    {
+      "id": "druid-jade-fangs", "class": "DRUID", "title": "LOOTA_Druid_04",
+      "source": "https://hearthstone.wiki.gg/wiki/Dungeon_Run#Card_Buckets",
+      "cards": [
+        "CFM_602", "CFM_713", "CFM_715", "CFM_902", "CFM_343"
+      ]
+    },
+    {
+      "id": "druid-jungle-king", "class": "DRUID", "title": "LOOTA_Druid_02",
+      "source": "https://hearthstone.wiki.gg/wiki/Dungeon_Run#Card_Buckets",
+      "cards": [
+        "KAR_300", "AT_042", "OG_048", "LOE_050", "UNG_075", "ICC_854", "AT_039", "GVG_080", "EX1_028", "UNG_100", "CFM_816",
+        "KAR_065", "UNG_086", "AT_041"
+      ]
+    },
+    {
+      "id": "druid-jungle-quest", "class": "DRUID", "title": "LOOTA_Druid_06",
+      "source": "https://hearthstone.wiki.gg/wiki/Dungeon_Run#Card_Buckets",
+      "cards": [
+        "UNG_116", "UNG_078", "BRM_010", "UNG_109", "EX1_014", "LOOT_233", "UNG_101", "EX1_028", "KAR_065", "CFM_308", "UNG_852"
+      ]
+    },
+    {
+      "id": "druid-mana-growth", "class": "DRUID", "title": "LOOTA_Druid_01",
+      "source": "https://hearthstone.wiki.gg/wiki/Dungeon_Run#Card_Buckets",
+      "cards": [
+        "EX1_169", "AT_038", "LOOT_351", "GVG_032", "CFM_616", "CS2_013", "AT_043", "OG_202", "LOOT_392", "EX1_164"
+      ]
+    },
+    {
+      "id": "druid-natural-defense", "class": "DRUID", "title": "LOOTA_Druid_03",
+      "source": "https://hearthstone.wiki.gg/wiki/Dungeon_Run#Card_Buckets",
+      "cards": [
+        "LOOT_047", "CS2_005", "UNG_108", "LOOT_051", "LOOT_413", "OG_047", "ICC_079", "LOOT_054", "LOOT_048", "LOOT_309",
+        "ICC_085"
+      ]
+    },
+    {
+      "id": "druid-restoration", "class": "DRUID", "title": "LOOTA_Druid_10",
+      "source": "https://hearthstone.wiki.gg/wiki/Dungeon_Run#Card_Buckets",
+      "cards": [
+        "CFM_120", "EX1_161", "CS2_117", "CS2_007", "AT_044", "AT_111", "GVG_069", "KAR_075", "GVG_031", "GVG_033"
+      ]
+    },
+    {
+      "id": "druid-stampede", "class": "DRUID", "title": "LOOTA_Druid_05",
+      "source": "https://hearthstone.wiki.gg/wiki/Dungeon_Run#Card_Buckets",
+      "cards": [
+        "UNG_809", "AT_037", "CFM_614", "ICC_051", "FP1_002", "EX1_160", "ICC_808", "CS2_011", "UNG_075", "EX1_158", "ICC_047",
+        "EX1_571", "LOOT_329", "UNG_111"
+      ]
+    },
+    {
+      "id": "druid-stomp", "class": "DRUID", "title": "LOOTA_Druid_12",
+      "source": "https://hearthstone.wiki.gg/wiki/Dungeon_Run#Card_Buckets",
+      "cards": [
+        "CFM_811", "UNG_086", "UNG_848", "EX1_298", "GVG_114", "ICC_314", "OG_340", "EX1_572", "AT_045", "NEW1_030", "CFM_308",
+        "UNG_852", "OG_042"
+      ]
+    },
+    {
+      "id": "druid-taunt", "class": "DRUID", "title": "LOOTA_Druid_11",
+      "source": "https://hearthstone.wiki.gg/wiki/Dungeon_Run#Card_Buckets",
+      "cards": [
+        "ICC_051", "ICC_808", "UNG_072", "ICC_807", "EX1_165", "LOOT_383", "ICC_054", "ICC_832", "KAR_061", "LOOT_314", "CS2_232",
+        "UNG_848", "ICC_835"
+      ]
+    },
+    {
+      "id": "druid-wise-decisions", "class": "DRUID", "title": "LOOTA_Druid_08",
+      "source": "https://hearthstone.wiki.gg/wiki/Dungeon_Run#Card_Buckets",
+      "cards": [
+        "AT_037", "LOE_115", "GVG_030", "EX1_154", "LOOT_054", "OG_044", "EX1_166", "ICC_047", "GVG_041", "EX1_164", "EX1_178",
+        "OG_195", "EX1_573"
+      ]
+    },
+    {
+      "id": "hunter-beast-training", "class": "HUNTER", "title": "LOOTA_Hunter_06",
+      "source": "https://hearthstone.wiki.gg/wiki/Dungeon_Run#Card_Buckets",
+      "cards": [
+        "UNG_916", "DS1_175", "UNG_915", "UNG_917", "EX1_539", "CFM_316", "DS1_070", "AT_010", "DS1_178"
+      ]
+    },
+    {
+      "id": "hunter-big-beasts", "class": "HUNTER", "title": "LOOTA_Hunter_02",
+      "source": "https://hearthstone.wiki.gg/wiki/Dungeon_Run#Card_Buckets",
+      "cards": [
+        "UNG_087", "ICC_905", "UNG_801", "NEW1_041", "EX1_028", "DS1_178", "ICC_828", "EX1_534", "UNG_099", "OG_308", "LOOT_511"
+      ]
+    },
+    {
+      "id": "hunter-deathrattle", "class": "HUNTER", "title": "LOOTA_Hunter_09",
+      "source": "https://hearthstone.wiki.gg/wiki/Dungeon_Run#Card_Buckets",
+      "cards": [
+        "ICC_052", "GVG_026", "KAR_005", "OG_292", "UNG_800", "ICC_854", "ICC_021", "LOOT_161", "ICC_243", "OG_309", "EX1_534",
+        "LOOT_520", "EX1_016", "ICC_825", "LOOT_511", "OG_133"
+      ]
+    },
+    {
+      "id": "hunter-defense", "class": "HUNTER", "title": "LOOTA_Hunter_11",
+      "source": "https://hearthstone.wiki.gg/wiki/Dungeon_Run#Card_Buckets",
+      "cards": [
+        "AT_060", "NEW1_021", "EX1_610", "EX1_611", "FP1_009", "EX1_538", "EX1_093", "GVG_069", "FP1_012", "LOOT_522"
+      ]
+    },
+    {
+      "id": "hunter-legendary", "class": "HUNTER", "title": "LOOTA_Hunter_10",
+      "source": "https://hearthstone.wiki.gg/wiki/Dungeon_Run#Card_Buckets",
+      "cards": [
+        "KAR_114", "EX1_116", "FP1_010", "GVG_110", "UNG_919", "FP1_013", "GVG_114", "ICC_314", "EX1_543", "OG_042"
+      ]
+    },
+    {
+      "id": "hunter-secrets", "class": "HUNTER", "title": "LOOTA_Hunter_05",
+      "source": "https://hearthstone.wiki.gg/wiki/Dungeon_Run#Card_Buckets",
+      "cards": [
+        "LOOT_222", "EX1_080", "AT_060", "KAR_004", "EX1_610", "EX1_611", "FP1_004", "EX1_533", "EX1_554", "EX1_609", "ICC_200",
+        "LOOT_079", "KAR_006", "EX1_536", "ICC_204", "LOOT_080"
+      ]
+    },
+    {
+      "id": "hunter-shots", "class": "HUNTER", "title": "LOOTA_Hunter_03",
+      "source": "https://hearthstone.wiki.gg/wiki/Dungeon_Run#Card_Buckets",
+      "cards": [
+        "DS1_185", "UNG_910", "CS2_084", "BRM_013", "EX1_609", "ICC_049", "EX1_617", "AT_056", "LOOT_077", "DS1_183", "GVG_073",
+        "EX1_537"
+      ]
+    },
+    {
+      "id": "hunter-smugglers", "class": "HUNTER", "title": "LOOTA_Hunter_12",
+      "source": "https://hearthstone.wiki.gg/wiki/Dungeon_Run#Card_Buckets",
+      "cards": [
+        "CFM_334", "CFM_026", "CFM_338", "CFM_336", "CFM_335", "CFM_668", "BRM_028", "CFM_685"
+      ]
+    },
+    {
+      "id": "hunter-summoner", "class": "HUNTER", "title": "LOOTA_Hunter_04",
+      "source": "https://hearthstone.wiki.gg/wiki/Dungeon_Run#Card_Buckets",
+      "cards": [
+        "CFM_315", "FP1_002", "EX1_531", "NEW1_031", "UNG_076", "OG_045", "EX1_538", "EX1_595", "OG_249", "AT_062", "LOOT_149",
+        "LOOT_511", "OG_211"
+      ]
+    },
+    {
+      "id": "hunter-tracker", "class": "HUNTER", "title": "LOOTA_Hunter_08",
+      "source": "https://hearthstone.wiki.gg/wiki/Dungeon_Run#Card_Buckets",
+      "cards": [
+        "DS1_184", "LOE_105", "EX1_544", "LOE_029", "AT_058", "AT_061", "EX1_096", "AT_063t", "ICC_415", "ICC_828"
+      ]
+    },
+    {
+      "id": "hunter-weapons", "class": "HUNTER", "title": "LOOTA_Hunter_07",
+      "source": "https://hearthstone.wiki.gg/wiki/Dungeon_Run#Card_Buckets",
+      "cards": [
+        "LOOT_222", "CFM_325", "NEW1_018", "GVG_043", "EX1_536", "LOOT_389", "LOOT_118", "GVG_119", "CFM_337", "ICC_096",
+        "DS1_188"
+      ]
+    },
+    {
+      "id": "hunter-wee-beasts", "class": "HUNTER", "title": "LOOTA_Hunter_01",
+      "source": "https://hearthstone.wiki.gg/wiki/Dungeon_Run#Card_Buckets",
+      "cards": [
+        "CFM_315", "OG_179", "DS1_175", "UNG_915", "EX1_162", "FP1_002", "LOE_046", "KAR_005", "UNG_808", "ICC_419", "LOOT_078",
+        "CFM_316", "UNG_075"
+      ]
+    },
+    {
+      "id": "mage-arcane", "class": "MAGE", "title": "LOOTA_Mage_28",
+      "source": "https://hearthstone.wiki.gg/wiki/Dungeon_Run#Card_Buckets",
+      "cards": [
+        "LOOT_231", "EX1_277", "CS2_027", "CS2_023", "AT_005", "CFM_620", "CS2_022", "LOOT_108", "AT_009"
+      ]
+    },
+    {
+      "id": "mage-big-spells", "class": "MAGE", "title": "LOOTA_Mage_27",
+      "source": "https://hearthstone.wiki.gg/wiki/Dungeon_Run#Card_Buckets",
+      "cards": [
+        "LOOT_170", "LOOT_130", "LOOT_106", "LOOT_172", "CS2_028", "UNG_955", "LOOT_539", "CS2_032", "LOOT_414", "LOOT_535",
+        "EX1_279"
+      ]
+    },
+    {
+      "id": "mage-chaos", "class": "MAGE", "title": "LOOTA_Mage_20",
+      "source": "https://hearthstone.wiki.gg/wiki/Dungeon_Run#Card_Buckets",
+      "cards": [
+        "LOOT_104", "KAR_009", "UNG_028", "UNG_941", "GVG_003", "CFM_649", "UNG_024", "AT_007", "LOOT_537", "OG_090", "LOE_003"
+      ]
+    },
+    {
+      "id": "mage-defense", "class": "MAGE", "title": "LOOTA_Mage_31",
+      "source": "https://hearthstone.wiki.gg/wiki/Dungeon_Run#Card_Buckets",
+      "cards": [
+        "CS2_027", "NEW1_021", "CS2_026", "EX1_295", "LOE_119", "GVG_069", "FP1_012", "CS2_028", "ICC_314"
+      ]
+    },
+    {
+      "id": "mage-elementals", "class": "MAGE", "title": "LOOTA_Mage_21",
+      "source": "https://hearthstone.wiki.gg/wiki/Dungeon_Run#Card_Buckets",
+      "cards": [
+        "UNG_809", "LOOT_103", "UNG_027", "UNG_846", "UNG_818", "UNG_021", "UNG_070", "CS2_033", "UNG_816", "EX1_249", "UNG_847",
+        "EX1_298", "ICC_833", "UNG_907"
+      ]
+    },
+    {
+      "id": "mage-frost", "class": "MAGE", "title": "LOOTA_Mage_23",
+      "source": "https://hearthstone.wiki.gg/wiki/Dungeon_Run#Card_Buckets",
+      "cards": [
+        "ICC_836", "UNG_205", "CS2_024", "OG_081", "GVG_002", "ICC_252", "CS2_026", "EX1_275", "CS2_033", "CS2_028"
+      ]
+    },
+    {
+      "id": "mage-fire", "class": "MAGE", "title": "LOOTA_Mage_24",
+      "source": "https://hearthstone.wiki.gg/wiki/Dungeon_Run#Card_Buckets",
+      "cards": [
+        "LOE_002", "CFM_065", "CS2_029", "LOOT_172", "UNG_955", "KAR_076", "CS2_032", "EX1_298", "EX1_279"
+      ]
+    },
+    {
+      "id": "mage-giant-army", "class": "MAGE", "title": "LOOTA_Mage_30",
+      "source": "https://hearthstone.wiki.gg/wiki/Dungeon_Run#Card_Buckets",
+      "cards": [
+        "FP1_018", "EX1_295", "ICC_823", "GVG_005", "UNG_948", "LOOT_161", "BRM_028", "KAR_711", "EX1_620"
+      ]
+    },
+    {
+      "id": "mage-heroic-power", "class": "MAGE", "title": "LOOTA_Mage_25",
+      "source": "https://hearthstone.wiki.gg/wiki/Dungeon_Run#Card_Buckets",
+      "cards": [
+        "AT_003", "CFM_807", "AT_006", "AT_119", "AT_090", "AT_127", "AT_008", "AT_099", "ICC_833"
+      ]
+    },
+    {
+      "id": "mage-lost-secrets", "class": "MAGE", "title": "LOOTA_Mage_29",
+      "source": "https://hearthstone.wiki.gg/wiki/Dungeon_Run#Card_Buckets",
+      "cards": [
+        "UNG_020", "FP1_004", "KAR_092", "EX1_287", "FP1_018", "ICC_082", "EX1_295", "EX1_294", "EX1_274", "CFM_760"
+      ]
+    },
+    {
+      "id": "mage-magical-friends", "class": "MAGE", "title": "LOOTA_Mage_22",
+      "source": "https://hearthstone.wiki.gg/wiki/Dungeon_Run#Card_Buckets",
+      "cards": [
+        "AT_004", "EX1_012", "OG_303", "NEW1_012", "EX1_608", "BRM_002", "NEW1_026", "EX1_284", "EX1_095", "EX1_559", "EX1_563"
+      ]
+    },
+    {
+      "id": "mage-unique", "class": "MAGE", "title": "LOOTA_Mage_32", "pool": "class",
+      "source": "https://hearthstone.wiki.gg/wiki/Dungeon_Run#Card_Buckets",
+      "cards": [
+        "ULD_003", "CFM_621", "LOE_011", "CFM_687"
+      ]
+    },
+    {
+      "id": "paladin-divine-shield", "class": "PALADIN", "title": "LOOTA_Paladin_05",
+      "source": "https://hearthstone.wiki.gg/wiki/Dungeon_Run#Card_Buckets",
+      "cards": [
+        "ICC_038", "GVG_058", "ICC_913", "AT_087", "EX1_590", "ICC_801", "EX1_020", "AT_095", "OG_310", "CFM_815", "ICC_071",
+        "ICC_858", "EX1_067", "EX1_032", "EX1_383"
+      ]
+    },
+    {
+      "id": "paladin-dragonmaster", "class": "PALADIN", "title": "LOOTA_Paladin_12",
+      "source": "https://hearthstone.wiki.gg/wiki/Dungeon_Run#Card_Buckets",
+      "cards": [
+        "KAR_062", "BRM_033", "BRM_020", "BRM_026", "EX1_043", "EX1_284", "BRM_034", "BRM_018", "OG_271", "BRM_025", "CFM_806",
+        "BRM_031", "UNG_848", "LOOT_540", "EX1_563", "EX1_562", "LOOT_137", "EX1_572", "NEW1_030", "OG_317"
+      ]
+    },
+    {
+      "id": "paladin-healing", "class": "PALADIN", "title": "LOOTA_Paladin_04",
+      "source": "https://hearthstone.wiki.gg/wiki/Dungeon_Run#Card_Buckets",
+      "cards": [
+        "CFM_120", "LOOT_091", "LOOT_398", "CFM_815", "ICC_820", "LOOT_291", "GVG_069", "ICC_245", "KAR_057", "OG_229", "ICC_829"
+      ]
+    },
+    {
+      "id": "paladin-helping-hand", "class": "PALADIN", "title": "LOOTA_Paladin_11",
+      "source": "https://hearthstone.wiki.gg/wiki/Dungeon_Run#Card_Buckets",
+      "cards": [
+        "CFM_650", "CFM_305", "CFM_753", "CFM_853", "GVG_063", "CFM_639", "BRM_028", "CFM_685"
+      ]
+    },
+    {
+      "id": "paladin-justice", "class": "PALADIN", "title": "LOOTA_Paladin_09",
+      "source": "https://hearthstone.wiki.gg/wiki/Dungeon_Run#Card_Buckets",
+      "cards": [
+        "EX1_360", "ICC_039", "EX1_382", "CS2_093", "EX1_619", "CS2_094", "LOE_017", "EX1_384", "AT_078", "UNG_015", "AT_081"
+      ]
+    },
+    {
+      "id": "paladin-legendary", "class": "PALADIN", "title": "LOOTA_Paladin_16",
+      "source": "https://hearthstone.wiki.gg/wiki/Dungeon_Run#Card_Buckets",
+      "cards": [
+        "CFM_807", "AT_127", "BRM_028", "EX1_002", "LOOT_500", "GVG_110", "KAR_061", "GVG_118", "LOOT_357", "EX1_298", "ICC_314"
+      ]
+    },
+    {
+      "id": "paladin-many-blessings", "class": "PALADIN", "title": "LOOTA_Paladin_22",
+      "source": "https://hearthstone.wiki.gg/wiki/Dungeon_Run#Card_Buckets",
+      "cards": [
+        "UNG_961", "CS2_087", "EX1_363", "OG_223", "UNG_954", "ICC_244", "LOOT_088", "UNG_953", "AT_074", "CS2_092", "KAR_077",
+        "UNG_843", "EX1_355", "UNG_952", "LOOT_216", "UNG_004"
+      ]
+    },
+    {
+      "id": "paladin-murlocs", "class": "PALADIN", "title": "LOOTA_Paladin_21",
+      "source": "https://hearthstone.wiki.gg/wiki/Dungeon_Run#Card_Buckets",
+      "cards": [
+        "EX1_508", "EX1_509", "OG_006", "CS2_173", "UNG_011", "EX1_506", "EX1_507", "UNG_937", "UNG_089", "AT_076", "EX1_062",
+        "CFM_344", "OG_161", "LOE_026"
+      ]
+    },
+    {
+      "id": "paladin-sacred-arms", "class": "PALADIN", "title": "LOOTA_Paladin_20",
+      "source": "https://hearthstone.wiki.gg/wiki/Dungeon_Run#Card_Buckets",
+      "cards": [
+        "GVG_059", "GVG_061", "OG_222", "EX1_366", "LOOT_286", "LOOT_118", "CS2_097", "ICC_096", "LOOT_500", "UNG_950"
+      ]
+    },
+    {
+      "id": "paladin-secrets", "class": "PALADIN", "title": "LOOTA_Paladin_01",
+      "source": "https://hearthstone.wiki.gg/wiki/Dungeon_Run#Card_Buckets",
+      "cards": [
+        "FP1_020", "AT_073", "CFM_800", "EX1_130", "EX1_136", "EX1_379", "EX1_080", "UNG_011", "FP1_004", "AT_079"
+      ]
+    },
+    {
+      "id": "paladin-silver-hand", "class": "PALADIN", "title": "LOOTA_Paladin_14",
+      "source": "https://hearthstone.wiki.gg/wiki/Dungeon_Run#Card_Buckets",
+      "cards": [
+        "UNG_960", "LOOT_363", "GVG_061", "AT_100", "AT_075", "UNG_962", "GVG_060", "OG_273", "LOOT_313", "LOOT_333", "UNG_950"
+      ]
+    },
+    {
+      "id": "paladin-taunt", "class": "PALADIN", "title": "LOOTA_Paladin_19",
+      "source": "https://hearthstone.wiki.gg/wiki/Dungeon_Run#Card_Buckets",
+      "cards": [
+        "GVG_085", "UNG_808", "CFM_815", "ICC_912", "OG_145", "FP1_012", "LOOT_383", "UNG_015", "EX1_032", "CFM_062", "KAR_061",
+        "ICC_314", "EX1_383"
+      ]
+    },
+    {
+      "id": "priest-bag-of-tricks", "class": "PRIEST", "title": "LOOTA_Priest_05",
+      "source": "https://hearthstone.wiki.gg/wiki/Dungeon_Run#Card_Buckets",
+      "cards": [
+        "CFM_661", "AT_015", "EX1_622", "CS2_234", "GVG_011", "ICC_802", "CFM_807", "LOE_079", "OG_100", "UNG_851", "LOE_111",
+        "CFM_657", "LOE_104", "GVG_008", "LOOT_008", "ICC_214"
+      ]
+    },
+    {
+      "id": "priest-cult-of-cthun", "class": "PRIEST", "title": "LOOTA_Priest_13",
+      "guaranteedCard": "OG_280", "chosenWeight": 5,
+      "source": "https://hearthstone.wiki.gg/wiki/Dungeon_Run#Card_Buckets",
+      "cards": [
+        "OG_281", "OG_162", "OG_286", "OG_283", "OG_334", "OG_321", "OG_096", "OG_131", "OG_255", "OG_280"
+      ]
+    },
+    {
+      "id": "priest-combo-caster", "class": "PRIEST", "title": "LOOTA_Priest_9",
+      "source": "https://hearthstone.wiki.gg/wiki/Dungeon_Run#Card_Buckets",
+      "cards": [
+        "CS2_004", "UNG_034", "UNG_029", "NEW1_020", "LOOT_209", "KAR_035", "NEW1_026", "UNG_963", "LOOT_414", "ICC_830"
+      ]
+    },
+    {
+      "id": "priest-discipline", "class": "PRIEST", "title": "LOOTA_Priest_08",
+      "source": "https://hearthstone.wiki.gg/wiki/Dungeon_Run#Card_Buckets",
+      "cards": [
+        "CS2_004", "CS1_129", "CS2_236", "AT_131", "AT_129", "LOOT_278", "GVG_010", "UNG_843", "LOE_053"
+      ]
+    },
+    {
+      "id": "priest-domination", "class": "PRIEST", "title": "LOOTA_Priest_03",
+      "source": "https://hearthstone.wiki.gg/wiki/Dungeon_Run#Card_Buckets",
+      "cards": [
+        "UNG_032", "CS2_003", "CFM_603", "LOOT_353", "EX1_339", "UNG_035", "EX1_334", "EX1_345", "OG_335", "ICC_207", "EX1_091",
+        "ICC_849", "LOE_104", "ICC_215", "LOOT_541", "CS1_113"
+      ]
+    },
+    {
+      "id": "priest-dragon-priest", "class": "PRIEST", "title": "LOOTA_Priest_07",
+      "source": "https://hearthstone.wiki.gg/wiki/Dungeon_Run#Card_Buckets",
+      "cards": [
+        "BRM_004", "KAR_062", "AT_116", "BRM_033", "LOOT_410", "LOOT_144", "EX1_043", "AT_017", "EX1_284", "BRM_034", "CFM_605",
+        "ICC_027", "KAR_033", "CFM_662", "LOOT_540", "EX1_563", "LOOT_137", "EX1_572", "OG_317"
+      ]
+    },
+    {
+      "id": "priest-elementals", "class": "PRIEST", "title": "LOOTA_Priest_12",
+      "source": "https://hearthstone.wiki.gg/wiki/Dungeon_Run#Card_Buckets",
+      "cards": [
+        "UNG_032", "UNG_809", "UNG_034", "UNG_928", "EX1_335", "UNG_070", "UNG_963", "UNG_816", "UNG_847", "EX1_298", "UNG_907"
+      ]
+    },
+    {
+      "id": "priest-holy", "class": "PRIEST", "title": "LOOTA_Priest_01",
+      "source": "https://hearthstone.wiki.gg/wiki/Dungeon_Run#Card_Buckets",
+      "cards": [
+        "EX1_621", "AT_055", "GVG_012", "EX1_001", "CS2_235", "AT_011", "CS1_112", "KAR_035", "OG_234", "EX1_624", "GVG_008",
+        "EX1_350"
+      ]
+    },
+    {
+      "id": "priest-last-rites", "class": "PRIEST", "title": "LOOTA_Priest_02",
+      "source": "https://hearthstone.wiki.gg/wiki/Dungeon_Run#Card_Buckets",
+      "cards": [
+        "UNG_940", "UNG_032", "FP1_002", "LOE_006", "FP1_023", "FP1_009", "ICC_702", "LOOT_187", "FP1_031", "GVG_096", "OG_335",
+        "UNG_900", "UNG_037", "KAR_114", "LOOT_161", "OG_147", "FP1_012", "ICC_098", "EX1_110", "ICC_214", "OG_133"
+      ]
+    },
+    {
+      "id": "priest-resurrection", "class": "PRIEST", "title": "LOOTA_Priest_04",
+      "source": "https://hearthstone.wiki.gg/wiki/Dungeon_Run#Card_Buckets",
+      "cards": [
+        "BRM_017", "CS2_181", "LOOT_187", "ICC_213", "UNG_037", "KAR_204", "EX1_016", "LOOT_507", "FP1_013", "ICC_214"
+      ]
+    },
+    {
+      "id": "priest-shadow", "class": "PRIEST", "title": "LOOTA_Priest_06",
+      "source": "https://hearthstone.wiki.gg/wiki/Dungeon_Run#Card_Buckets",
+      "cards": [
+        "FP1_001", "ICC_210", "ICC_802", "ICC_212", "EX1_007", "UNG_022", "AT_014", "EX1_625", "LOOT_529", "EX1_591", "LOOT_526",
+        "GVG_014", "ICC_235", "ICC_830"
+      ]
+    },
+    {
+      "id": "priest-unique", "class": "PRIEST", "title": "LOOTA_Priest_10", "pool": "class",
+      "source": "https://hearthstone.wiki.gg/wiki/Dungeon_Run#Card_Buckets",
+      "cards": [
+        "ULD_003", "CFM_621", "CFM_020", "LOE_011"
+      ]
+    },
+    {
+      "id": "rogue-adrenaline-rush", "class": "ROGUE", "title": "LOOTA_Rogue_01",
+      "source": "https://hearthstone.wiki.gg/wiki/Dungeon_Run#Card_Buckets",
+      "cards": [
+        "CFM_630", "EX1_145", "UNG_057", "EX1_613", "UNG_060", "EX1_044", "UNG_065", "NEW1_026", "OG_080", "EX1_095", "ICC_910",
+        "EX1_614", "CS2_077"
+      ]
+    },
+    {
+      "id": "rogue-assassin", "class": "ROGUE", "title": "LOOTA_Rogue_10",
+      "source": "https://hearthstone.wiki.gg/wiki/Dungeon_Run#Card_Buckets",
+      "cards": [
+        "CS2_072", "CS2_073", "EX1_124", "EX1_522", "EX1_278", "EX1_129", "ICC_809", "OG_176", "EX1_134", "CS2_076", "BRM_008",
+        "UNG_064"
+      ]
+    },
+    {
+      "id": "rogue-bag-of-tricks", "class": "ROGUE", "title": "LOOTA_Rogue_13",
+      "source": "https://hearthstone.wiki.gg/wiki/Dungeon_Run#Card_Buckets",
+      "cards": [
+        "EX1_145", "EX1_144", "EX1_126", "LOOT_204", "LOOT_214", "BRM_007", "LOOT_210", "AT_035", "UNG_060", "LOOT_026", "OG_291",
+        "OG_073", "ICC_827"
+      ]
+    },
+    {
+      "id": "rogue-blademaster", "class": "ROGUE", "title": "LOOTA_Rogue_03",
+      "source": "https://hearthstone.wiki.gg/wiki/Dungeon_Run#Card_Buckets",
+      "cards": [
+        "CS2_074", "ICC_233", "LOOT_542", "ICC_221", "LOOT_033", "GVG_023", "UNG_823", "LOOT_389", "ICC_850", "CS2_233", "ICC_097",
+        "ICC_240", "GVG_022", "ICC_096"
+      ]
+    },
+    {
+      "id": "rogue-cult-of-cthun", "class": "ROGUE", "title": "LOOTA_Rogue_15",
+      "guaranteedCard": "OG_280", "chosenWeight": 5,
+      "source": "https://hearthstone.wiki.gg/wiki/Dungeon_Run#Card_Buckets",
+      "cards": [
+        "OG_281", "OG_284", "OG_162", "OG_286", "OG_283", "OG_321", "OG_131", "OG_255", "OG_282", "OG_280"
+      ]
+    },
+    {
+      "id": "rogue-death-dealer", "class": "ROGUE", "title": "LOOTA_Rogue_04",
+      "source": "https://hearthstone.wiki.gg/wiki/Dungeon_Run#Card_Buckets",
+      "cards": [
+        "OG_072", "EX1_012", "ICC_201", "OG_330", "ICC_702", "LOE_019", "ICC_854", "FP1_031", "OG_249", "GVG_096", "UNG_900",
+        "OG_272", "OG_080", "LOOT_161", "LOOT_503", "FP1_012", "EX1_016", "OG_133"
+      ]
+    },
+    {
+      "id": "rogue-evasive", "class": "ROGUE", "title": "LOOTA_Rogue_02",
+      "source": "https://hearthstone.wiki.gg/wiki/Dungeon_Run#Card_Buckets",
+      "cards": [
+        "EX1_145", "EX1_144", "UNG_809", "UNG_067", "LOOT_204", "CFM_693", "EX1_015", "EX1_049", "LOOT_165", "NEW1_004"
+      ]
+    },
+    {
+      "id": "rogue-exhaustion", "class": "ROGUE", "title": "LOOTA_Rogue_16",
+      "source": "https://hearthstone.wiki.gg/wiki/Dungeon_Run#Card_Buckets",
+      "cards": [
+        "EX1_144", "BRM_007", "EX1_581", "LOE_077", "EX1_050", "FP1_009", "EX1_014", "KAR_712", "NEW1_004"
+      ]
+    },
+    {
+      "id": "rogue-greed", "class": "ROGUE", "title": "LOOTA_Rogue_07",
+      "source": "https://hearthstone.wiki.gg/wiki/Dungeon_Run#Card_Buckets",
+      "cards": [
+        "CFM_630", "EX1_012", "AT_031", "EX1_096", "EX1_050", "LOOT_211", "CFM_808", "LOE_012", "EX1_284", "CFM_669", "LOOT_357"
+      ]
+    },
+    {
+      "id": "rogue-jade-lotus", "class": "ROGUE", "title": "LOOTA_Rogue_05",
+      "source": "https://hearthstone.wiki.gg/wiki/Dungeon_Run#Card_Buckets",
+      "cards": [
+        "CFM_690", "CFM_691", "CFM_715", "CFM_902"
+      ]
+    },
+    {
+      "id": "rogue-outlaws", "class": "ROGUE", "title": "LOOTA_Rogue_11",
+      "source": "https://hearthstone.wiki.gg/wiki/Dungeon_Run#Card_Buckets",
+      "cards": [
+        "AT_029", "CFM_637", "CFM_325", "CS2_146", "NEW1_018", "GVG_025", "GVG_075", "AT_032", "NEW1_027", "NEW1_022", "CFM_651",
+        "ICC_018", "OG_267", "NEW1_024", "CFM_342"
+      ]
+    },
+    {
+      "id": "rogue-thief", "class": "ROGUE", "title": "LOOTA_Rogue_09",
+      "source": "https://hearthstone.wiki.gg/wiki/Dungeon_Run#Card_Buckets",
+      "cards": [
+        "UNG_856", "KAR_069", "EX1_100", "OG_330", "AT_033", "CFM_781", "ICC_811", "UNG_061", "KAR_070", "GVG_028"
+      ]
+    },
+    {
+      "id": "shaman-battlecrier", "class": "SHAMAN", "title": "LOOTA_Shaman_05",
+      "source": "https://hearthstone.wiki.gg/wiki/Dungeon_Run#Card_Buckets",
+      "cards": [
+        "UNG_202", "LOOT_517", "LOE_077", "UNG_072", "BRM_012", "ICC_466", "EX1_284", "CFM_668", "FP1_030", "CFM_852", "CS2_042",
+        "EX1_112", "LOOT_358", "AT_054", "ICC_705", "LOOT_357"
+      ]
+    },
+    {
+      "id": "shaman-destruction", "class": "SHAMAN", "title": "LOOTA_Shaman_01",
+      "source": "https://hearthstone.wiki.gg/wiki/Dungeon_Run#Card_Buckets",
+      "cards": [
+        "EX1_238", "GVG_038", "LOOT_060", "BRM_011", "KAR_073", "OG_206", "AT_051", "EX1_241", "EX1_259", "UNG_025"
+      ]
+    },
+    {
+      "id": "shaman-elementals", "class": "SHAMAN", "title": "LOOTA_Shaman_06",
+      "source": "https://hearthstone.wiki.gg/wiki/Dungeon_Run#Card_Buckets",
+      "cards": [
+        "UNG_809", "UNG_202", "LOOT_517", "UNG_845", "UNG_928", "UNG_070", "UNG_816", "UNG_847", "UNG_208", "NEW1_010", "UNG_211",
+        "EX1_298", "UNG_907"
+      ]
+    },
+    {
+      "id": "shaman-farseer", "class": "SHAMAN", "title": "LOOTA_Shaman_12",
+      "source": "https://hearthstone.wiki.gg/wiki/Dungeon_Run#Card_Buckets",
+      "cards": [
+        "AT_053", "CS2_038", "FP1_025", "CS2_053", "UNG_956", "GVG_029", "LOOT_161", "ICC_257", "CFM_324", "EX1_110", "EX1_016",
+        "FP1_013", "LOOT_506"
+      ]
+    },
+    {
+      "id": "shaman-frost", "class": "SHAMAN", "title": "LOOTA_Shaman_02",
+      "source": "https://hearthstone.wiki.gg/wiki/Dungeon_Run#Card_Buckets",
+      "cards": [
+        "UNG_205", "ICC_058", "ICC_056", "ICC_855", "ICC_236", "ICC_078", "ICC_088", "UNG_079", "ICC_289"
+      ]
+    },
+    {
+      "id": "shaman-jade-lotus", "class": "SHAMAN", "title": "LOOTA_Shaman_11",
+      "source": "https://hearthstone.wiki.gg/wiki/Dungeon_Run#Card_Buckets",
+      "cards": [
+        "CFM_717", "CFM_707", "CFM_715", "CFM_902", "CFM_312"
+      ]
+    },
+    {
+      "id": "shaman-mechanized", "class": "SHAMAN", "title": "LOOTA_Shaman_13",
+      "source": "https://hearthstone.wiki.gg/wiki/Dungeon_Run#Card_Buckets",
+      "cards": [
+        "GVG_085", "GVG_006", "GVG_103", "GVG_037", "EX1_556", "GVG_036", "GVG_107", "LOE_039", "GVG_096", "OG_145", "GVG_105",
+        "GVG_114"
+      ]
+    },
+    {
+      "id": "shaman-murlocs", "class": "SHAMAN", "title": "LOOTA_Shaman_07",
+      "source": "https://hearthstone.wiki.gg/wiki/Dungeon_Run#Card_Buckets",
+      "cards": [
+        "ICC_220", "EX1_509", "UNG_942", "CS2_173", "ICC_089", "EX1_506", "UNG_073", "EX1_050", "EX1_103", "EX1_507", "UNG_937",
+        "CFM_310", "UNG_089", "EX1_062", "GVG_040", "CFM_344", "LOE_113"
+      ]
+    },
+    {
+      "id": "shaman-mutations", "class": "SHAMAN", "title": "LOOTA_Shaman_04",
+      "source": "https://hearthstone.wiki.gg/wiki/Dungeon_Run#Card_Buckets",
+      "cards": [
+        "OG_027", "LOOT_504", "CFM_696", "EX1_083", "OG_174", "EX1_246", "CFM_697", "OG_328", "LOOT_150", "ICC_481"
+      ]
+    },
+    {
+      "id": "shaman-overload", "class": "SHAMAN", "title": "LOOTA_Shaman_08",
+      "source": "https://hearthstone.wiki.gg/wiki/Dungeon_Run#Card_Buckets",
+      "cards": [
+        "CFM_313", "LOE_018", "AT_053", "OG_026", "BRM_011", "AT_052", "ICC_081", "EX1_248", "EX1_258", "OG_024", "EX1_567",
+        "EX1_250", "LOOT_064", "ICC_090"
+      ]
+    },
+    {
+      "id": "shaman-restoration", "class": "SHAMAN", "title": "LOOTA_Shaman_03",
+      "source": "https://hearthstone.wiki.gg/wiki/Dungeon_Run#Card_Buckets",
+      "cards": [
+        "CS2_041", "CFM_120", "GVG_039", "LOOT_373", "AT_048", "UNG_938", "CFM_061", "UNG_817", "GVG_069", "OG_209"
+      ]
+    },
+    {
+      "id": "shaman-totems", "class": "SHAMAN", "title": "LOOTA_Shaman_09",
+      "source": "https://hearthstone.wiki.gg/wiki/Dungeon_Run#Card_Buckets",
+      "cards": [
+        "OG_023", "LOOT_062", "AT_052", "EX1_565", "EX1_575", "LOOT_344", "AT_046", "KAR_021", "AT_049", "LOOT_518", "OG_028"
+      ]
+    },
+    {
+      "id": "warlock-blood", "class": "WARLOCK", "title": "LOOTA_Warlock_10",
+      "source": "https://hearthstone.wiki.gg/wiki/Dungeon_Run#Card_Buckets",
+      "cards": [
+        "EX1_319", "UNG_832", "LOOT_013", "UNG_835", "CS2_062", "LOOT_043", "GVG_100", "CFM_094", "OG_121", "EX1_620"
+      ]
+    },
+    {
+      "id": "warlock-cult-of-cthun", "class": "WARLOCK", "title": "LOOTA_Warlock_02",
+      "guaranteedCard": "OG_280", "chosenWeight": 5,
+      "source": "https://hearthstone.wiki.gg/wiki/Dungeon_Run#Card_Buckets",
+      "cards": [
+        "OG_281", "OG_284", "OG_162", "OG_286", "OG_283", "OG_321", "OG_302", "OG_131", "OG_255", "OG_280"
+      ]
+    },
+    {
+      "id": "warlock-destruction", "class": "WARLOCK", "title": "LOOTA_Warlock_08",
+      "source": "https://hearthstone.wiki.gg/wiki/Dungeon_Run#Card_Buckets",
+      "cards": [
+        "GVG_015", "ICC_041", "NEW1_021", "CS2_057", "CFM_608", "LOOT_417", "CFM_094", "EX1_312", "NEW1_030", "OG_239"
+      ]
+    },
+    {
+      "id": "warlock-dire-demons", "class": "WARLOCK", "title": "LOOTA_Warlock_11",
+      "source": "https://hearthstone.wiki.gg/wiki/Dungeon_Run#Card_Buckets",
+      "cards": [
+        "FP1_022", "EX1_310", "LOOT_420", "CS2_064", "CFM_663", "LOOT_306", "CFM_751", "EX1_323", "GVG_021", "LOOT_368", "ICC_831"
+      ]
+    },
+    {
+      "id": "warlock-discard", "class": "WARLOCK", "title": "LOOTA_Warlock_04",
+      "source": "https://hearthstone.wiki.gg/wiki/Dungeon_Run#Card_Buckets",
+      "cards": [
+        "UNG_829", "KAR_089", "EX1_308", "UNG_836", "OG_109", "AT_021", "KAR_205", "LOOT_417", "UNG_833", "ICC_841", "EX1_310",
+        "UNG_830"
+      ]
+    },
+    {
+      "id": "warlock-little-legion", "class": "WARLOCK", "title": "LOOTA_Warlock_01",
+      "source": "https://hearthstone.wiki.gg/wiki/Dungeon_Run#Card_Buckets",
+      "cards": [
+        "EX1_319", "CS2_065", "GVG_018", "LOOT_013", "CFM_611", "BRM_005", "BRM_006", "CFM_610", "AT_019", "GVG_045", "GVG_019"
+      ]
+    },
+    {
+      "id": "warlock-huge-hand", "class": "WARLOCK", "title": "LOOTA_Warlock_12",
+      "source": "https://hearthstone.wiki.gg/wiki/Dungeon_Run#Card_Buckets",
+      "cards": [
+        "EX1_058", "EX1_093", "EX1_043", "AT_127", "BRM_028", "AT_027", "BRM_031", "EX1_323", "EX1_105", "EX1_620"
+      ]
+    },
+    {
+      "id": "warlock-lifesteal", "class": "WARLOCK", "title": "LOOTA_Warlock_05",
+      "source": "https://hearthstone.wiki.gg/wiki/Dungeon_Run#Card_Buckets",
+      "cards": [
+        "ICC_220", "ICC_055", "GVG_018", "CS2_061", "ICC_810", "LOOT_043", "ICC_905", "EX1_309", "ICC_831"
+      ]
+    },
+    {
+      "id": "warlock-sacrifice", "class": "WARLOCK", "title": "LOOTA_Warlock_09",
+      "source": "https://hearthstone.wiki.gg/wiki/Dungeon_Run#Card_Buckets",
+      "cards": [
+        "LOOT_017", "EX1_316", "ICC_903", "UNG_831", "NEW1_021", "FP1_007", "UNG_083", "ICC_469", "EX1_304", "UNG_047", "EX1_303",
+        "LOOT_161", "AT_025", "EX1_016", "OG_239"
+      ]
+    },
+    {
+      "id": "warlock-swarm", "class": "WARLOCK", "title": "LOOTA_Warlock_07",
+      "source": "https://hearthstone.wiki.gg/wiki/Dungeon_Run#Card_Buckets",
+      "cards": [
+        "LOOT_014", "OG_241", "EX1_162", "FP1_002", "NEW1_019", "OG_113", "UNG_076", "BRM_006", "EX1_597", "GVG_045", "LOOT_375",
+        "EX1_586"
+      ]
+    },
+    {
+      "id": "warlock-taunt", "class": "WARLOCK", "title": "LOOTA_Warlock_06",
+      "source": "https://hearthstone.wiki.gg/wiki/Dungeon_Run#Card_Buckets",
+      "cards": [
+        "CS2_065", "CFM_790", "EX1_058", "LOOT_013", "UNG_072", "UNG_928", "ICC_466", "LOOT_131", "FP1_012", "UNG_049", "LOOT_383",
+        "ICC_314", "LOOT_368"
+      ]
+    },
+    {
+      "id": "warlock-unique", "class": "WARLOCK", "title": "LOOTA_Warlock_03", "pool": "class",
+      "source": "https://hearthstone.wiki.gg/wiki/Dungeon_Run#Card_Buckets",
+      "cards": [
+        "ULD_003", "CFM_621", "LOE_011", "CFM_750"
+      ]
+    },
+    {
+      "id": "warrior-armor", "class": "WARRIOR", "title": "LOOTA_Warrior_05",
+      "source": "https://hearthstone.wiki.gg/wiki/Dungeon_Run#Card_Buckets",
+      "cards": [
+        "EX1_410", "EX1_402", "LOOT_044", "ICC_837", "LOOT_367", "AT_064", "ICC_062", "LOOT_364", "EX1_606", "CFM_756", "KAR_091",
+        "LOOT_365", "GVG_053", "LOOT_285", "LOOT_519"
+      ]
+    },
+    {
+      "id": "warrior-berserker", "class": "WARRIOR", "title": "LOOTA_Warrior_01",
+      "source": "https://hearthstone.wiki.gg/wiki/Dungeon_Run#Card_Buckets",
+      "cards": [
+        "EX1_607", "EX1_603", "CS2_108", "CS2_104", "EX1_007", "EX1_604", "ICC_408", "BRM_016", "OG_218", "FP1_021", "BRM_019",
+        "GVG_052", "OG_318", "EX1_414", "ICC_405"
+      ]
+    },
+    {
+      "id": "warrior-charge", "class": "WARRIOR", "title": "LOOTA_Warrior_03",
+      "source": "https://hearthstone.wiki.gg/wiki/Dungeon_Run#Card_Buckets",
+      "cards": [
+        "CS2_103", "CS2_146", "AT_087", "NEW1_011", "EX1_116", "EX1_067", "AT_070", "UNG_099", "EX1_414", "AT_125"
+      ]
+    },
+    {
+      "id": "warrior-dragon-heart", "class": "WARRIOR", "title": "LOOTA_Warrior_12",
+      "source": "https://hearthstone.wiki.gg/wiki/Dungeon_Run#Card_Buckets",
+      "cards": [
+        "AT_071", "KAR_062", "BRM_033", "LOOT_144", "BRM_026", "EX1_043", "AT_017", "EX1_284", "BRM_034", "KAR_033", "BRM_024",
+        "CFM_806", "AT_123", "UNG_848", "LOOT_540", "BRM_030", "LOOT_137", "EX1_572", "NEW1_030", "OG_317"
+      ]
+    },
+    {
+      "id": "warrior-everybody-hurts", "class": "WARRIOR", "title": "LOOTA_Warrior_02",
+      "source": "https://hearthstone.wiki.gg/wiki/Dungeon_Run#Card_Buckets",
+      "cards": [
+        "EX1_400", "EX1_392", "NEW1_036", "CS2_108", "CFM_716", "FP1_024", "OG_276", "GVG_050", "OG_149", "ICC_064", "FP1_021",
+        "EX1_407", "UNG_927", "UNG_848", "ICC_834", "UNG_933"
+      ]
+    },
+    {
+      "id": "warrior-legendary", "class": "WARRIOR", "title": "LOOTA_Warrior_10",
+      "source": "https://hearthstone.wiki.gg/wiki/Dungeon_Run#Card_Buckets",
+      "cards": [
+        "LOOT_516", "LOE_079", "UNG_851", "FP1_030", "AT_127", "EX1_110", "UNG_840", "AT_132", "EX1_016", "EX1_249", "NEW1_038",
+        "FP1_013", "LOOT_357", "EX1_298", "GVG_114", "OG_300", "ICC_314", "LOE_092", "AT_072"
+      ]
+    },
+    {
+      "id": "warrior-pirates", "class": "WARRIOR", "title": "LOOTA_Warrior_06",
+      "source": "https://hearthstone.wiki.gg/wiki/Dungeon_Run#Card_Buckets",
+      "cards": [
+        "OG_312", "CFM_637", "CFM_325", "NEW1_018", "GVG_075", "OG_315", "NEW1_027", "NEW1_022", "CFM_651", "NEW1_024", "AT_070"
+      ]
+    },
+    {
+      "id": "warrior-re-enforcer", "class": "WARRIOR", "title": "LOOTA_Warrior_09",
+      "source": "https://hearthstone.wiki.gg/wiki/Dungeon_Run#Card_Buckets",
+      "cards": [
+        "CFM_643", "CFM_755", "CFM_853", "CFM_631", "CFM_754", "BRM_028", "CFM_685"
+      ]
+    },
+    {
+      "id": "warrior-recruiter", "class": "WARRIOR", "title": "LOOTA_Warrior_13",
+      "source": "https://hearthstone.wiki.gg/wiki/Dungeon_Run#Card_Buckets",
+      "cards": [
+        "ICC_091", "LOOT_375", "LOOT_370", "CFM_672", "LOOT_184", "LOOT_519", "LOOT_380", "LOOT_521", "OG_042"
+      ]
+    },
+    {
+      "id": "warrior-smash", "class": "WARRIOR", "title": "LOOTA_Warrior_08",
+      "source": "https://hearthstone.wiki.gg/wiki/Dungeon_Run#Card_Buckets",
+      "cards": [
+        "OG_314", "CS2_114", "CS2_108", "CS2_105", "EX1_391", "AT_064", "EX1_408", "KAR_028", "GVG_052"
+      ]
+    },
+    {
+      "id": "warrior-taunt", "class": "WARRIOR", "title": "LOOTA_Warrior_07",
+      "source": "https://hearthstone.wiki.gg/wiki/Dungeon_Run#Card_Buckets",
+      "cards": [
+        "UNG_934", "CFM_940", "UNG_926", "LOE_022", "AT_065", "UNG_072", "OG_218", "UNG_957", "FP1_012", "LOOT_383", "LOE_009",
+        "KAR_061", "UNG_848", "ICC_314", "LOOT_137", "OG_340"
+      ]
+    },
+    {
+      "id": "warrior-weapons", "class": "WARRIOR", "title": "LOOTA_Warrior_04",
+      "source": "https://hearthstone.wiki.gg/wiki/Dungeon_Run#Card_Buckets",
+      "cards": [
+        "EX1_409", "ICC_281", "CS2_106", "AT_066", "LOOT_389", "ICC_064", "FP1_021", "LOOT_118", "ICC_097", "CS2_112", "OG_033",
+        "ICC_096", "EX1_411", "LOOT_203", "OG_220"
+      ]
+    }
+  ],
+  "treasures": {
+    "doubleStartingHealth": ["LOOTA_800"],
+    "repeatablePassives": ["LOOTA_800", "LOOTA_825", "LOOTA_828", "LOOTA_804", "LOOTA_831"],
+    "passive": ["LOOTA_846", "LOOTA_828", "LOOTA_832", "LOOTA_801", "LOOTA_831", "LOOTA_818", "LOOTA_802", "LOOTA_824", "LOOTA_833", "LOOTA_800",
+      "LOOTA_825", "LOOTA_803", "LOOTA_804", "LOOTA_845"],
+    "active": ["LOOTA_819", "LOOTA_836", "LOOTA_839", "LOOTA_823", "LOOTA_842a", "LOOTA_812", "LOOTA_834", "LOOTA_842b", "LOOTA_829", "LOOTA_813",
+      "LOOTA_847", "LOOTA_816", "LOOTA_841", "LOOTA_826", "LOOTA_843", "LOOTA_820", "LOOTA_805", "LOOTA_835", "LOOTA_837", "LOOTA_821",
+      "LOOTA_827", "LOOT_998k", "LOOTA_811", "LOOTA_806", "LOOTA_840", "LOOT_998l", "LOOTA_838", "LOOTA_817", "LOOTA_830", "LOOTA_822",
+      "LOOTA_814"]
+  },
+  "cardBackRewards": [
+    { "when": "allClasses", "cardBack": 119, "source": "https://hearthstone.wiki.gg/wiki/Dungeon_Run" }
+  ]
+}

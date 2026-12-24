@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Captured from 414e3c47. Ordered fields, wire type IDs and reference indexes are frozen. -->
+<definition card="MEND_046t" version="5">
+  <object type="Card:121" ref="0">
+    <scalar field="ATK" type="Int32:412" value="2" />
+    <scalar field="AssetId" type="Int32:412" value="130722" />
+    <scalar field="CantAttack" type="Boolean:400" value="false" />
+    <scalar field="CantBeTargetedBySpells" type="Boolean:400" value="false" />
+    <scalar field="Charge" type="Boolean:400" value="false" />
+    <scalar field="ChooseOne" type="Boolean:400" value="false" />
+    <scalar field="Class" type="CardClass:60" value="2" member="DRUID" />
+    <scalar field="Combo" type="Boolean:400" value="false" />
+    <scalar field="ConsumesHistory" type="Boolean:400" value="true" />
+    <scalar field="CopyHandTrigger" type="Boolean:400" value="false" />
+    <scalar field="Cost" type="Int32:412" value="1" />
+    <scalar field="Deathrattle" type="Boolean:400" value="false" />
+    <scalar field="DivineShield" type="Boolean:400" value="false" />
+    <null field="Dormant" />
+    <scalar field="Echo" type="Boolean:400" value="false" />
+    <collection field="Entourage" type="Array:-1 String:417" ref="1" />
+    <scalar field="ExcludeFromLegacyRandomPools" type="Boolean:400" value="false" />
+    <scalar field="ExpiresOnHandExit" type="Boolean:400" value="false" />
+    <scalar field="Freeze" type="Boolean:400" value="false" />
+    <null field="HandProgress" />
+    <scalar field="HasOverload" type="Boolean:400" value="false" />
+    <scalar field="Health" type="Int32:412" value="2" />
+    <null field="HealthCostCondition" />
+    <scalar field="HideStat" type="Boolean:400" value="false" />
+    <scalar field="Id" type="String:417" value="MEND_046t" />
+    <scalar field="Implemented" type="Boolean:400" value="true" />
+    <scalar field="IsAffectedBySpellDamage" type="Boolean:400" value="false" />
+    <scalar field="IsQuest" type="Boolean:400" value="false" />
+    <scalar field="IsSecret" type="Boolean:400" value="false" />
+    <scalar field="LifeSteal" type="Boolean:400" value="false" />
+    <scalar field="Modular" type="Boolean:400" value="false" />
+    <scalar field="MustHaveTargetToPlay" type="Boolean:400" value="false" />
+    <scalar field="Name" type="String:417" value="Treant" />
+    <scalar field="Overkill" type="Boolean:400" value="false" />
+    <scalar field="Overload" type="Int32:412" value="0" />
+    <null field="PlayAvailabilityPredicate" />
+    <collection field="PlayRequirements" type="Dictionary:402 PlayReq:77 Int32:412" ref="2">
+      <object type="KeyValuePair:404 PlayReq:77 Int32:412" ref="3">
+        <scalar field="key" type="PlayReq:77" value="22" member="REQ_TARGET_IF_AVAILABLE" />
+        <scalar field="value" type="Int32:412" value="0" />
+      </object>
+    </collection>
+    <scalar field="Poisonous" type="Boolean:400" value="false" />
+    <object field="Power" type="Power:50" ref="4">
+      <null field="Aura" />
+      <scalar field="BattlecryLocationTarget" type="LocationTargetKind:48" value="0" member="None" />
+      <null field="ComboTask" />
+      <null field="DeathrattleTask" />
+      <null field="Enchant" />
+      <null field="HandEntryTask" />
+      <null field="InfoCardId" />
+      <null field="LocationActivation" />
+      <null field="OverkillTask" />
+      <task field="PowerTask" key="legacy-task/CustomTask/v1" ref="5">
+        <scalar field="IsTrigger" type="Boolean:400" value="false" />
+        <scalar field="State" type="TaskState:394" value="0" member="READY" />
+        <callback field="_func">
+          <invoke key="card/MEND_046t/v1/&lt;Power&gt;k__BackingField/&lt;PowerTask&gt;k__BackingField/_func">
+            <null field="Target" />
+          </invoke>
+        </callback>
+      </task>
+      <scalar field="RetainInHeldForm" type="Boolean:400" value="false" />
+      <null field="TopdeckTask" />
+      <null field="Trigger" />
+    </object>
+    <collection field="Races" type="ReadOnlyCollection:408 Race:83" ref="6" />
+    <scalar field="ReceivesDoubleSpelldamageBonus" type="Boolean:400" value="false" />
+    <collection field="RefTags" type="Dictionary:402 GameTag:69 Int32:412" ref="7" />
+    <scalar field="Rush" type="Boolean:400" value="false" />
+    <null field="Shatter" />
+    <callback field="SourceTargetingPredicate">
+      <invoke key="card/MEND_046t/v1/&lt;SourceTargetingPredicate&gt;k__BackingField">
+        <null field="Target" />
+      </invoke>
+    </callback>
+    <scalar field="SpellPower" type="Int32:412" value="0" />
+    <scalar field="Stealth" type="Boolean:400" value="false" />
+    <collection field="Tags" type="Dictionary:402 GameTag:69 Int32:412" ref="8">
+      <object type="KeyValuePair:404 GameTag:69 Int32:412" ref="9">
+        <scalar field="key" type="GameTag:69" value="45" member="HEALTH" />
+        <scalar field="value" type="Int32:412" value="2" />
+      </object>
+      <object type="KeyValuePair:404 GameTag:69 Int32:412" ref="10">
+        <scalar field="key" type="GameTag:69" value="47" member="ATK" />
+        <scalar field="value" type="Int32:412" value="2" />
+      </object>
+      <object type="KeyValuePair:404 GameTag:69 Int32:412" ref="11">
+        <scalar field="key" type="GameTag:69" value="48" member="COST" />
+        <scalar field="value" type="Int32:412" value="1" />
+      </object>
+      <object type="KeyValuePair:404 GameTag:69 Int32:412" ref="12">
+        <scalar field="key" type="GameTag:69" value="183" member="CARD_SET" />
+        <scalar field="value" type="Int32:412" value="1980" />
+      </object>
+      <object type="KeyValuePair:404 GameTag:69 Int32:412" ref="13">
+        <scalar field="key" type="GameTag:69" value="199" member="CLASS" />
+        <scalar field="value" type="Int32:412" value="2" />
+      </object>
+      <object type="KeyValuePair:404 GameTag:69 Int32:412" ref="14">
+        <scalar field="key" type="GameTag:69" value="202" member="CARDTYPE" />
+        <scalar field="value" type="Int32:412" value="4" />
+      </object>
+      <object type="KeyValuePair:404 GameTag:69 Int32:412" ref="15">
+        <scalar field="key" type="GameTag:69" value="218" member="BATTLECRY" />
+        <scalar field="value" type="Int32:412" value="1" />
+      </object>
+      <object type="KeyValuePair:404 GameTag:69 Int32:412" ref="16">
+        <scalar field="key" type="GameTag:69" value="2831" />
+        <scalar field="value" type="Int32:412" value="1" />
+      </object>
+      <object type="KeyValuePair:404 GameTag:69 Int32:412" ref="17">
+        <scalar field="key" type="GameTag:69" value="321" member="COLLECTIBLE" />
+        <scalar field="value" type="Int32:412" value="0" />
+      </object>
+    </collection>
+    <null field="TargetingAvailabilityPredicate" />
+    <null field="TargetingPredicate" />
+    <scalar field="TargetingType" type="TargetingType:89" value="15" member="All" />
+    <scalar field="Taunt" type="Boolean:400" value="false" />
+    <scalar field="Text" type="String:417" value="&lt;b&gt;Battlecry:&lt;/b&gt; Cast {0}." />
+    <scalar field="TwinSpell" type="Boolean:400" value="false" />
+    <scalar field="Type" type="CardType:62" value="4" member="MINION" />
+    <scalar field="Untouchable" type="Boolean:400" value="false" />
+    <scalar field="Windfury" type="Boolean:400" value="false" />
+    <scalar field="Race" type="Race:83" value="0" member="INVALID" />
+    <null field="_boardHistoryDisplays" />
+    <collection field="_historyDisplays" type="Array:-1 HistoryDisplayRecipe:122" ref="18">
+      <object type="HistoryDisplayRecipe:122" ref="19">
+        <scalar field="Tag" type="GameTag:69" value="2" member="TAG_SCRIPT_DATA_NUM_1" />
+        <callback field="Value">
+          <invoke key="card/EDR_454t/v1/_historyDisplays/0/Value">
+            <null field="Target" />
+          </invoke>
+        </callback>
+      </object>
+    </collection>
+  </object>
+</definition>

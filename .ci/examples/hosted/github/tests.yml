@@ -1,0 +1,174 @@
+# Runs the public test suites (docs/TESTING.md, "ci" tier). It needs no Hearthstone files and downloads nothing from
+# Blizzard: the only downloads are the .NET SDK, NuGet packages and Mono (an Ubuntu package). The "client" tier needs a
+# player's own client and never runs here; its checks inside the ci suites skip.
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+# A new push to a pull request cancels its older runs; runs on main always finish.
+concurrency:
+  group: tests-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+jobs:
+  classify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      mode: ${{ steps.check.outputs.mode }}
+      manifest_changed: ${{ steps.check.outputs.manifest_changed }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683  # v4.2.2
+        if: github.event_name == 'pull_request'
+        with:
+          fetch-depth: 0
+      - id: check
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -eu
+          if [ "$EVENT_NAME" != "pull_request" ]; then
+            echo "mode=full" >> "$GITHUB_OUTPUT"
+            echo "manifest_changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git fetch --no-tags origin "$BASE_SHA" "$HEAD_SHA" 2>/dev/null || true
+          files="$(git diff --no-renames --name-only "$BASE_SHA...$HEAD_SHA")"
+          if [ -z "$files" ]; then
+            echo "mode=full" >> "$GITHUB_OUTPUT"
+            echo "manifest_changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          mode="docs-or-manifest"
+          manifest_changed="false"
+          while IFS= read -r path; do
+            case "$path" in
+              README.md|docs/*.md|github-pages/*) ;;
+              release-manifest.json|release-manifest.json.minisig) manifest_changed="true" ;;
+              *) mode="full" ;;
+            esac
+          done <<< "$files"
+          echo "mode=$mode" >> "$GITHUB_OUTPUT"
+          echo "manifest_changed=$manifest_changed" >> "$GITHUB_OUTPUT"
+          echo "Classified PR as mode=$mode manifest_changed=$manifest_changed"
+
+  shard:
+    needs: classify
+    if: needs.classify.outputs.mode == 'full'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683  # v4.2.2
+      - uses: actions/setup-dotnet@67a3573c9a986a3f9c594539f4ab511d57bb3ce9  # v4.3.1
+        with:
+          global-json-file: global.json
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065  # v5.6.0
+        with:
+          python-version: '3.12'
+      - name: Install Mono when this shard runs fx-harmony
+        run: |
+          set -eu
+          if python tests/run.py --list --ci --shard "${{ matrix.shard }}/4" | grep -q '^fx-harmony '; then
+            sudo apt-get update
+            sudo apt-get install --yes --no-install-recommends mono-runtime
+          fi
+      - name: 'Run public suites shard ${{ matrix.shard }}/4 (--ci: a skipped suite fails the run)'
+        run: python tests/run.py --ci --shard "${{ matrix.shard }}/4"
+
+  macos-launcher:
+    needs: classify
+    if: needs.classify.outputs.mode == 'full'
+    runs-on: macos-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683  # v4.2.2
+      - uses: actions/setup-dotnet@67a3573c9a986a3f9c594539f4ab511d57bb3ce9  # v4.3.1
+        with:
+          global-json-file: global.json
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065  # v5.6.0
+        with:
+          python-version: '3.12'
+      - name: Run Windows and macOS launcher fixtures on macOS
+        run: python tests/run.py --suite launcher --suite launcher-macos
+      - name: Build native macOS launcher
+        run: dotnet build installer/SoloStone.Launcher.Mac -c Release -p:NuGetAudit=false
+
+  verify-manifest:
+    needs: classify
+    if: needs.classify.outputs.manifest_changed == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683  # v4.2.2
+        with:
+          fetch-depth: 0
+      - name: Check out base verifier worktree
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -eu
+          git fetch --no-tags origin "$BASE_SHA" "$HEAD_SHA" 2>/dev/null || true
+          git worktree add --detach "$RUNNER_TEMP/base-verifier" "$BASE_SHA"
+      - uses: actions/setup-dotnet@67a3573c9a986a3f9c594539f4ab511d57bb3ce9  # v4.3.1
+        with:
+          global-json-file: ${{ runner.temp }}/base-verifier/global.json
+      - name: Validate release-manifest.json and its minisign signature using base verifier and key
+        working-directory: ${{ runner.temp }}/base-verifier
+        env:
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -eu
+          manifest="$RUNNER_TEMP/release-manifest.json"
+          sig="$RUNNER_TEMP/release-manifest.json.minisig"
+          git -C "$GITHUB_WORKSPACE" cat-file blob "$HEAD_SHA:release-manifest.json" > "$manifest"
+          git -C "$GITHUB_WORKSPACE" cat-file blob "$HEAD_SHA:release-manifest.json.minisig" > "$sig"
+          key="$(grep -Eo 'RW[A-Za-z0-9+/=]{54}' docs/INSTALL.md | head -n 1)"
+          test -n "$key" || { echo "::error::No signing key found in base docs/INSTALL.md"; exit 1; }
+          dotnet build installer/SoloStone.Launcher.Tests -c Release -p:NuGetAudit=false --artifacts-path "$RUNNER_TEMP/tool" -nologo -v q
+          tool="$RUNNER_TEMP/tool/bin/SoloStone.Launcher.Tests/release/SoloStone.Launcher.Tests.dll"
+          dotnet "$tool" tool check-manifest "$manifest"
+          comment="$(dotnet "$tool" tool verify "$manifest" "$sig" "$key" | tr -d '\r\n')"
+          seq="$(python3 -c 'import json, sys; print(json.load(open(sys.argv[1]))["seq"])' "$manifest")"
+          test "$comment" = "file:release-manifest.json seq:$seq" || { echo "::error::Manifest signature comment '$comment' does not match seq $seq"; exit 1; }
+
+  tests:
+    needs: [classify, shard, macos-launcher, verify-manifest]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Require all selected checks to pass
+        env:
+          CLASSIFY_RESULT: ${{ needs.classify.result }}
+          MODE: ${{ needs.classify.outputs.mode }}
+          MANIFEST_CHANGED: ${{ needs.classify.outputs.manifest_changed }}
+          MACOS_RESULT: ${{ needs.macos-launcher.result }}
+          SHARD_RESULT: ${{ needs.shard.result }}
+          MANIFEST_RESULT: ${{ needs.verify-manifest.result }}
+        run: |
+          set -eu
+          test "$CLASSIFY_RESULT" = "success" || { echo "::error::classify job did not succeed ($CLASSIFY_RESULT)"; exit 1; }
+          if [ "$MODE" = "full" ]; then
+            test "$SHARD_RESULT" = "success" || { echo "::error::shard matrix did not succeed ($SHARD_RESULT)"; exit 1; }
+            test "$MACOS_RESULT" = "success" || { echo "::error::macOS launcher checks did not succeed ($MACOS_RESULT)"; exit 1; }
+          elif [ "$MODE" != "docs-or-manifest" ]; then
+            echo "::error::unexpected classify mode '$MODE'"
+            exit 1
+          fi
+          if [ "$MANIFEST_CHANGED" = "true" ]; then
+            test "$MANIFEST_RESULT" = "success" || { echo "::error::verify-manifest job did not succeed ($MANIFEST_RESULT)"; exit 1; }
+          fi

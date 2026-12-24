@@ -1,0 +1,208 @@
+id	class	reason	inventory	name
+AT_088	N	no conditional pre-play effect	legacy	Mogor's Champion
+BRMA12_8t	N	no conditional pre-play effect	legacy	Chromatic Dragonkin
+BRMA12_8te	N	enchantment	legacy	Draconic Lineage
+EX1_112	N	no conditional pre-play effect	legacy	Gelbin Mekkatorque
+EX1_154	N	no conditional pre-play effect	legacy	Wrath
+EX1_160	N	no conditional pre-play effect	legacy	Power of the Wild
+GVG_046	N	scaling effect or cost	legacy	King of Beasts
+GVG_046e	N	enchantment	legacy	The King
+ICCA07_004	N	no conditional pre-play effect	legacy	Growing Ooze
+ICCA07_004e	N	enchantment	legacy	Grow
+KARA_00_05	N	no conditional pre-play effect	legacy	Archmage's Insight
+KARA_00_05e	N	enchantment	legacy	Insightful
+KARA_00_07	N	no conditional pre-play effect	legacy	Astral Portal
+KARA_00_08	N	no conditional pre-play effect	legacy	Archmage's Apprentice
+LOEA_01	N	no conditional pre-play effect	legacy	Looming Presence
+LOEA_01H	N	no conditional pre-play effect	legacy	Looming Presence
+LOE_119	N	no conditional pre-play effect	legacy	Animated Armor
+LOOTA_102	N	no conditional pre-play effect	legacy	Starving Crab
+LOOTA_103	N	no conditional pre-play effect	legacy	Sunken Chest
+LOOTA_104	N	no conditional pre-play effect	legacy	Reverberating Ooze
+LOOTA_105	N	no conditional pre-play effect	legacy	Deadly Spore
+LOOTA_107	N	no conditional pre-play effect	legacy	Shroomsayer
+LOOTA_109	N	no conditional pre-play effect	legacy	Gluttonous Trogg
+LOOTA_109e	N	enchantment	legacy	Delicious Magic
+LOOTA_800	N	no conditional pre-play effect	legacy	Potion of Vitality
+LOOTA_801	N	no conditional pre-play effect	legacy	Crystal Gem
+LOOTA_802	N	no conditional pre-play effect	legacy	Justicar's Ring
+LOOTA_802e	N	enchantment	legacy	Justicar's Ring Enchantment
+LOOTA_803	N	no conditional pre-play effect	legacy	Scepter of Summoning
+LOOTA_803e	N	enchantment	legacy	Scepter of Summoning Enchantment
+LOOTA_804	N	no conditional pre-play effect	legacy	Small Backpacks
+LOOTA_805	N	no conditional pre-play effect	legacy	Amulet of Domination
+LOOTA_806	N	no conditional pre-play effect	legacy	Wand of Disintegration
+LOOTA_811	N	no conditional pre-play effect	legacy	Orb of Destruction
+LOOTA_812	N	no conditional pre-play effect	legacy	Boots of Haste
+LOOTA_812e	N	enchantment	legacy	Boots of Haste Enchantment
+LOOTA_813	N	no conditional pre-play effect	legacy	Magic Mirror
+LOOTA_814	N	no conditional pre-play effect	legacy	Wish
+LOOTA_816	N	no conditional pre-play effect	legacy	Party Portal
+LOOTA_817	N	scaling effect or cost	legacy	Primordial Wand
+LOOTA_818	N	no conditional pre-play effect	legacy	Grommash's Armguards
+LOOTA_818e	N	enchantment	legacy	Grom's Amguards Enchantment
+LOOTA_819	N	no conditional pre-play effect	legacy	Archmage Staff
+LOOTA_820	N	no conditional pre-play effect	legacy	Aleatoric Cube
+LOOTA_820e	N	enchantment	legacy	Mysterious Power
+LOOTA_821	N	no conditional pre-play effect	legacy	Vorpal Dagger
+LOOTA_822	N	no conditional pre-play effect	legacy	Rod of Roasting
+LOOTA_823	N	no conditional pre-play effect	legacy	Bag of Stuffing
+LOOTA_824	N	no conditional pre-play effect	legacy	Khadgar's Scrying Orb
+LOOTA_824e	N	enchantment	legacy	Khadgar's Scrying Orb Enchantment
+LOOTA_825	N	no conditional pre-play effect	legacy	Robe of the Magi
+LOOTA_825e	N	enchantment	legacy	Robe of the Magi Enchantment
+LOOTA_826	N	no conditional pre-play effect	legacy	Portable Ice Wall
+LOOTA_827	N	no conditional pre-play effect	legacy	Embers of Ragnaros
+LOOTA_828	N	no conditional pre-play effect	legacy	Captured Flag
+LOOTA_828e	N	enchantment	legacy	Banner of Inspiration
+LOOTA_828e2	N	enchantment	legacy	Banner of Inspiration Player Enchant
+LOOTA_829	N	scaling effect or cost	legacy	Loyal Sidekick
+LOOTA_830	N	scaling effect or cost	legacy	Shifting Hourglass
+LOOTA_831	N	no conditional pre-play effect	legacy	Glyph of Warding
+LOOTA_831e	N	enchantment	legacy	Glyph of Warding Enchantment
+LOOTA_832	N	no conditional pre-play effect	legacy	Cloak of Invisibility
+LOOTA_832e	N	enchantment	legacy	Invisible
+LOOTA_832e2	N	enchantment	legacy	Cloak of Invisiblity Player Enchant
+LOOTA_833	N	no conditional pre-play effect	legacy	Mysterious Tome
+LOOTA_834	N	no conditional pre-play effect	legacy	Gloves of Mugging
+LOOTA_835	N	no conditional pre-play effect	legacy	Greedy Pickaxe
+LOOTA_836	N	no conditional pre-play effect	legacy	Bag of Coins
+LOOTA_837	N	no conditional pre-play effect	legacy	Horn of Cenarius
+LOOTA_838	N	no conditional pre-play effect	legacy	Dr. Boom's Boombox
+LOOTA_839	N	no conditional pre-play effect	legacy	Scroll of Confusion
+LOOTA_840	N	no conditional pre-play effect	legacy	Wax Rager
+LOOTA_841	N	no conditional pre-play effect	legacy	Portable Forge
+LOOTA_842	N	no conditional pre-play effect	legacy	Quel'Delar
+LOOTA_842a	N	no conditional pre-play effect	legacy	Blade of Quel'Delar
+LOOTA_842b	N	no conditional pre-play effect	legacy	Hilt of Quel'Delar
+LOOTA_842be	N	enchantment	legacy	Armed?
+LOOTA_843	N	no conditional pre-play effect	legacy	THE CANDLE
+LOOTA_845	N	no conditional pre-play effect	legacy	Totem of the Dead
+LOOTA_846	N	no conditional pre-play effect	legacy	Battle Totem
+LOOTA_847	N	no conditional pre-play effect	legacy	Mask of Mimicry
+LOOTA_BOSS_04e	N	enchantment	legacy	Waxed
+LOOTA_BOSS_04h	N	hero identity	legacy	Waxmancer Sturmi
+LOOTA_BOSS_04p	N	boss Hero Power	legacy	Sculpt Wax
+LOOTA_BOSS_05h	N	hero identity	legacy	Pathmaker Hamm
+LOOTA_BOSS_05p	N	boss Hero Power	legacy	Unstable Explosion
+LOOTA_BOSS_06h	N	hero identity	legacy	Blackseed
+LOOTA_BOSS_06p	N	boss Hero Power	legacy	Evolvomancy
+LOOTA_BOSS_09h	N	hero identity	legacy	Frostfur
+LOOTA_BOSS_09p	N	boss Hero Power	legacy	Freeze
+LOOTA_BOSS_10h	N	hero identity	legacy	Graves the Cleric
+LOOTA_BOSS_10p	N	boss Hero Power	legacy	Light's Will
+LOOTA_BOSS_110	N	no conditional pre-play effect	legacy	Tag Team
+LOOTA_BOSS_11e	N	enchantment	legacy	Whipped Into Shape
+LOOTA_BOSS_11h	N	hero identity	legacy	Overseer Mogark
+LOOTA_BOSS_11p	N	boss Hero Power	legacy	Cruel Words
+LOOTA_BOSS_12e	N	enchantment	legacy	Charge!
+LOOTA_BOSS_12h	N	hero identity	legacy	Candlebeard
+LOOTA_BOSS_12p	N	boss Hero Power	legacy	Charge!
+LOOTA_BOSS_13h	N	hero identity	legacy	Thaddock the Thief
+LOOTA_BOSS_13p	N	boss Hero Power	legacy	Tactical Retreat
+LOOTA_BOSS_15h	N	hero identity	legacy	George and Karl
+LOOTA_BOSS_15p	N	boss Hero Power	legacy	Divinity
+LOOTA_BOSS_16h	N	hero identity	legacy	Spiritspeaker Azun
+LOOTA_BOSS_16p	N	boss Hero Power	legacy	Totem of the Dead
+LOOTA_BOSS_17h	N	hero identity	legacy	Battlecrier Jin'zo
+LOOTA_BOSS_17p	N	boss Hero Power	legacy	Battle Totem
+LOOTA_BOSS_18h	N	hero identity	legacy	Giant Rat
+LOOTA_BOSS_18p	N	boss Hero Power	legacy	Rat Race
+LOOTA_BOSS_18t	N	no conditional pre-play effect	legacy	Rat
+LOOTA_BOSS_19h	N	hero identity	legacy	Gutmook
+LOOTA_BOSS_19p	N	boss Hero Power	legacy	Digest Magic
+LOOTA_BOSS_20h	N	hero identity	legacy	Brimstone Warden
+LOOTA_BOSS_20p	N	boss Hero Power	legacy	Dispel Ward
+LOOTA_BOSS_20t	N	no conditional pre-play effect	legacy	Stone Golem
+LOOTA_BOSS_21h	N	hero identity	legacy	Gnosh the Greatworm
+LOOTA_BOSS_21p	N	boss Hero Power	legacy	Swallow Whole
+LOOTA_BOSS_22h	N	hero identity	legacy	Tad
+LOOTA_BOSS_22p	N	boss Hero Power	legacy	Catch and Release
+LOOTA_BOSS_22t	N	no conditional pre-play effect	legacy	Tad's Pole
+LOOTA_BOSS_23h	N	hero identity	legacy	Bristlesnarl
+LOOTA_BOSS_23p	N	boss Hero Power	legacy	Hunter's Call
+LOOTA_BOSS_24e	N	enchantment	legacy	Glooped
+LOOTA_BOSS_24h	N	hero identity	legacy	The Mothergloop
+LOOTA_BOSS_24p	N	boss Hero Power	legacy	Gloop
+LOOTA_BOSS_25h	N	hero identity	legacy	Vustrasz the Ancient
+LOOTA_BOSS_25p	N	boss Hero Power	legacy	Vindictive Breath
+LOOTA_BOSS_26h	N	hero identity	legacy	Xol the Unscathed
+LOOTA_BOSS_26p2	N	no conditional pre-play effect	legacy	Beam of Frost
+LOOTA_BOSS_26p3	N	no conditional pre-play effect	legacy	Beam of Death
+LOOTA_BOSS_26p4	N	no conditional pre-play effect	legacy	Beam of Confusion
+LOOTA_BOSS_26p5	N	no conditional pre-play effect	legacy	Beam of Fear
+LOOTA_BOSS_26p6	N	no conditional pre-play effect	legacy	Beam of Fire
+LOOTA_BOSS_26p7	N	no conditional pre-play effect	legacy	Beam of Decay
+LOOTA_BOSS_26p8	N	boss Hero Power	legacy	Beam Me Up!
+LOOTA_BOSS_27h	N	hero identity	legacy	Waxmancer Sturmi
+LOOTA_BOSS_27p	N	boss Hero Power	legacy	Harden Sculpture
+LOOTA_BOSS_28h	N	hero identity	legacy	Pathmaker Hamm
+LOOTA_BOSS_28p	N	boss Hero Power	legacy	Unstable Demolition
+LOOTA_BOSS_29h	N	hero identity	legacy	Blackseed
+LOOTA_BOSS_29p	N	boss Hero Power	legacy	Greater Evolution
+LOOTA_BOSS_30e	N	enchantment	legacy	Whipped into Frenzy
+LOOTA_BOSS_30h	N	hero identity	legacy	Overseer Mogark
+LOOTA_BOSS_30p	N	boss Hero Power	legacy	Searing Lash
+LOOTA_BOSS_31h	N	hero identity	legacy	Candlebeard
+LOOTA_BOSS_31p	N	boss Hero Power	legacy	Charrrrrge!
+LOOTA_BOSS_32h	N	hero identity	legacy	Karl and George
+LOOTA_BOSS_33h	N	hero identity	legacy	Gutmook
+LOOTA_BOSS_33p	N	boss Hero Power	legacy	Metabolized Magic
+LOOTA_BOSS_34h	N	hero identity	legacy	Azari, the Devourer
+LOOTA_BOSS_34p	N	boss Hero Power	legacy	Devour
+LOOTA_BOSS_35h	N	hero identity	legacy	Elder Brandlemar
+LOOTA_BOSS_35p	N	boss Hero Power	legacy	Dampen Magic
+LOOTA_BOSS_36h	N	hero identity	legacy	Ixlid
+LOOTA_BOSS_36p	N	boss Hero Power	legacy	Sprouting Spore
+LOOTA_BOSS_37h	N	hero identity	legacy	Lyris the Wild Mage
+LOOTA_BOSS_37p	N	boss Hero Power	legacy	Arcane Infusion
+LOOTA_BOSS_38h	N	hero identity	legacy	Voodoomaster Vex
+LOOTA_BOSS_38p	N	boss Hero Power	legacy	Totem of Chaos
+LOOTA_BOSS_39h	N	hero identity	legacy	Kraxx
+LOOTA_BOSS_39p	N	boss Hero Power	legacy	Giant Stomp
+LOOTA_BOSS_40h	N	hero identity	legacy	Seriona
+LOOTA_BOSS_40p	N	boss Hero Power	legacy	Fading Light
+LOOTA_BOSS_40pe	N	enchantment	legacy	Fading
+LOOTA_BOSS_41h	N	hero identity	legacy	Whompwhisker
+LOOTA_BOSS_41p	N	boss Hero Power	legacy	Join the Fray
+LOOTA_BOSS_42h	N	hero identity	legacy	Elder Jari
+LOOTA_BOSS_42p	N	boss Hero Power	legacy	Mystic Barrier
+LOOTA_BOSS_43h	N	hero identity	legacy	Jeeru
+LOOTA_BOSS_43p	N	boss Hero Power	legacy	Three Wee Wishes
+LOOTA_BOSS_44h	N	hero identity	legacy	Wee Whelp
+LOOTA_BOSS_44p	N	boss Hero Power	legacy	Baby Breath
+LOOTA_BOSS_45h	N	hero identity	legacy	Bink the Burglar
+LOOTA_BOSS_45p	N	boss Hero Power	legacy	Coin
+LOOTA_BOSS_46h	N	hero identity	legacy	Fungalmancer Flurgl
+LOOTA_BOSS_46p	N	boss Hero Power	legacy	Fungal Infection
+LOOTA_BOSS_46pe	N	enchantment	legacy	Infected
+LOOTA_BOSS_47h	N	hero identity	legacy	Lava-Filled Chamber
+LOOTA_BOSS_47p	N	boss Hero Power	legacy	The Floor is Lava
+LOOTA_BOSS_48h	N	hero identity	legacy	Trapped Room
+LOOTA_BOSS_48p	N	boss Hero Power	legacy	Alarm
+LOOTA_BOSS_48t	N	no conditional pre-play effect	legacy	Sawblade
+LOOTA_BOSS_49h	N	hero identity	legacy	The Darkness
+LOOTA_BOSS_49p	N	boss Hero Power	legacy	Encroaching Darkness
+LOOTA_BOSS_49t	N	no conditional pre-play effect	legacy	Darkspawn
+LOOTA_BOSS_49t2	N	no conditional pre-play effect	legacy	Luminous Candle
+LOOTA_BOSS_50h	N	hero identity	legacy	Mushhuckster Max
+LOOTA_BOSS_50p	N	boss Hero Power	legacy	Mushroom, Mushroom
+LOOTA_BOSS_50t	N	no conditional pre-play effect	legacy	Mushroom Potion
+LOOTA_BOSS_51h	N	hero identity	legacy	Russell the Bard
+LOOTA_BOSS_51p	N	boss Hero Power	legacy	Alluring Tune
+LOOTA_BOSS_52h	N	hero identity	legacy	Treasure Vault
+LOOTA_BOSS_52p	N	boss Hero Power	legacy	Doors Are Closing
+LOOTA_BOSS_52t	N	no conditional pre-play effect	legacy	Treasure Coffer
+LOOTA_BOSS_53h	N	hero identity	legacy	Chronomancer Inara
+LOOTA_BOSS_53p	N	boss Hero Power	legacy	Stolen Time
+LOOTA_BOSS_54h	N	hero identity	legacy	A. F. Kay
+LOOTA_BOSS_54p	N	boss Hero Power	legacy	Idle
+LOOTA_BOSS_99h	N	hero identity	legacy	King Togwaggle
+LOOTA_BOSS_99p	N	boss Hero Power	legacy	Magic Candle
+LOOTA_BOSS_99t	N	no conditional pre-play effect	legacy	Rakanishu
+Mekka1	N	no conditional pre-play effect	legacy	Homing Chicken
+Mekka2	N	no conditional pre-play effect	legacy	Repair Bot
+Mekka3	N	no conditional pre-play effect	legacy	Emboldener 3000
+Mekka3e	N	enchantment	legacy	Emboldened!
+Mekka4	N	no conditional pre-play effect	legacy	Poultryizer
+Mekka4t	N	no conditional pre-play effect	legacy	Chicken

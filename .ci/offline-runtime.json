@@ -1,0 +1,9 @@
+{
+  "tag": "runtime-v0.9.0-preview.6",
+  "version": "0.9.0-preview.6",
+  "source_revision": "8ca2fcebed5cb0c85e50ffa8588e612769fc97d4",
+  "sha256": "c384cd597f11aa1477b180f76b3dea4b7efa52b513642909c3e3103dbe8018a9",
+  "rules_sha256": "275f822698b64f582069753e37fc9220ed58b171cdf0f6fbdae319c797842352",
+  "plugin_sha256": "ed5420399f135ff5ee6c94740ea45afd738edfd33fc94b0f8316df70ef0341a3",
+  "launcher_sha256": "445e621da182bd8d2ecf3663d92baede26b22fb7fb7486e89767fde9e969b517"
+}

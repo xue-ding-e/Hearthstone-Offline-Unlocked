@@ -1,0 +1,52 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <AssemblyName>SoloStone</AssemblyName>
+    <Product>SoloStone</Product>
+    <AssemblyTitle>SoloStone</AssemblyTitle>
+    <ApplicationIcon>../assets/launcher.ico</ApplicationIcon>
+    <RootNamespace>SoloStone</RootNamespace>
+    <DefineConstants>$(DefineConstants);SOLOSTONE_MACOS</DefineConstants>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
+    <Deterministic>true</Deterministic>
+    <BuiltInComInteropSupport>false</BuiltInComInteropSupport>
+    <NoWarn>$(NoWarn);CA1416</NoWarn>
+    <TestedClientFile>$(MSBuildThisFileDirectory)../tested-client.macos.json</TestedClientFile>
+  </PropertyGroup>
+  <Import Project="../BuildInputs.targets" />
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="11.2.5" />
+    <PackageReference Include="Avalonia.Desktop" Version="11.2.5" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="11.2.5" />
+    <PackageReference Include="BouncyCastle.Cryptography" Version="[2.6.2]" />
+    <PackageReference Include="System.Reflection.Metadata" Version="[8.0.1]" />
+    <EmbeddedResource Include="../../plugin/client-bindings.txt" LogicalName="client-bindings.txt" />
+    <EmbeddedResource Include="../../plugin/classic-bindings.txt" LogicalName="classic-bindings.txt" />
+    <EmbeddedResource Include="$(TestedClientFile)" LogicalName="tested-client.json" />
+    <AvaloniaResource Include="../assets/launcher.ico" Link="Assets/launcher.ico" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="../../plugin/ClientBindingRows.cs" Link="Shared/ClientBindingRows.cs" />
+    <Compile Include="../SoloStone.Launcher/ClientBindingMetadata.cs" Link="Shared/ClientBindingMetadata.cs" />
+    <Compile Include="../SoloStone.Launcher/ReleaseBindingCheck.cs" Link="Shared/ReleaseBindingCheck.cs" />
+    <Compile Include="../SoloStone.Launcher/Core.cs" Link="Shared/Core.cs" />
+    <Compile Include="../SoloStone.Launcher/CoreLauncher.cs" Link="Shared/CoreLauncher.cs" />
+    <Compile Include="../SoloStone.Launcher/WindowsFirewall.cs" Link="Shared/WindowsFirewall.cs" />
+    <Compile Include="../SoloStone.Launcher/RuntimeProtection.cs" Link="Shared/RuntimeProtection.cs" />
+    <Compile Include="../SoloStone.Launcher/ClientIdentity.cs" Link="Shared/ClientIdentity.cs" />
+    <Compile Include="../SoloStone.Launcher/ClientPolicy.cs" Link="Shared/ClientPolicy.cs" />
+    <Compile Include="../SoloStone.Launcher/ClientUpgrade.cs" Link="Shared/ClientUpgrade.cs" />
+    <Compile Include="../SoloStone.Launcher/Install.cs" Link="Shared/Install.cs" />
+    <Compile Include="../SoloStone.Launcher/Fs.cs" Link="Shared/Fs.cs" />
+    <Compile Include="../SoloStone.Launcher/ReleaseManifest.cs" Link="Shared/ReleaseManifest.cs" />
+    <Compile Include="../SoloStone.Launcher/Minisign.cs" Link="Shared/Minisign.cs" />
+    <Compile Include="../SoloStone.Launcher/UpdateClient.cs" Link="Shared/UpdateClient.cs" />
+    <Compile Include="../SoloStone.Launcher/UpdateEngine.cs" Link="Shared/UpdateEngine.cs" />
+    <Compile Include="../SoloStone.Launcher/LaunchGate.cs" Link="Shared/LaunchGate.cs" />
+    <Compile Include="../SoloStone.Launcher/Gui/Texts.cs" Link="Shared/Texts.cs" />
+    <Compile Include="../SoloStone.Launcher/Gui/Messages.cs" Link="Shared/Messages.cs" />
+  </ItemGroup>
+</Project>

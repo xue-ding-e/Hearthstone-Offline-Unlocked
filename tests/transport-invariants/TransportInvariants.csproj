@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+    <DefineConstants>$(DefineConstants);STANDARD_PROOF;MODERN_MECHANICS;SOURCE_ENGINE;TRANSPORT_INVARIANTS</DefineConstants>
+  </PropertyGroup>
+  <Import Project="../../shared/NativePresentation/Headless.props" />
+  <ItemGroup>
+    <Compile Include="../shared/ClientTestInputs.cs" />
+    <Compile Include="../../shared/MatchLink/*.cs" LinkBase="MatchLink" />
+    <Compile Include="../../server/src/SoloStone.MatchLab/BoardLink.cs" Link="BoardLink.cs" />
+    <Compile Include="../../plugin/BoardPacketReader.cs" Link="BoardPacketReader.cs" />
+    <!-- The installed Unity HarmonyX runtime is Mono-specific; 2.4.2 supports net10 and Apple Silicon. -->
+    <PackageReference Include="Lib.Harmony" Version="2.4.2" />
+    <ProjectReference Include="../../engine/SabberStoneCore/SabberStoneCore.csproj" />
+    <ProjectReference Include="../../server/src/SoloStone.Server.Rules/SoloStone.Server.Rules.csproj" />
+    <Compile Include="../../sim/Shared/PoolSnapshots.cs" Link="PoolSnapshots.cs" />
+    <Compile Include="../../sim/HsSim/Simulation.cs" Link="Simulation.cs" />
+    <Compile Include="../../sim/HsSim/Canonical.cs" Link="Canonical.cs" />
+    <Compile Include="../shared/OfflinePoolTestRecipes.cs" Link="OfflinePoolTestRecipes.cs" />
+    <Compile Include="../shared/PinnedPoolFixture.cs" Link="PinnedPoolFixture.cs" />
+    <Compile Include="../../plugin/StandardProofNative.cs" Link="StandardProofNative.cs" />
+    <Compile Include="../../research/modern-mechanics/ProofDecks.cs" Link="ProofDecks.cs" />
+    <Compile Include="../../research/standard-proof/ProofBot.cs" Link="ProofBot.cs" />
+    <EmbeddedResource Include="../../research/modern-mechanics/definitions.json" LogicalName="StandardProofDefinitions.json" />
+  </ItemGroup>
+  <PropertyGroup><EngineSource>true</EngineSource><DefineConstants>$(DefineConstants);ENGINE_SOURCE</DefineConstants></PropertyGroup>
+
+</Project>

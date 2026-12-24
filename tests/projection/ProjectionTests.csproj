@@ -1,0 +1,43 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="../../data/packs/FairPackResources.props" />
+<PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net10.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings></PropertyGroup><ItemGroup><Compile Include="../shared/MiniJSON.cs" Link="MiniJSON.cs" /><Compile Include="../../plugin/NativeMenuFlow.cs" Condition="Exists('../../plugin/NativeMenuFlow.cs')"/><Compile Include="../../plugin/NativeUIProjection.cs" Condition="Exists('../../plugin/NativeUIProjection.cs')"/><Compile Include="../../plugin/LocalRewardPresentation.cs" Condition="Exists('../../plugin/LocalRewardPresentation.cs')"/><Compile Include="../../plugin/LocalProfile.cs" Link="LocalProfile.cs"/>
+    <Compile Include="../../plugin/Runs/RunProgress.cs" />
+    <Compile Include="../../plugin/DeckStats.cs" Link="DeckStats.cs" /><Compile Include="../../plugin/LocalAchievements.cs" Link="LocalAchievements.cs"/><Compile Include="../../plugin/LocalProfileAchievements.cs" Link="LocalProfileAchievements.cs"/><Compile Include="../../plugin/LocalProfileCheats.cs"/><Compile Include="../../plugin/ProfileCatalog.cs"/><Compile Include="../../plugin/OfflineGuard.cs"/>
+    <Compile Include="../../plugin/LocalClassRewards.cs" /><Compile Include="../../plugin/LocalDecks.cs"/><Compile Include="../../plugin/LocalDeckCards.cs"/><Compile Include="../../plugin/LocalEconomy.cs"/><Compile Include="../../plugin/StableSeed.cs" /><Compile Include="../../plugin/LocalCardCatalog.cs"/></ItemGroup><PropertyGroup><DefineConstants>$(DefineConstants);ENGINE_SOURCE</DefineConstants></PropertyGroup><ItemGroup><ProjectReference Include="../../engine/SabberStoneCore/SabberStoneCore.csproj" /></ItemGroup>
+  <ItemGroup>
+    <Compile Include="../../plugin/LocalUiText.cs" />
+    <Compile Include="../../plugin/NativeStrings.cs" />
+    <EmbeddedResource Include="../../data/ui-strings/enUS.json;../../data/ui-strings/zhCN.json" LogicalName="SoloStone.Ui.%(Filename)%(Extension)" />
+    <Compile Include="../../plugin/BoardChoice.cs" Link="BoardChoice.cs" />
+    <Compile Include="../../plugin/RecipeLibrary.cs" Link="RecipeLibrary.cs" />
+    <Compile Include="../../plugin/LocalShop.cs" Link="LocalShop.cs" />
+    <Compile Include="../../plugin/LadderRules.cs" Link="LadderRules.cs" />
+    <Compile Include="../../plugin/LocalProfileLadder.cs" Link="LocalProfileLadder.cs" />
+    <Compile Include="../../plugin/LocalProfileSeason.cs" Link="LocalProfileSeason.cs" />
+    <Compile Include="../../plugin/LocalLadderMilestones.cs" Link="LocalLadderMilestones.cs" />
+    <Compile Include="../../plugin/LocalProfileMilestones.cs" Link="LocalProfileMilestones.cs" />
+    <Compile Include="../../plugin/FairPackRules.cs" Link="FairPackRules.cs" />
+    <EmbeddedResource Include="../../data/shop/catalog-v1.json" LogicalName="SoloStone.Shop.catalog-v1.json" />
+    <EmbeddedResource Include="../../data/pools/offline-standard-v1.json" LogicalName="SoloStone.Shop.active-pool.json" />
+    <EmbeddedResource Include="../../data/shop/recipes-v1.json" LogicalName="SoloStone.Shop.recipes-v1.json" />
+  </ItemGroup>
+  <Target Name="ExtractCraftingProjection" BeforeTargets="CoreCompile">
+    <Exec Command="&quot;$(SoloStonePython)&quot; -X utf8 &quot;$(MSBuildProjectDirectory)/extract_crafting_projection.py&quot; &quot;$(IntermediateOutputPath)CraftingProjection.g.cs&quot;" />
+    <ItemGroup><Compile Include="$(IntermediateOutputPath)CraftingProjection.g.cs" /></ItemGroup>
+  </Target>
+  <ItemGroup><Compile Include="../shared/CosmeticsFixture.cs" Link="CosmeticsFixture.cs" /><Compile Include="../shared/StandardDeckFixture.cs" Link="StandardDeckFixture.cs" /></ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="../../data/progression/card-mastery.json" LogicalName="SoloStone.Progression.card-mastery.json" />
+    <Compile Include="../../plugin/LocalCrafting.cs" Link="LocalCrafting.cs" />
+    <Compile Include="../../plugin/LocalCardMastery.cs" Link="LocalCardMastery.cs" />
+  </ItemGroup>
+<ItemGroup><Compile Include="../../plugin/GrindTiers.cs" Link="GrindTiers.cs" /><Compile Include="../../plugin/NpcDifficultyIds.cs" Link="NpcDifficultyIds.cs" /></ItemGroup>
+  <ItemGroup>
+    <Compile Include="../../plugin/arena/ArenaContract.cs" />
+    <Compile Include="../../plugin/arena/DraftRules.cs" />
+    <Compile Include="../../plugin/arena/ArenaRun.cs" />
+    <Compile Include="../../plugin/arena/ArenaService.cs" />
+    <EmbeddedResource Include="../../data/arena/arena-rules-v1.json" LogicalName="SoloStone.Arena.arena-rules-v1.json" />
+    <EmbeddedResource Include="../../data/arena/legendary-groups-v1.json" LogicalName="SoloStone.Arena.legendary-groups-v1.json" />
+  </ItemGroup>
+</Project>

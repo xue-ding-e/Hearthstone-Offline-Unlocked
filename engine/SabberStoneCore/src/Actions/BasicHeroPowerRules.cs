@@ -1,0 +1,308 @@
+using System;
+using System.Collections.Generic;
+using SabberStoneCore.Auras;
+using SabberStoneCore.Enchants;
+using SabberStoneCore.Kettle;
+using System.Linq;
+using SabberStoneCore.Tasks.SimpleTasks;
+using SabberStoneCore.Enums;
+using SabberStoneCore.Model;
+using SabberStoneCore.Model.Entities;
+using SabberStoneCore.Triggers;
+
+namespace SabberStoneCore.Actions
+{
+    /// <summary>Installed power slots, temporary swaps, and direct basic-power effects.</summary>
+    public static class BasicHeroPowerRules
+    {
+        public const GameTag SecondaryEntity = (GameTag)4029;
+        public const GameTag SecondaryIndex = (GameTag)3919;
+        private const GameTag ReturnPower = (GameTag)31290;
+        private const GameTag PendingRefresh = (GameTag)31291;
+        public static bool IsInternalTag(GameTag tag) => (int)tag >= 31290 && (int)tag <= 31293;
+
+        private static readonly CardDefinitionSet ExtraUseEnchantments = new CardDefinitionSet();
+        private static readonly CardDefinitionSet InstalledPowerAuras = new CardDefinitionSet();
+
+        internal static void DeclareExtraUse(Card playerEnchantment) => ExtraUseEnchantments.Add(playerEnchantment);
+        internal static void DeclareInstalledAura(Card heroPower) => InstalledPowerAuras.Add(heroPower);
+        private static bool HasInstalledAura(HeroPower power) => power.Card[GameTag.CHOOSE_BOTH] > 0
+            || InstalledPowerAuras.Includes(power.Card);
+
+        internal static PowerActivation Activation(HeroPower power) =>
+            power.Card[GameTag.COMBO] > 0 && power.Power?.ComboTask != null && power.Controller.IsComboActive
+                ? PowerActivation.COMBO : PowerActivation.POWER;
+
+        internal static void ActivateEffect(HeroPower power, ICharacter target, int chooseOne,
+            PowerActivation activation, bool? capturedChooseBoth = null)
+        {
+            var owner = power.Controller;
+            var game = owner.Game;
+            var blade = EquippedPoisonedBlade(owner);
+            if (activation == PowerActivation.COMBO)
+                SabberStoneCore.CardSets.Client.Adventures.TombsOfTerror.TombsRules.RecordExtraCombo(owner);
+            if (power.ChooseOne && capturedChooseBoth == true)
+                foreach (var option in power.ChooseOnePlayables)
+                    option.ActivateTask(activation, target, chooseOne, power);
+            else if (power.ChooseOne && capturedChooseBoth == false && chooseOne > 0)
+                power.ChooseOnePlayables[chooseOne - 1].ActivateTask(activation, target, chooseOne, power);
+            else
+                power.ActivateTask(activation, target, chooseOne);
+            game.ProcessTasks();
+            ApplyPoisonedBlade(game, owner, power, blade);
+        }
+
+        internal static void FinishActivation(HeroPower power)
+        {
+            var owner = power.Controller;
+            var game = owner.Game;
+            int extraUses = ExtraUseEnchantments.IsEmpty ? 0
+                : owner.AppliedEnchantments?.Count(actor => ExtraUseEnchantments.Includes(actor.Card)) ?? 0;
+            bool reopenForExtraUse = owner.HeroPowerActivationsThisTurn < extraUses;
+            // Always transition EXHAUSTED 0->1 first: the client predicts EXHAUSTED=1 on Hero Power activation,
+            // so a remaining extra use must emit a 1->0 TagChange or the button stays visually closed across turns.
+            power.IsExhausted = true;
+            owner.HeroPowerActivationsThisTurn++;
+            owner.NumTimesHeroPowerUsedThisGame++;
+
+            game.TaskQueue.StartEvent();
+            game.TriggerManager.OnInspireTrigger(power);
+            game.ProcessTasks();
+            game.TaskQueue.EndEvent();
+            game.DeathProcessingAndAuraUpdate();
+            AfterUse(power);
+            if (reopenForExtraUse && owner.HeroPowers.Contains(power))
+                power.IsExhausted = false;
+            FinishRefresh(power);
+            game.CurrentEventData = null;
+        }
+
+        internal static void RequestRefresh(HeroPower power) => power[PendingRefresh] = 1;
+
+        internal static void FinishRefresh(HeroPower power)
+        {
+            if (power[PendingRefresh] == 0) return;
+            power.NativeTags.Remove(PendingRefresh);
+            power.IsExhausted = false;
+        }
+
+        public static HeroPower InstallPassive(Controller controller, IEntity source, Card assembled)
+        {
+            if (assembled.Power?.Trigger == null || assembled.Power.PowerTask != null || assembled.Power.DeathrattleTask != null)
+                throw new ArgumentException("Passive composition requires an audited continuous trigger.");
+            var definition = Cards.FromId("BE_004p").Clone();
+            definition.Power = assembled.Power;
+            definition.Text = assembled.Text;
+            definition.Tags[AssembleRules.FirstHalf] = assembled[AssembleRules.FirstHalf];
+            definition.Tags[AssembleRules.SecondHalf] = assembled[AssembleRules.SecondHalf];
+            var power = (HeroPower)Entity.FromCard(controller, definition, new EntityData { [GameTag.CREATOR] = source.Id });
+            controller.SetasideZone.Add(controller.Hero.HeroPower);
+            controller.Hero.HeroPower = power;
+            EnrollPowerAuras(controller, power);
+            return power;
+        }
+
+        private static void ActivatePowerTrigger(HeroPower power)
+        {
+            if (power.ActivatedTrigger != null || power.Power?.Trigger == null) return;
+            power.Power.Trigger.Activate(power);
+            if (power.Card.Id != "BE_004p") return;
+            var controller = power.Controller;
+            var assembled = Cards.FromAssetId(power.Card[AssembleRules.FirstHalf]);
+            if (assembled.CantBeTargetedBySpells || assembled.DivineShield) {
+                var grant = Cards.FromId("BE_044e").Clone();
+                grant.Power = new Power {
+                    Aura = assembled.CantBeTargetedBySpells ? new Aura(AuraType.ATTACHED, Effects.CantBeTargetedBySpellsAndHeroPowers) : null,
+                    Enchant = assembled.DivineShield ? new Enchant(new Effect(GameTag.DIVINE_SHIELD, EffectOperator.SET, 1)) : null
+                };
+                // The grant owns cleanup even when presentation history is disabled.
+                // "Assembled with {0}" (builder 23) names the half that lent the keyword: a stored copy, made first so the grant's first
+                // snapshots carry its id. The hero power is on the board but its halves are not shown to the opponent: owner only.
+                var half = PayloadRules.PrepareCard(controller, assembled);
+                var actor = Enchantment.GetInstance(controller, power, controller.Hero, grant, 0, 0, half.Id);
+                PayloadRules.Bind(actor, 1, half, PayloadPolicy.Copy | PayloadPolicy.Silence | PayloadPolicy.ShowOwner);
+                grant.Power.Aura?.Activate(actor);
+                grant.Power.Enchant?.ActivateTo(controller.Hero);
+                controller.Game.AuraUpdate();
+            }
+        }
+
+        internal static void DetachPower(HeroPower power)
+        {
+            // An inactive clone's zone assignment must not detach or refresh the live power.
+            if (power == null || power.Controller.Hero?.HeroPower != power) return;
+            power.RevokeExtraUse();
+            power.ActivatedTrigger?.Remove();
+            if (HasInstalledAura(power) && power.OngoingEffect != null)
+            {
+                power.OngoingEffect.Remove();
+                power.Game.AuraUpdate();
+            }
+            if (power.Card.Id != "BE_004p") return;
+            power.OngoingEffect?.Remove();
+            foreach (var actor in power.Controller.Hero.AppliedEnchantments?.Where(e => e.Creator?.Id == power.Id
+                && e.Card.Id == "BE_044e").ToArray() ?? Array.Empty<Enchantment>()) {
+                foreach (var effect in actor.Power.Enchant?.Effects ?? Array.Empty<IEffect>()) effect.RemoveFrom(actor.Target);
+                actor.Remove();
+            }
+            power.Game.AuraUpdate();
+        }
+
+        public static HeroPower InstallSecondary(Controller controller, IEntity source, string id)
+        {
+            var existing = controller.HeroPowers.FirstOrDefault(p => p.Card.Id == id);
+            if (existing != null) return existing;
+            // Exactly two native slots. Replacement is explicit; never create an unreachable third power.
+            if (controller.SecondaryHeroPower != null) return null;
+            var power = (HeroPower)Entity.FromCard(controller, Cards.FromId(id), new EntityData {
+                [GameTag.CREATOR] = source.Id, [GameTag.DISPLAYED_CREATOR] = source.Id, [SecondaryIndex] = 1
+            });
+            controller[SecondaryEntity] = power.Id;
+            EnrollPowerAuras(controller, power);
+            CardSets.Client.Sets.MugZee.Refresh(controller);
+            return power;
+        }
+
+        public static void SwapForTwoUses(Controller controller, IEntity source)
+        {
+            var current = controller.Hero.HeroPower;
+            int original = IsSulfuras(current) && current[ReturnPower] != 0 ? current[ReturnPower] : current.Id;
+            var power = (HeroPower)Entity.FromCard(controller, Cards.FromId("TLC_632t"), new EntityData {
+                [GameTag.CREATOR] = source.Id, [ReturnPower] = original
+            });
+            controller.SetasideZone.Add(current);
+            controller.Hero.HeroPower = power;
+            EnrollPowerAuras(controller, power);
+        }
+
+        internal static void DetachPowerAuras(HeroPower power)
+        {
+            foreach (var aura in LeafAuras(power.Game.Auras).Where(a =>
+                a.Type == AuraType.HEROPOWER || a.Type == AuraType.OP_HEROPOWER).ToArray())
+                aura.DeApply(power);
+        }
+
+        public static void EnrollPowerAuras(Controller c, HeroPower power)
+        {
+            ActivatePowerTrigger(power);
+            if (HasInstalledAura(power) && power.OngoingEffect == null && power.Power?.Aura != null)
+            {
+                power.Power.Aura.Activate(power);
+                c.Game.AuraUpdate();
+            }
+            foreach (var aura in LeafAuras(c.Game.Auras).Where(a =>
+                a.Type == AuraType.HEROPOWER && a.Owner.Controller == c ||
+                a.Type == AuraType.OP_HEROPOWER && a.Owner.Controller.Opponent == c).ToArray())
+                if (!aura.AppliedEntities.Contains(power)) aura.EntityAdded(power);
+        }
+
+        private static IEnumerable<Aura> LeafAuras(IEnumerable<IAura> auras)
+        {
+            foreach (var item in auras)
+            {
+                if (item is Aura leaf) yield return leaf;
+                else if (item is MultiAura multi && multi.On)
+                    foreach (var child in LeafAuras(multi)) yield return child;
+            }
+        }
+
+        private static bool IsSulfuras(HeroPower power) => power.Card.Id == "TLC_632t" || power.Card.Id == "TLC_632t2";
+        public static void AfterUse(HeroPower power)
+        {
+            var c = power.Controller;
+            if (c.Hero.HeroPower != power || !IsSulfuras(power) || power[ReturnPower] == 0) return;
+            if (power.Card.Id == "TLC_632t")
+            {
+                // Both definitions have identical stats/recipes; only remaining-use text changes.
+                power.Card = Cards.FromId("TLC_632t2");
+                c.Game.Facts.AdmitDefinition(power.Card);
+                if (c.Game.History) c.Game.PowerHistory.Add(new PowerHistoryChangeEntity {
+                    CardId = power.Card.Id, Entity = PowerHistoryBuilder.FullEntity(power).Entity
+                });
+            }
+            else if (c.Game.IdEntityDic.TryGetValue(power[ReturnPower], out var saved) && saved is HeroPower original
+                && original.Controller == c && original.Zone == c.SetasideZone)
+            {
+                c.SetasideZone.Add(power);
+                c.SetasideZone.Remove(original);
+                original[GameTag.ZONE] = (int)Zone.PLAY;
+                original.IsExhausted = false;
+                c.Hero.HeroPower = original;
+                EnrollPowerAuras(c, original);
+                c.Game.AuraUpdate();
+            }
+        }
+
+        public static int PortalMagnitude(Controller c) => Math.Max(1, ImbueRules.Count(c));
+        public static void RefreshPortals(Controller c)
+        {
+            // Runs per player on every aura update: indexed scan, no iterator chain.
+            RefreshPortals(c.HandZone, c);
+            RefreshPortals(c.DeckZone, c);
+        }
+
+        private static void RefreshPortals(SabberStoneCore.Model.Zones.Zone<IPlayable> zone, Controller c)
+        {
+            for (int i = 0; i < zone.Count; i++)
+            {
+                var portal = zone[i];
+                if (portal.Card.Id == "EDR_445pt3" && portal[GameTag.TAG_SCRIPT_DATA_NUM_1] != PortalMagnitude(c))
+                    portal[GameTag.TAG_SCRIPT_DATA_NUM_1] = PortalMagnitude(c);
+            }
+        }
+
+        public static bool RandomTargetsActive(Controller c) => c.BoardZone.Concat(c.Opponent.BoardZone).Any(m =>
+            (m.Card.Id == "CORE_CFM_670" || m.Card.Id == "CFM_670") && !m.IsSilenced && !m.IsDormant && !m.ToBeDestroyed);
+
+        /// <summary>The Poisoned Blade (AT_034) currently equipped by <paramref name="owner"/>, or null.</summary>
+        internal static Weapon EquippedPoisonedBlade(Controller owner) =>
+            owner.Hero?.Weapon is Weapon blade && blade.Card.Id == "AT_034" ? blade : null;
+
+        /// <summary>Every Hero Power activation charges the equipped Poisoned Blade +1 Attack (AT_034) instead of its own equip.</summary>
+        internal static void ApplyPoisonedBlade(Game game, Controller owner, HeroPower power, Weapon blade)
+        {
+            if (blade != null && owner.Hero?.Weapon == blade && !blade.ToBeDestroyed && game.State != State.COMPLETE)
+                Generic.AddEnchantmentBlock(game, Cards.FromId("AT_034e"), power, blade, 0, 0, 0);
+        }
+
+        public static string PowerId(CardClass heroClass) =>
+            Cards.FromAssetId(Cards.HeroCard(heroClass)[GameTag.HERO_POWER]).Id;
+
+        public static bool Trigger(Controller controller, IEntity source, CardClass heroClass, ICharacter target = null)
+        {
+            var game = controller.Game;
+            if (target != null && (target.Game != game || !game.IdEntityDic.TryGetValue(target.Id, out var known)
+                || !ReferenceEquals(known, target))) return false;
+            var card = Cards.FromId(PowerId(heroClass));
+            // shortcut: temporary power packet order is untraced; revisit after a retail Larva trace.
+            var power = (HeroPower)Entity.FromCard(controller, card, new EntityData {
+                [GameTag.CREATOR] = source.Id, [GameTag.DISPLAYED_CREATOR] = source.Id
+            }, controller.SetasideZone);
+            // Larva chooses its Combo target as a minion; triggering a power does not retarget it.
+            if (!(source is Minion minion ? minion.IsValidPlayTarget(target) : power.IsValidPlayTarget(target)))
+            {
+                controller.GraveyardZone.Add(controller.SetasideZone.Remove(power));
+                return false;
+            }
+            var previousEvent = game.CurrentEventData;
+            game.TaskQueue.StartEvent();
+            try
+            {
+                game.CurrentEventData = new EventMetaData(power, target);
+                RepeatRules.BeginHeroPowerEffect(controller);
+                var blade = EquippedPoisonedBlade(controller);
+                if (power.IsPlayableByCardReq) power.ActivateTask(PowerActivation.POWER, target);
+                game.ProcessTasks();
+                ApplyPoisonedBlade(game, controller, power, blade);
+            }
+            finally
+            {
+                RepeatRules.EndHeroPowerEffect(controller);
+                game.TaskQueue.EndEvent();
+                controller.GraveyardZone.Add(controller.SetasideZone.Remove(power));
+                game.CurrentEventData = previousEvent;
+            }
+            return true;
+        }
+    }
+}
