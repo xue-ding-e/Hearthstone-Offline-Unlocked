@@ -55,9 +55,11 @@ internal static class UiCheck
         ApplicationConfiguration.Initialize();
         Application.SetDefaultFont(new Font("Microsoft YaHei UI", 10f));
         Application.SetUnhandledExceptionMode(UnhandledExceptionMode.ThrowException);
+        bool realWindow = args is ["--linked-window"];
+        if (realWindow) SeatForm.RequirePrivateGame();
         var root = Directory.CreateTempSubdirectory("solo-ui-");
         DisplaySettings.Root = root.FullName;
-        using var stop = new CancellationTokenSource(TimeSpan.FromSeconds(420));
+        using var stop = new CancellationTokenSource(TimeSpan.FromSeconds(realWindow ? 630 : 420));
         using var host = new GameServer(new(IPAddress.Loopback, 0, Path.Combine(root.FullName, "runtime")));
         var ep = host.Start();
         var server = Task.Run(() => host.RunAsync(stop.Token));
@@ -79,7 +81,11 @@ internal static class UiCheck
             }
             a.Shown += async (_, _) =>
             {
-                try { await SeatForm.Drive(a, b, root.FullName, capture, stop.Token); }
+                try
+                {
+                    if (realWindow) await SeatForm.CheckPrivateGame(a, b, root.FullName, stop.Token);
+                    else await SeatForm.Drive(a, b, root.FullName, capture, stop.Token);
+                }
                 catch (Exception error) { failure = error; }
                 finally { b.Close(); a.Close(); }
             };

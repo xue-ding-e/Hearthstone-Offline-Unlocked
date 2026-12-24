@@ -1,9 +1,9 @@
 {
-  "tag": "runtime-v0.9.0-preview.6",
-  "version": "0.9.0-preview.6",
-  "source_revision": "8ca2fcebed5cb0c85e50ffa8588e612769fc97d4",
-  "sha256": "c384cd597f11aa1477b180f76b3dea4b7efa52b513642909c3e3103dbe8018a9",
+  "tag": "runtime-v0.9.0-preview.7",
+  "version": "0.9.0-preview.7",
+  "source_revision": "4137265b1da8cbcaa5101110728109c05e42e163",
+  "sha256": "f391ffac9971c96a582cee53fa716bc8fc19d15cdf2b9956b06bbcb30453b8ad",
   "rules_sha256": "275f822698b64f582069753e37fc9220ed58b171cdf0f6fbdae319c797842352",
-  "plugin_sha256": "ed5420399f135ff5ee6c94740ea45afd738edfd33fc94b0f8316df70ef0341a3",
+  "plugin_sha256": "a052c8378e6bcf707491e9429175794fa4a2a40b66bc12d819dbf7aa55677763",
   "launcher_sha256": "445e621da182bd8d2ecf3663d92baede26b22fb7fb7486e89767fde9e969b517"
 }

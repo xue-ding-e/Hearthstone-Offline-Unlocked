@@ -2,7 +2,7 @@
 
 A community fork of [SoloStone](https://github.com/KeyStarr/SoloStone) for offline play, a full supported collection and private LAN matches. The [Chinese quick start](../README.md) and [operator guide](SERVER-OPERATIONS.md) cover the current preview.
 
-**[Download the Windows launcher](https://github.com/xue-ding-e/Hearthstone-Offline-Unlocked/releases/download/platform-v0.9.0-preview.6/SoloStone-Play.exe)** · [Release assets and checksums](https://github.com/xue-ding-e/Hearthstone-Offline-Unlocked/releases)
+**[Download the Windows launcher](https://github.com/xue-ding-e/Hearthstone-Offline-Unlocked/releases/download/platform-v0.9.0-preview.7/SoloStone-Play.exe)** · [Release assets and checksums](https://github.com/xue-ding-e/Hearthstone-Offline-Unlocked/releases)
 
 The Windows launch menu is currently in Chinese. The game can use its installed language. Choose the entry that fits your setup.
 

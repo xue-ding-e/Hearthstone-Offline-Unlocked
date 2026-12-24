@@ -28,9 +28,19 @@ public static partial class SeatChannel
 
     private static void PathCheck(string directory)
     {
-        var info = new DirectoryInfo(directory);
-        for (; info != null; info = info.Parent)
+#if SOLOSTONE_PLUGIN
+        // The launcher verified the full path before creating the AppContainer. Inside it, only the
+        // installed copy is visible. Require its exact reports directory, then check every component
+        // through the trusted install root using the same boundary as the game save guard.
+        string? root = global::InstallerRuntime.SandboxRoot;
+        if (string.IsNullOrEmpty(root) ||
+            !global::SoloStone.Safety.Same(Path.GetFullPath(directory), Path.Combine(root!, "reports", Folder)))
+            throw new InvalidDataException("wrong_link_directory");
+        global::SoloStone.Safety.NoLinks(directory);
+#else
+        for (var info = new DirectoryInfo(directory); info != null; info = info.Parent)
             if ((info.Attributes & FileAttributes.ReparsePoint) != 0) throw new InvalidDataException("linked_folder");
+#endif
     }
 
     private static void Write(string directory, string name, Action<BinaryWriter> encode)

@@ -7,7 +7,7 @@
 下面的命令只在内网 Linux 构建节点的临时工作区运行。先把工具和离线依赖放在内网，只读提供原始单机输入包。每项独立任务都要从同一提交创建自己的目录，切勿在开发者的游戏安装目录或长期工作树上运行打包。
 
 ```bash
-export SOLOSTONE_SANDBOX_BUNDLE=/inputs/HOU-OfflineRuntime-0.9.0-preview.6.zip
+export SOLOSTONE_SANDBOX_BUNDLE=/inputs/HOU-OfflineRuntime-0.9.0-preview.7.zip
 export NUGET_PACKAGES=/work/nuget
 export SOLOSTONE_TEST_JOBS=2
 bash .ci/lan.sh doctor
@@ -20,12 +20,12 @@ bash .ci/lan.sh verify server/publish/release
 ```bash
 export SOLOSTONE_LAN_ENDPOINT="${LAN_IP:?请先指定局域网 IP}:17890"  # 替换为玩家实际连接的内网地址
 export SOLOSTONE_DOWNLOAD_PORT=17891
-bash .ci/lan.sh release platform-v0.9.0-preview.6
+bash .ci/lan.sh release platform-v0.9.0-preview.7
 ```
 
 ## 公开发行与内网版分离
 
-在新工作区运行 `bash .ci/lan.sh public platform-v0.9.0-preview.6`。入口会执行完整 CI，强制将**公开程序的默认地址**设为回环地址，移除私有下载配置，并且不生成绑定内网版本目录的轻量下载器。输出 11 件文件，其中 7 个程序有独立摘要。把程序运行输入包 `HOU-OfflineRuntime-0.9.0-preview.6.zip` 和[对应清单](../.ci/offline-runtime.json)一起保留。它包含自研二进制和加载器，不含游戏本体。
+在新工作区运行 `bash .ci/lan.sh public platform-v0.9.0-preview.7`。入口会执行完整 CI，强制将**公开程序的默认地址**设为回环地址，移除私有下载配置，并且不生成绑定内网版本目录的轻量下载器。输出 11 件文件，其中 7 个程序有独立摘要。把程序运行输入包 `HOU-OfflineRuntime-0.9.0-preview.7.zip` 和[对应清单](../.ci/offline-runtime.json)一起保留。它包含自研二进制和加载器，不含游戏本体。
 
 公开制品实际发布前，须在持有者受信设备核对输出、源代码和本机游戏验收记录。安装器 Windows 桌面集成测试可在 Linux 编译，在 Windows 桌面执行。只有个人验收机使用游戏引用。仓库不会通过托管流水线自动上传任何文件。
 
@@ -73,6 +73,16 @@ pwsh -NoProfile -File .ci/private-e2e.ps1 -Mode Smoke
 游戏验收支持 `-Mode Smoke-Unlocked`。它要求独立空白工作副本，检查全解锁、金色优先和自动进入主界面。主页持续空闲十秒并正常退出后，本轮自动生成的资料移动到该副本的 `smoke-history`。检测到已有进度会直接停止。程序版更新可以使用 `installer/private_kit.py assemble --reuse` 复用先前已经解压的原始资源，每个版本有独立运行副本。
 
 原始写入器互操作性检查分两步。无游戏节点执行 `dotnet run -c Release --project server/tests/SoloStone.Server.Rules.Tests -- --deck-vectors OUTPUT.json`。在 Windows 上执行 `powershell.exe -NoProfile -File tools/verify_deckstrings.ps1 -Client GAME_DIRECTORY -Vectors OUTPUT.json`，逐行比较原始版本写出的裸代码。工具只使用项目数据生成的输入，结果仅记录汇总。
+
+### F6 和 F9 的真实窗口验收
+
+在 Windows 私人验收目录启动已安装的畅玩版并等待主界面，使用一次性测试资料。测试入口检查正在运行的游戏必须是指定副本。将 `HOU_PRIVATE_COPY` 指向该版本的 `work/SoloStoneMods`，不要选择玩家日常使用的目录。在 Windows 上执行以下命令，或者在 Linux 上构建同一项目，再把纯测试程序集交给装有 .NET 10 Windows Desktop 的验收机运行。
+
+```powershell
+dotnet run -c Release --project server/tests/SoloStone.MatchLab.Tests -- --linked-window
+```
+
+测试会在回环网络启动两个临时席位并创建一次性身份。看到 `LIVE_FIXTURE_READY` 后，在真实游戏按 F6 和向右键选中一套标准牌，按 D 将其提交给桌面端。两名测试玩家会发起并接受定向邀请。等到 `LIVE_MULLIGAN_READY` 后按 F9，在真实游戏中用回车确认换牌。余下操作由测试客户端完成，并比对服务端实际收到的牌表、两端结算与私有回放。普通无游戏 CI 不执行这项交互验收。
 
 ## 离线节点的依赖
 

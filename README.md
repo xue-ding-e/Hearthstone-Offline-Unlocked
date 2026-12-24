@@ -4,7 +4,7 @@
 
 **直接开玩时，已支持的卡牌、套牌配方和外观一次解锁。** 你可以离线组牌、和电脑对战，或者在自己的局域网搭一个对战区，按固定玩家编号约战朋友。想从头收集卡牌，也可以选原版 SoloStone 进度模式。
 
-[下载 Windows 启动包](https://github.com/xue-ding-e/Hearthstone-Offline-Unlocked/releases/download/platform-v0.9.0-preview.6/SoloStone-Play.exe) · [全部版本与校验文件](https://github.com/xue-ding-e/Hearthstone-Offline-Unlocked/releases) · [玩家指南](docs/TESTER-START.md) · [部署服务器](docs/SERVER-OPERATIONS.md) · [English](docs/README.en.md)
+[下载 Windows 启动包](https://github.com/xue-ding-e/Hearthstone-Offline-Unlocked/releases/download/platform-v0.9.0-preview.7/SoloStone-Play.exe) · [全部版本与校验文件](https://github.com/xue-ding-e/Hearthstone-Offline-Unlocked/releases) · [玩家指南](docs/TESTER-START.md) · [部署服务器](docs/SERVER-OPERATIONS.md) · [English](docs/README.en.md)
 
 > 非官方、非商业社区项目，基于 [SoloStone](https://github.com/KeyStarr/SoloStone) 和 SabberStone。与暴雪娱乐、战网及其运营方没有隶属或合作关系。程序包不含官方游戏客户端、账号、原画或音频。使用原版游戏画面需要你自己的匹配客户端。
 

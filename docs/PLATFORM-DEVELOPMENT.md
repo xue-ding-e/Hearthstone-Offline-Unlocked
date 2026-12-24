@@ -31,17 +31,17 @@
 在准备好的离线节点上执行以下命令。输入文件路径和版本号按内网实际配置填写。正式运行使用新的临时工作目录，原有成品保留。
 
 ```bash
-export SOLOSTONE_SANDBOX_BUNDLE=/inputs/HOU-OfflineRuntime-0.9.0-preview.6.zip
+export SOLOSTONE_SANDBOX_BUNDLE=/inputs/HOU-OfflineRuntime-0.9.0-preview.7.zip
 export NUGET_PACKAGES=/work/nuget
 bash .ci/lan.sh doctor
 export SOLOSTONE_LAN_ENDPOINT="${LAN_IP:?请先指定局域网 IP}:17890"  # 改为实际对战地址
 export SOLOSTONE_DOWNLOAD_PORT=17891
-bash .ci/lan.sh release platform-v0.9.0-preview.6
+bash .ci/lan.sh release platform-v0.9.0-preview.7
 ```
 
 成品写入 `server/publish/release/`。归档由内网构建机负责。测试复用仓库原有 C# 逻辑，Python 用于调度、源码扫描和制品完整性校验。分片长时间无输出时按[共享节点性能说明](TESTING.md#performance-checks-on-shared-runners)区分计时波动、规则异常和缺失依赖。功能断言一律保留。
 
-要公开分发时，在另一个干净工作区用 `bash .ci/lan.sh public platform-v0.9.0-preview.6`。这个入口固定回环地址且不会生成内网轻量引导器。不要把内网成品改名后当作公开版。
+要公开分发时，在另一个干净工作区用 `bash .ci/lan.sh public platform-v0.9.0-preview.7`。这个入口固定回环地址且不会生成内网轻量引导器。不要把内网成品改名后当作公开版。
 
 ### 更新单机程序依赖
 

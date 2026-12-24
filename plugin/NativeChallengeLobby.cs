@@ -19,6 +19,7 @@ internal static class NativeChallengeLobby
     private static Guid sent, confirm;
     private static string hint = "";
     private static GUIStyle style;
+    private static string reported;
 
     internal static void Hide()
     {
@@ -83,6 +84,7 @@ internal static class NativeChallengeLobby
                     hint = "";
                 }
                 frame = next;
+                reported = null;
             }
             if (frame == null || !frame.Ready || !Application.isFocused) return true;
             if (sent == frame.Nonce)
@@ -119,7 +121,11 @@ internal static class NativeChallengeLobby
         }
         catch (Exception error) when (error is not OutOfMemoryException)
         {
+            string reason = error.GetType().Name;
+            if (reason != reported) NativeProfileSelector.Log("DIRECT_LOBBY refused " + reason);
+            reported = reason;
             hint = "操作未完成。请核对套牌、联机界面和当前模式。";
+            nextRead = now + 1;
             sent = confirm = Guid.Empty;
         }
         return true;
@@ -147,10 +153,12 @@ internal static class NativeChallengeLobby
                 style.normal.textColor = Color.white;
             }
             float width = Mathf.Min(unit * 49f, Screen.width - unit * 3), left = (Screen.width - width) / 2;
-            float y = (Screen.height - 25 * unit) / 2;
+            int rows = frame == null ? 5 : frame.Invitation.Length != 0 ? 11 : 10 + Math.Min(7, frame.Targets.Length);
+            float panel = Mathf.Min(26 * unit, (rows * 1.48f + 1.2f) * unit);
+            float y = (Screen.height - panel) / 2;
             var focus = new Color(.55f, .94f, .80f);
             GUI.color = new Color(.025f, .074f, .113f, .985f);
-            GUI.DrawTexture(new Rect(left, y, width, 25 * unit), Texture2D.whiteTexture);
+            GUI.DrawTexture(new Rect(left, y, width, panel), Texture2D.whiteTexture);
             y += unit;
             void Line(string text, Color color)
             {
