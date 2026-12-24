@@ -15,6 +15,15 @@ internal static class Program
             SoloStone.Server.Rules.RulesetCatalog.UseLocalClassicCache();
             IPEndPoint endpoint;
             bool pair, joining;
+            GatewayLogin? gateway = null;
+            if (args is [var role, "--secure-site", var hostname])
+            {
+                if (role is not ("--connect" or "--create" or "--linked" or "--pair"))
+                    throw new ArgumentException("联机入口无效。");
+                gateway = new GatewayLogin(hostname);
+                if (!gateway.Prompt()) return 0;
+                args = [role];
+            }
             if (args.Length == 0)
             {
                 using var choose = new EndpointForm();
@@ -34,7 +43,7 @@ internal static class Program
                 if (endpoint.Port == 0 || !NetworkScope.IsPrivate(endpoint.Address))
                     throw new ArgumentException("请使用本机或可信局域网对战区地址。");
             }
-            using var windows = new LabWindows(endpoint, pair, joining, args.Length > 0 && args[0] == "--linked");
+            using var windows = new LabWindows(endpoint, pair, joining, args.Length > 0 && args[0] == "--linked", gateway);
             Application.Run(windows);
             return 0;
         }
@@ -48,12 +57,12 @@ internal static class Program
     private sealed class LabWindows : ApplicationContext
     {
         private int live;
-        public LabWindows(IPEndPoint endpoint, bool pair, bool remote, bool link)
+        public LabWindows(IPEndPoint endpoint, bool pair, bool remote, bool link, GatewayLogin? gateway)
         {
             var area = Screen.PrimaryScreen!.WorkingArea;
-            var a = new SeatForm(endpoint, remote, pair);
+            var a = new SeatForm(endpoint, remote, pair, gateway: gateway);
             if (link) a.LinkFromLauncher();
-            var b = pair ? new SeatForm(endpoint, true, true) : null;
+            var b = pair ? new SeatForm(endpoint, true, true, gateway: gateway) : null;
             if (b != null)
             {
                 a.Invite += (room, mode) => { if (!b.IsDisposed) b.AcceptInvite(room, mode); };

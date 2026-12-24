@@ -1,4 +1,5 @@
 using System.Net;
+using System.Security.Cryptography;
 using SoloStone.Practice;
 using SoloStone.Server.Protocol;
 using static SoloStone.Server.Protocol.ProtocolMessageTypes;
@@ -24,19 +25,35 @@ internal static class ExternalSeat
         bool practice = args is ["--practice", _, _] or ["--practice", _, _, "standard_casual" or "classic_casual"];
         if (practice) args = ["--seat", "A", args[1], Guid.NewGuid().ToString("N"), "1", args[2],
             args.Length == 4 ? args[3] : "standard_casual"];
-        if (args is not ["--seat", "A" or "B", var address, var lane, var total, var folder, var mode]
+        bool secure = args.Length > 0 && args[0] is "--secure-seat" or "--arranged-seat";
+        bool arranged = secure && args[0] == "--arranged-seat";
+        if (args is not ["--seat" or "--secure-seat" or "--arranged-seat", "A" or "B", var address, var lane, var total, var folder, var mode]
             || !Guid.TryParseExact(lane, "N", out _) || !int.TryParse(total, out int count) || count is < 1 or > 100)
             throw new ArgumentException("--seat A|B IP:PORT TEST_ID_N GAMES RESULT_DIR MODE");
-        var endpoint = IPEndPoint.Parse(address);
-        if (!NetworkScope.IsPrivate(endpoint.Address)) throw new ArgumentException("Trusted network required");
+        var endpoint = secure ? null : IPEndPoint.Parse(address);
+        if (endpoint != null && !NetworkScope.IsPrivate(endpoint.Address)) throw new ArgumentException("Trusted network required");
+        string? access = null;
+        if (secure)
+        {
+            _ = WebSocketMatchTransport.Site(address);
+            string path = Environment.GetEnvironmentVariable("HOU_TEST_ACCESS_FILE") ?? "";
+            if (!Path.IsPathFullyQualified(path)) throw new ArgumentException("Set HOU_TEST_ACCESS_FILE to a local test credential.");
+            var input = new FileInfo(path);
+            if (input.LinkTarget != null || !input.Exists || input.Length is < 24 or > 28)
+                throw new ArgumentException("Invalid test access file.");
+            access = File.ReadAllText(path).Trim();
+            if (!WebSocketMatchTransport.ValidTicket(access)) throw new ArgumentException("Invalid test code.");
+        }
         bool creator = args[1] == "A";
         string destination = Directory.CreateDirectory(Path.Combine(folder, args[1])).FullName;
         string rule = PlayerFormats.RulesetFor(mode);
         for (int game = 0; game < count; game++)
         {
-            using var timeout = new CancellationTokenSource(TimeSpan.FromMinutes(practice ? 5 : 2));
+            using var timeout = new CancellationTokenSource(TimeSpan.FromMinutes(practice || secure ? 5 : 2));
             var ct = timeout.Token;
-            await using var client = await MatchClient.ConnectAsync(endpoint, [rule], ct, "solostone-player-sample");
+            await using var client = secure
+                ? await WebSocketMatchTransport.ConnectAsync(address, access!, [rule], ct, PlayerIdentity.AssignmentClient)
+                : await MatchClient.ConnectAsync(endpoint!, [rule], ct, "solostone-player-sample");
             string label = "test-" + lane + "-" + game;
             await client.SendAsync(Decks, new DeckListRequestDto(mode), ct);
             var pool = (await Expect(client, Decks, ct)).Read<DeckListDto>();
@@ -44,7 +61,31 @@ internal static class ExternalSeat
             Check(pool.PlatformRules?.NeedsDraft() != true, "sample_requires_ordinary_room");
             var picked = pool.Decks.FirstOrDefault(d => d.Id == (creator ? "npc-recipe-burn-mage" : "npc-zee-shaman"))
                 ?? pool.Decks[creator || pool.Decks.Count == 1 ? 0 : 1];
-            if (creator)
+            if (arranged)
+            {
+                using var key = ECDsa.Create(ECCurve.NamedCurves.nistP256);
+                await client.SendAsync(IdentityNonce, new { }, ct);
+                var nonce = (await Expect(client, IdentityNonce, ct)).Read<IdentityNonceDto>();
+                string LocalLabel(string slot) => "QA-" + lane[..12] + "-" + slot;
+                await client.SendAsync(IdentifyPlayer, PlayerIdentity.Sign(key, nonce, LocalLabel(args[1])), ct);
+                var roster = (await Expect(client, PlayerRoster, ct)).Read<RosterDto>();
+                Check(roster.Self.Id == PlayerIdentity.Id(key), "test_identity");
+                Console.WriteLine("READY scheduled test " + args[1]);
+                var notice = (await Expect(client, ChallengeNotice, ct)).Read<ChallengeNoticeDto>();
+                Check(notice.Assigned && notice.Mode == mode && notice.From.Name == LocalLabel("A") &&
+                    notice.To.Name == LocalLabel("B") && (creator ? notice.From : notice.To).Id == roster.Self.Id,
+                    "unexpected_schedule");
+                await client.SendAsync(AnswerChallenge,
+                    new ChallengeAnswerDto(notice.Id, true, picked.HeroId, picked.Cards, picked.Sideboards), ct);
+                while (true)
+                {
+                    var update = await client.ReadAsync(ct);
+                    if (update.Type == MatchReady) break;
+                    Check(update.Type == ChallengeNotice && update.Read<ChallengeNoticeDto>().Id == notice.Id, "unexpected_control");
+                }
+                Check(client.Ready!.Seat == (creator ? 1 : 2), "assigned_seat");
+            }
+            else if (creator)
             {
                 await client.SendAsync(CreateMatch, new CreateMatchRequestDto(mode, "test-a", "Seat A",
                     picked.HeroId, picked.Cards, rule, Sideboards: picked.Sideboards, ListedTitle: practice ? null : label,
@@ -63,7 +104,7 @@ internal static class ExternalSeat
                 await client.SendAsync(JoinMatch, new JoinMatchRequestDto(entry.MatchId, "test-b", "Seat B",
                     picked.HeroId, picked.Cards, picked.Sideboards, mode), ct);
             }
-            await Expect(client, MatchReady, ct);
+            if (!arranged) await Expect(client, MatchReady, ct);
             await Expect(client, RoomInfo, ct);
             string id = Guid.Parse(client.Ready!.MatchId).ToString("N");
             using var receipts = new StreamWriter(new FileStream(Path.Combine(destination, id + ".jsonl"), FileMode.CreateNew));

@@ -55,7 +55,9 @@ internal sealed partial class SeatForm : Form
                 {
                     using var timeout = CancellationTokenSource.CreateLinkedTokenSource(ct);
                     timeout.CancelAfter(TimeSpan.FromSeconds(8));
-                    await using var connection = await MatchClient.ConnectAsync(endpoint, rulesets, timeout.Token);
+                    await using var connection = gateway != null
+                        ? await gateway.ConnectAsync(rulesets, timeout.Token)
+                        : await MatchClient.ConnectAsync(endpoint, rulesets, timeout.Token, PlayerIdentity.AssignmentClient);
                     ct.ThrowIfCancellationRequested();
                     client = connection;
                     connected = true;
@@ -74,7 +76,7 @@ internal sealed partial class SeatForm : Form
                         mode.Items.AddRange(all);
                         mode.SelectedItem = all.FirstOrDefault(m => m.Id == desiredMode) ?? all[0];
                         binding = false;
-                        status.Text = offline ? "本机陪练已就绪" : "已连接   " + endpoint;
+                        status.Text = offline ? "本机陪练已就绪" : "已连接   " + EndpointLabel;
                         platform.Text = connection.Hello.PlatformRules.BanPick ? "平台启用禁选" : "可用预设由主机提供";
                         policy.Text = Policy(connection.Hello.PlatformRules);
                         await FetchDecks();
@@ -216,6 +218,7 @@ internal sealed partial class SeatForm : Form
 
     private static string ErrorText(string code) => code switch
     {
+        "already_ready" => "已确认，正在等待另一位玩家。",
         "identity_online" => "该固定玩家编号已在其他窗口上线。双窗口测试请用同机双窗口入口。",
         "invalid_identity" or "identity_expired" => "身份确认失败，请重新上线。",
         "identity_required" => "请先在好友约战页上线。",

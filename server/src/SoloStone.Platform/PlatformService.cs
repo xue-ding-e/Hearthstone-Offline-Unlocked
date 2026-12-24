@@ -197,6 +197,17 @@ public sealed partial class PlatformService : IDisposable
         }
     }
 
+    private GameServer ActiveHost(string realm)
+    {
+        var instance = Get(realm);
+        if (!instance.Running) throw new MatchException("realm_offline");
+        return instance.Host!;
+    }
+
+    public PairingDesk Pairings(string realm) { lock (gate) return ActiveHost(realm).Pairings(); }
+    public PairingView Pair(string realm, PairPlayersRequest request) { lock (gate) return ActiveHost(realm).Schedule(request); }
+    public PairingView CancelPair(string realm, Guid id) { lock (gate) return ActiveHost(realm).CancelPairing(id.ToString("N")); }
+
     public OperatorView Inspect(string realm, Guid id, bool reveal, int? revision)
     {
         lock (gate)

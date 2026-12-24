@@ -55,7 +55,7 @@ public sealed class JsonLineConnection : IMatchTransport
         }
     }
 
-    private static ProtocolEnvelope Decode(ReadOnlySpan<byte> line)
+    internal static ProtocolEnvelope Decode(ReadOnlySpan<byte> line)
     {
         if (line.EndsWith("\r"u8)) line = line[..^1];
         if (line.IsEmpty || line.Contains((byte)'\r')) throw new InvalidDataException("invalid protocol line");

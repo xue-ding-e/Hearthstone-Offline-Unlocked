@@ -78,6 +78,7 @@ internal sealed partial class MatchRegistry
             var common = Supported.Intersect(hello.RulesetIds).ToHashSet(StringComparer.Ordinal);
             if (common.Count == 0) throw new MatchException("ruleset_mismatch");
             peer.Negotiated = common;
+            peer.SupportsAssignments = hello.ClientBuild == PlayerIdentity.AssignmentClient;
             peer.Send(ProtocolMessageTypes.HelloAck, new HelloAckDto(ProtocolConstants.CurrentVersion,
                 "hou-v3-invites1", common.Order().ToArray(), Platform), msg.RequestId);
             return;
@@ -108,9 +109,13 @@ internal sealed partial class MatchRegistry
             }
             lock (admission)
             {
-                if (offers.TryGetValue(peer, out var invite) && invite.Receiver == peer && invite.Notice.Mode == request.Mode)
+                if (offers.TryGetValue(peer, out var invite) && invite.Notice.Mode == request.Mode)
                 {
-                    peer.Send(ProtocolMessageTypes.Decks, invite.Room.Preview(invited: true), msg.RequestId);
+                    var requested = MatchModeCodec.Parse(invite.Notice.Mode);
+                    var version = catalog.Identity(requested);
+                    var rights = invite.Notice.Rules;
+                    peer.Send(ProtocolMessageTypes.Decks, new DeckListDto(request.Mode, catalog.Eligible(requested, rights),
+                        EngineBuild: version.EngineBuild, CardDataVersion: version.CardDataVersion, PlatformRules: rights), msg.RequestId);
                     return;
                 }
             }

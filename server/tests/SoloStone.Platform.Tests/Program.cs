@@ -23,6 +23,7 @@ static async Task<ProtocolEnvelope> Receive(MatchClient client, string expected,
 using var timer = new CancellationTokenSource(TimeSpan.FromMinutes(2));
 var ct = timer.Token;
 var options = ProtocolJson.Options;
+await ManagedPairingChecks.Run(ct);
 var directory = Directory.CreateTempSubdirectory("solo-platform-");
 var config = new PlatformSettings(directory.FullName, 0, "127.0.0.1", 0, false);
 Guid gameId = default;

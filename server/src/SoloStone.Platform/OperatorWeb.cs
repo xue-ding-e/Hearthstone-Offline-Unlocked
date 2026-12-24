@@ -133,6 +133,11 @@ public sealed class OperatorWeb
         app.MapPost("/api/realms/{id}/power", (string id, bool enabled) =>
         { control.Power(id, enabled); return Results.Ok(); });
         app.MapGet("/api/realms/{id}/catalog/{kind}", (string id, string kind, string? q) => control.Search(id, kind, q));
+        app.MapGet("/api/realms/{id}/pairings", (string id) => control.Pairings(id));
+        app.MapPost("/api/realms/{id}/pairings",
+            (string id, SoloStone.Server.Host.PairPlayersRequest pair) => control.Pair(id, pair));
+        app.MapPost("/api/realms/{id}/pairings/{pair:guid}/cancel",
+            (string id, Guid pair) => control.CancelPair(id, pair));
         app.MapGet("/api/realms/{id}/history", (string id) => control.History(id));
         app.MapGet("/api/realms/{id}/standings", (string id) => control.Standings(id));
         app.MapGet("/api/realms/{id}/matches/{match:guid}", (string id, Guid match, bool? reveal, int? revision) =>

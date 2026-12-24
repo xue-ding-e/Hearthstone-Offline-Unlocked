@@ -5,12 +5,14 @@
   <Folder Name="/src/">
     <Project Path="src/SoloStone.MatchLab/SoloStone.MatchLab.csproj" />
     <Project Path="src/SoloStone.Platform/SoloStone.Platform.csproj" />
+    <Project Path="src/SoloStone.PlayerGateway/SoloStone.PlayerGateway.csproj" />
     <Project Path="src/SoloStone.Server.Core/SoloStone.Server.Core.csproj" />
     <Project Path="src/SoloStone.Server.Host/SoloStone.Server.Host.csproj" />
     <Project Path="src/SoloStone.Server.Protocol/SoloStone.Server.Protocol.csproj" />
     <Project Path="src/SoloStone.Server.Rules/SoloStone.Server.Rules.csproj" />
   </Folder>
   <Folder Name="/tests/">
+    <Project Path="tests/SoloStone.PlayerGateway.Tests/SoloStone.PlayerGateway.Tests.csproj" />
     <Project Path="../tests/remote-backend-logic/RemoteBackendLogicTests.csproj" />
     <Project Path="tests/SoloStone.MatchLab.Tests/SoloStone.MatchLab.Tests.csproj" />
     <Project Path="tests/SoloStone.Platform.Tests/SoloStone.Platform.Tests.csproj" />

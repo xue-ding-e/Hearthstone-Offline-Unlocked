@@ -20,6 +20,6 @@ The desktop player can import full annotated deck lists or raw v1 deckstrings. C
 
 For LAN play, use the same ruleset on both devices. Launch the platform package, then share its game endpoint (default TCP port 17890) with players. The public build defaults to loopback. Use the friends tab to opt into presence, exchange device player numbers and challenge a specific opponent. F6 opens invitations at Home, F9 is the in-game action panel and F8 toggles masked deck receipts. The experimental F10 native board requires a separately built projection server and your own references.
 
-**Network scope** is loopback and trusted LAN only. Keep the management key private. Do not expose raw match traffic to the public internet. Offline games do not require a Battle.net sign-in. The optional GitHub update notice is off by default. It never runs downloaded code.
+The default build uses loopback or a trusted LAN. An operator can [invite two specific players and run a separate HTTPS/WSS gateway](INVITED-MATCHES.md) for external testers. Both players must confirm. Keep the management key and console private. Do not expose the unencrypted match port to the internet. Offline games do not require a Battle.net sign-in. The optional GitHub update notice is off by default. It never runs downloaded code.
 
 This unofficial non-commercial project does not include the Hearthstone client or assets and cannot change official accounts. See [licences](../NOTICE), [build notes](BUILDING.md), [maintenance](FORK-MAINTENANCE.md) and [protocol](PLAYER-PROTOCOL.md).

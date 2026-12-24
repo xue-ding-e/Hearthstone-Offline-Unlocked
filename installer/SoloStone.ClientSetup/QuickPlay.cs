@@ -5,6 +5,7 @@ using System.Drawing;
 using System.IO;
 using System.Net;
 using System.Reflection;
+using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
 using System.Windows.Forms;
@@ -15,6 +16,8 @@ internal sealed class QuickPlay : Form
 {
     private static readonly string Offline = Path.Combine(ClientSetup.AppData, "SoloStoneClients", "Practice");
     private static readonly string Players = Path.Combine(ClientSetup.AppData, "SoloStoneClients", "Player");
+    private static readonly string? TestSite = Assembly.GetExecutingAssembly()
+        .GetCustomAttributes<AssemblyMetadataAttribute>().FirstOrDefault(m => m.Key == "TestSite")?.Value;
     private readonly TextBox address = new() { Width = 248, BorderStyle = BorderStyle.FixedSingle };
     private readonly Label note = new() { AutoSize = true, MaximumSize = new Size(520, 0), ForeColor = Color.FromArgb(67, 89, 107) };
     private readonly ProgressBar meter = new() { Width = 504, Height = 8 };
@@ -53,7 +56,9 @@ internal sealed class QuickPlay : Form
                 Practice(Path.Combine(temp, "d"), _ => { }, default) == drill &&
                 Player(Path.Combine(temp, "p"), _ => { }, default) == player &&
                 ClientSetup.Extract(Path.Combine(temp, "s"), _ => { }, default) == sandbox &&
-                QuickProfile.Arguments("--connect", endpoint).EndsWith(" " + endpoint.Port) ? 0 : 1;
+                QuickProfile.Arguments("--connect", endpoint).EndsWith(" " + endpoint.Port) &&
+                PlayerArgs("--linked", endpoint) == (TestSite == null ? QuickProfile.Arguments("--linked", endpoint)
+                    : "--linked --secure-site " + TestSite) ? 0 : 1;
         }
         finally { Directory.Delete(temp, true); }
     }
@@ -110,11 +115,12 @@ internal sealed class QuickPlay : Form
         Add(new Label { AutoSize = true, MaximumSize = new Size(508, 0),
             Text = "畅玩模式无需选档，自动保留套牌和偏好。主界面按 F7 可调整全卡、外观、金色优先、金币和粉尘。原版进度独立保存。" });
         Add(new Label { AutoSize = true, Text = "联机对战", Font = new Font(Font.FontFamily, 12, FontStyle.Bold) });
-        address.Text = endpoint.ToString();
+        address.Text = TestSite ?? endpoint.ToString();
+        address.ReadOnly = TestSite != null;
         var row = new FlowLayoutPanel { WrapContents = false, AutoSize = true };
         row.Controls.Add(new Label { AutoSize = true, Anchor = AnchorStyles.Left, Text = "对战区" });
         row.Controls.Add(address);
-        row.Controls.Add(new Label { AutoSize = true, Anchor = AnchorStyles.Left, Text = "已预填，可修改" });
+        row.Controls.Add(new Label { AutoSize = true, Anchor = AnchorStyles.Left, Text = TestSite == null ? "已预填，可修改" : "加密测试服" });
         Add(row);
         Button Key(string text, string mode, bool primary = false)
         {
@@ -169,6 +175,19 @@ internal sealed class QuickPlay : Form
     {
         var tag = ReleaseNotice.Current;
         if (ReleaseNotice.Parse(tag) == null) return;
+        if (TestSite != null)
+        {
+            _ = QuickProfile.TargetArguments("--connect", new IPEndPoint(IPAddress.Loopback, 17890), TestSite);
+            var url = new UriBuilder(Uri.UriSchemeHttps, TestSite) { Path = "/hs/" }.Uri.AbsoluteUri;
+            var site = new LinkLabel { AutoSize = true, Text = tag + "  ·  从测试服下载更新" };
+            site.LinkClicked += (_, _) =>
+            {
+                try { Process.Start(new ProcessStartInfo(url) { UseShellExecute = true }); }
+                catch (Exception) { note.Text = url; }
+            };
+            add(site);
+            return;
+        }
         var parent = Path.Combine(ClientSetup.AppData, "SoloStoneClients");
         var setting = Path.Combine(parent, "github-version-check.opt-in");
         var auto = new CheckBox { AutoSize = true, Text = "打开时检查 GitHub 更新", Checked = Preference(parent, setting) };
@@ -222,11 +241,14 @@ internal sealed class QuickPlay : Form
         if (auto.Checked && Environment.GetCommandLineArgs().Length == 1) Shown += async (_, _) => await Query();
     }
 
+    private IPEndPoint MatchAddress() => TestSite == null ? QuickProfile.Parse(address.Text) : new IPEndPoint(IPAddress.Loopback, 17890);
+    private static string PlayerArgs(string mode, IPEndPoint endpoint) => QuickProfile.TargetArguments(mode, endpoint, TestSite);
+
     private async Task Link(IPEndPoint endpoint, IProgress<int> progress)
     {
         note.Text = "正在连接游戏内联机助手…";
         var exe = await Task.Run(() => Player(Players, progress.Report, cancel.Token));
-        Process.Start(new ProcessStartInfo(exe, QuickProfile.Arguments("--linked", endpoint))
+        Process.Start(new ProcessStartInfo(exe, PlayerArgs("--linked", endpoint))
             { UseShellExecute = false, WorkingDirectory = Path.GetDirectoryName(exe)! });
     }
 
@@ -249,7 +271,7 @@ internal sealed class QuickPlay : Form
             else if (mode == "--solo" || mode == "--unlocked" || mode == "--linked")
             {
                 bool full = mode != "--solo";
-                var server = mode == "--linked" ? QuickProfile.Parse(address.Text) : null;
+                var server = mode == "--linked" ? MatchAddress() : null;
                 if (!ClientSetup.AlreadyPrepared)
                 {
                     string? suggested = null;
@@ -276,17 +298,17 @@ internal sealed class QuickPlay : Form
                 ClientSetup.Start(exe, full);
                 if (server != null) await Link(server, progress);
             }
-            else if (mode == "--companion") await Link(QuickProfile.Parse(address.Text), progress);
+            else if (mode == "--companion") await Link(MatchAddress(), progress);
             else
             {
-                var endpoint = QuickProfile.Parse(address.Text);
-                string args = QuickProfile.Arguments(mode, endpoint);
+                var endpoint = MatchAddress();
+                string args = PlayerArgs(mode, endpoint);
                 note.Text = "正在校验并准备桌面玩家…";
                 string exe = await Task.Run(() => Player(Players, progress.Report, cancel.Token));
                 if (shortcuts.Checked)
                 {
-                    ClientSetup.Shortcuts(exe, "SoloStone 进入大厅", QuickProfile.Arguments("--connect", endpoint), Players);
-                    ClientSetup.Shortcuts(exe, "SoloStone 创建房间", QuickProfile.Arguments("--create", endpoint), Players);
+                    ClientSetup.Shortcuts(exe, TestSite == null ? "SoloStone 进入大厅" : "炉石测试服 进入大厅", PlayerArgs("--connect", endpoint), Players);
+                    ClientSetup.Shortcuts(exe, TestSite == null ? "SoloStone 创建房间" : "炉石测试服 创建房间", PlayerArgs("--create", endpoint), Players);
                 }
                 Process.Start(new ProcessStartInfo(exe, args)
                 { UseShellExecute = false, WorkingDirectory = Path.GetDirectoryName(exe)! });

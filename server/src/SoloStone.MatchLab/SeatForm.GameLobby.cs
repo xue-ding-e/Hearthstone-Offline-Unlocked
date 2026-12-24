@@ -24,9 +24,7 @@ internal sealed partial class SeatForm
             p.Name + "    " + p.Id).ToArray();
         var selected = (deck.SelectedItem as DeckItem)?.Deck;
         string title = Drafting ? "进房后禁选" : selected?.Name ?? "请选择套牌";
-        string prompt = invitation == null ? "" : Receiving
-            ? "收到  " + invitation.From.Name + "  ·  " + invitation.From.Id
-            : "已邀请  " + invitation.To.Name + "  ·  " + invitation.To.Id;
+        string prompt = invitation == null ? "" : InvitationLabel + "  " + Rival!.Name + "  ·  " + Rival.Id;
         bool ready = pending == null && !composing && Mode.Id == loaded && (selected != null || Drafting || invitation != null)
             && RoomId == null && !practice.Checked;
         bool useDeck = !Drafting && (invitation == null || Receiving) && CanEdit();

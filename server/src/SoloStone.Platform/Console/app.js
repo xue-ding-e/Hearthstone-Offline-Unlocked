@@ -1,10 +1,13 @@
 'use strict';
 const $ = id => document.getElementById(id);
-const labels = { live: '运行概览', policy: '对战区规则', history: '对局回放', standings: '天梯记录' };
+const labels = { live: '运行概览', pairings: '指定对战', policy: '对战区规则', history: '对局回放', standings: '天梯记录' };
 const phases = { waiting_for_players: '等待加入', mulligan: '起手换牌', main_turn: '对战中', choice: '正在选择',
   ban: '禁用中', pick: '挑选中', building:'双方组牌', finished: '已结束', incomplete: '未结算', unreadable: '无法读取' };
 const modes = { standard_casual: '标准普通', standard_ranked: '标准天梯', wild_ranked: '狂野天梯', classic_casual: '经典 2014' };
-const errors = { active_rooms: '仍有对局或等待中的房间。请先暂停开房，待所有房间结束后停服。',
+const errors = { player_offline: '指定玩家已经离线。', player_busy: '玩家正在对局或等待邀约。', challenge_self: '请选择两名不同的玩家。',
+  assignment_not_supported:'玩家使用的程序版本过旧。', challenge_not_found:'找不到该邀请，请刷新。', realm_offline:'请先启动此对战区。',
+  admissions_paused:'对战区暂停开房。', ruleset_mismatch:'双方没有匹配的规则版本。', request_id_reused:'请求编号已经用于另一场比赛。',
+  active_rooms: '仍有对局或等待中的房间。请先暂停开房，待所有房间结束后停服。',
   invalid_realm: '请检查标识、端口及本机内网地址。', bind_failed: '端口已占用，或该 IP 不属于本机。',
   duplicate_or_excess_realm: '标识已存在或对战区数量达到上限。', match_not_found: '找不到这场对局。',
   unknown_banned_card: '存在无法识别的卡牌 ID。', unknown_banned_deck: '存在不属于本区的套牌 ID。',
@@ -46,6 +49,7 @@ function notice(message, bad = false) {
 }
 function lock() {
   key = '';
+  pairingChoices.clear();
   sessionStorage.removeItem('ss.auth');
   version++;
   matchId = '';
@@ -140,6 +144,64 @@ function live(realm) {
       ' 个   ·   禁用套牌 ' + (r.banned_decks || []).length + ' 套'),
     pill(r.hero_ban_pick ? '强制职业禁选，选后自组牌' : r.ban_pick ? '强制预设禁选' : '允许自由组牌，房主可追加禁选'));
   $('content').replaceChildren(panel,rules);
+}
+const pairingChoices = new Map();
+function pairings(realm, desk) {
+  const id = realm.settings.id;
+  const endpoint = base() + '/pairings';
+  const preferences = pairingChoices.get(id) || {first:'', second:'', mode:'standard_casual', draft:''};
+  pairingChoices.set(id, preferences);
+  const form = box('panel', el('h2','安排两名玩家对战'),
+    el('p','选择同区上线的两名玩家。双方各自选牌并确认后开局，未确认的邀请 90 秒后自动取消。'));
+  const grid = box('pair-grid');
+  const choices = {};
+  function field(label,name,entries) {
+    const wrap = el('label',label);
+    const select = el('select');
+    choices[name] = select;
+    for (const [value,text,disabled] of entries) {
+      const option = new Option(text,value);
+      option.disabled = !!disabled;
+      select.append(option);
+    }
+    if (entries.some(([value,,busy])=>value===preferences[name]&&!busy)) select.value = preferences[name];
+    select.onchange = () => {preferences[name] = select.value; preferences.retry = null;};
+    wrap.append(select);
+    grid.append(wrap);
+  }
+  const list = [['','选择已上线玩家'],...desk.players.map(p=>[p.id,p.name+' · '+p.id+(p.busy?' · 忙碌':''),p.busy])];
+  field('座位 A','first',list);
+  field('座位 B','second',list);
+  field('对战模式','mode',desk.modes.map(m=>[m,modes[m]||m]));
+  const rules = realm.settings.rules;
+  field('对战限制','draft',[['',rules.hero_ban_pick?'继承职业禁选':rules.ban_pick?'继承套牌禁选':'继承对战区规则'],
+    ['hero','职业禁选',rules.ban_pick],['deck','预设套牌禁选',rules.hero_ban_pick]]);
+  const send = click('发送对战邀请',async()=>{
+    const player_a=choices.first.value, player_b=choices.second.value;
+    if(!player_a || !player_b || player_a===player_b) throw Error('请选择两个不同的在线玩家。');
+    if(!preferences.retry) preferences.retry=crypto.randomUUID().replaceAll('-','');
+    const body={request_id:preferences.retry,player_a,player_b,mode:choices.mode.value,
+      rules:{ban_pick:choices.draft.value==='deck',hero_ban_pick:choices.draft.value==='hero'}};
+    const created=await api(endpoint,body);
+    preferences.retry=null;
+    notice('邀请已发送，编号 '+created.id.slice(0,8));
+    await refresh();
+  },'primary');
+  send.disabled=desk.players.filter(p=>!p.busy).length<2 || realm.settings.accepting===false;
+  form.append(grid,box('tools',send,pill('在线 '+desk.players.length+' 人')));
+  const states={pending:'等待确认',started:'已开局',declined:'已拒绝',cancelled:'已撤回',disconnected:'已离线',
+    expired:'已过期',policy_changed:'规则变更',operator_cancelled:'运营取消'};
+  const participant = (p,ok) => box('',el('strong',p.name),el('p',p.id.slice(0,12)),pill(ok?'已确认':'未确认',ok?'':'idle'));
+  const rows=desk.requests.map(t=>{
+    const match=realm.rooms.find(m=>m.id===t.match_id);
+    const decision=t.state==='pending'?click('取消邀约',async()=>{
+      await api(endpoint+'/'+t.id+'/cancel',{});await refresh();
+    }):t.match_id?inspectButton(match||{id:t.match_id,phase:'finished'}):'—';
+    return [pill(t.assigned?'平台':'玩家'),participant(t.player_a,t.ready_a),participant(t.player_b,t.ready_b),
+      modes[t.mode]||t.mode, t.state==='pending'?time(t.expires):'—',match?phases[match.phase]||match.phase:states[t.state]||t.state,decision];
+  });
+  $('content').replaceChildren(form,box('panel',el('h2','当前邀请和最近记录'),
+    table(['来源','座位 A','座位 B','模式','截止时间','状态','操作'],rows,['暂无约战','使用本页安排对战，或让两名玩家在客户端互相邀请。'])));
 }
 function policy(realm) {
   const s = realm.settings;
@@ -295,7 +357,8 @@ async function renderDetail() {
   area.hidden = false;
 }
 async function refresh(auto = false) {
-  if (!key || running && auto || auto && tab === 'policy') return;
+  if (!key || running && auto || auto && (tab === 'policy' ||
+      tab === 'pairings' && $('content').contains(document.activeElement) && document.activeElement.tagName==='SELECT')) return;
   const stamp = version;
   running = true;
   try {
@@ -307,6 +370,14 @@ async function refresh(auto = false) {
     renderHeader(realm);
     if (tab === 'live') live(realm);
     else if (tab === 'policy') policy(realm);
+    else if (tab === 'pairings') {
+      if (!realm.running) $('content').replaceChildren(box('empty',el('h2','对战区已停服'),el('p','启动当前区后再安排对局。')));
+      else {
+        const desk=await api(base()+'/pairings');
+        if(stamp!==version)return;
+        pairings(realm,desk);
+      }
+    }
     else if (tab === 'history') {
       const list = await api(base() + '/history');
       if (stamp !== version) return;

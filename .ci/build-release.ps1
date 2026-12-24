@@ -18,6 +18,10 @@ try {
     if ($public -and ($PlayEndpoint -cne '127.0.0.1:17890' -or !$env:SOLOSTONE_RELEASE_TAG)) {
         throw 'Public release requires the loopback default and a version tag.'
     }
+    if ($env:HOU_TESTER_HOST -and (!$public -or [Uri]::CheckHostName($env:HOU_TESTER_HOST) -ne 'Dns' -or
+        $env:HOU_TESTER_HOST -cnotmatch '^[a-z0-9](?:[a-z0-9-]*[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]*[a-z0-9])?)+$')) {
+        throw 'Expected only the tester DNS name.'
+    }
     $pack = @{ WindowsBuild = $win; LinuxBuild = $linux; OutDir = $OutDir }
     if ($PlayEndpoint -and !$SandboxBundle) { throw 'The all-in-one launcher needs the pinned sandbox runtime.' }
     if ($SandboxBundle) {

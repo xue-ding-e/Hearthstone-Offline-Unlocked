@@ -20,6 +20,7 @@
     <Reference Include="System.Drawing" />
     <Reference Include="System.IO.Compression" />
     <Reference Include="System.Net.Http" />
+    <AssemblyMetadata Include="TestSite" Value="$(HOU_TESTER_HOST)" Condition="'$(SetupRole)' == 'play' and '$(HOU_TESTER_HOST)' != ''" />
     <AssemblyMetadata Include="ProgramTag" Value="$(SOLOSTONE_RELEASE_TAG)" Condition="'$(SOLOSTONE_RELEASE_TAG)' != ''" />
     <Reference Include="System.Runtime.Serialization" />
     <Reference Include="Microsoft.CSharp" />

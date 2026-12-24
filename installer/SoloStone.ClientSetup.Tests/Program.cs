@@ -129,6 +129,14 @@ try
     File.WriteAllText(personal + ".ssclient", "");
     File.WriteAllText(personal + ".ssclient.sha256", "");
     Check(QuickProfile.Nearby(nearby.FullName) == null, "ambiguous game backup");
+    Check(QuickProfile.TargetArguments("--linked", target, "play.example.org") == "--linked --secure-site play.example.org"
+        && QuickProfile.TargetArguments("--create", target, null) == QuickProfile.Arguments("--create", target),
+        "tester endpoint selection must preserve old private modes");
+    foreach (string invalidHost in new[] { "https://play.example.org", "play.example.org extra", "play.example.org/other", "127.0.0.1" })
+    {
+        try { QuickProfile.TargetArguments("--linked", target, invalidHost); throw new InvalidDataException("untrusted target accepted"); }
+        catch (InvalidDataException e) when (e.Message != "untrusted target accepted") { }
+    }
     Console.WriteLine("PASS private endpoint selection, safe role arguments and personal input detection");
     await DownloadChecks.Run(temp.FullName);
     if (args is ["--bootstrap", var bootstrapExe, var launcherFile, var tag, var origin])

@@ -12,6 +12,7 @@ internal sealed class Peer(TcpClient client)
 
     // Accessed under MatchRegistry.admission.
     internal PlayerCardDto? Identity { get; set; }
+    internal bool SupportsAssignments { get; set; }
     internal string? Nonce { get; set; }
     internal DateTimeOffset IdentityDeadline { get; set; }
     internal DateTimeOffset InviteAfter { get; set; }

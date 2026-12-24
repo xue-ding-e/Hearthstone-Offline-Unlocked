@@ -185,6 +185,16 @@ def check_release(folder):
         with (folder / combined).open('rb') as reader:
             require(reader.read(2) == b'MZ', 'Invalid launcher')
             with mmap.mmap(reader.fileno(), 0, access=mmap.ACCESS_READ) as image:
+                tester = os.environ.get('HOU_TESTER_HOST')
+                # AssemblyMetadataAttribute prolog and length-prefixed string arguments.
+                marker = b'\x01\x00\x08TestSite'
+                if tester:
+                    host = tester.encode('ascii')
+                    length = bytes([len(host)]) if len(host) < 128 else bytes([0x80, len(host)])
+                    require(public and image.find(marker + length + host + b'\x00\x00') >= 0,
+                            'Tester gateway host was not embedded')
+                else:
+                    require(image.find(marker) < 0, 'Tester gateway metadata in regular player build')
                 for bundle in (PLAYER, SANDBOX):
                     require(image.find((folder / bundle).read_bytes()) >= 0, 'Wrong ZIP in the one-click launcher')
                 if endpoint:

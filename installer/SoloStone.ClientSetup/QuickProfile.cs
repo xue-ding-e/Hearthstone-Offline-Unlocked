@@ -45,6 +45,16 @@ internal static class QuickProfile
         return role + " " + valid.Address + " " + valid.Port.ToString(CultureInfo.InvariantCulture);
     }
 
+    internal static string TargetArguments(string role, IPEndPoint endpoint, string? testerHost)
+    {
+        var standard = Arguments(role, endpoint);
+        if (string.IsNullOrEmpty(testerHost)) return standard;
+        if (testerHost!.Length > 253 || !testerHost.Contains(".") || Uri.CheckHostName(testerHost) != UriHostNameType.Dns ||
+            !System.Text.RegularExpressions.Regex.IsMatch(testerHost, @"\A[a-z0-9.-]+\z"))
+            throw new InvalidDataException("无效的测试服地址。");
+        return role + " --secure-site " + testerHost;
+    }
+
     // A matching private backup is detected but always requires an explicit selection before import.
     internal static string? Nearby(string directory)
     {

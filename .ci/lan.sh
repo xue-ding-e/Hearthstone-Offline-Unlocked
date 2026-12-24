@@ -19,6 +19,7 @@ bash .ci/lan.sh check                   Scan, build and verify a candidate in se
 bash .ci/lan.sh tag platform-vX.Y.Z      Check a version tag, then build and verify its candidate
 bash .ci/lan.sh release platform-vX.Y.Z  Run full CI and build the same tree before handoff
 bash .ci/lan.sh public platform-vX.Y.Z   Run full CI with a neutral offline endpoint and no LAN downloader
+bash .ci/lan.sh tester platform-vX.Y.Z   Build a named HTTPS/WSS test package on the offline worker
 bash .ci/lan.sh verify [DIRECTORY]       Inspect an existing release without running it
 USAGE
     exit 0
@@ -30,10 +31,15 @@ out="$root/server/publish/release"
 # The public profile cannot inherit a workstation or private deployment address.
 if [[ $action == public ]]; then
     export SOLOSTONE_PUBLIC_RELEASE=1 SOLOSTONE_LAN_ENDPOINT=127.0.0.1:17890
-    unset SOLOSTONE_DOWNLOAD_PORT
+    unset SOLOSTONE_DOWNLOAD_PORT HOU_TESTER_HOST
     action=release
+elif [[ $action == tester ]]; then
+    [[ ${HOU_TESTER_HOST:-} =~ ^[a-z0-9][a-z0-9.-]{1,251}[a-z0-9]$ ]] || fail 'Set a single DNS name in HOU_TESTER_HOST'
+    export SOLOSTONE_PUBLIC_RELEASE=1 SOLOSTONE_LAN_ENDPOINT=127.0.0.1:17890
+    unset SOLOSTONE_DOWNLOAD_PORT
+    action=tag
 elif [[ $action != verify ]]; then
-    unset SOLOSTONE_PUBLIC_RELEASE
+    unset SOLOSTONE_PUBLIC_RELEASE HOU_TESTER_HOST
 fi
 case "$action" in
     verify)
@@ -113,6 +119,7 @@ esac
 
 accept() {
     bash .ci/cloud.sh operator
+    dotnet run -c Release --project server/tests/SoloStone.PlayerGateway.Tests
     dotnet run -c Release --project server/tests/SoloStone.Server.Protocol.Tests
     dotnet run -c Release --project server/tests/SoloStone.Server.Rules.Tests
     bash .ci/cloud.sh matches
@@ -138,4 +145,13 @@ mode=check
 if [[ $action != check ]]; then mode=tag; fi
 bash .ci/bundle.sh "$mode"
 python3 .ci/verify-release.py "$out"
+if [[ -n ${HOU_TESTER_HOST:-} ]]; then
+    gateway="$root/server/publish/gateway"
+    [[ ! -L $gateway && ! -e $gateway ]] || fail 'Use a fresh gateway destination'
+    dotnet run -c Release --project server/tests/SoloStone.PlayerGateway.Tests
+    dotnet publish server/src/SoloStone.PlayerGateway -c Release -r linux-x64 --self-contained true \
+        -p:DebugType=none -p:DebugSymbols=false -o "$gateway"
+    [[ -x $gateway/SoloStone.PlayerGateway ]] || fail 'Missing gateway executable'
+    printf 'Gateway for the private host only: %s\n' "$gateway"
+fi
 printf 'Validated candidate for local handoff: %s\n' "$out"

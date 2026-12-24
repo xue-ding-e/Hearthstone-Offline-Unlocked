@@ -1,5 +1,6 @@
 using System.Security.Cryptography;
 using System.Text;
+using System.Text.Json.Serialization;
 
 namespace SoloStone.Server.Protocol;
 
@@ -12,7 +13,10 @@ public sealed record RosterDto(PlayerCardDto Self, IReadOnlyList<PlayerCardDto> 
 public sealed record ChallengeDto(string Target, string Mode, string RulesetId, string HeroId,
     IReadOnlyList<string> Cards, IReadOnlyDictionary<string, string[]>? Sideboards = null, RoomRulesDto? Rules = null);
 public sealed record ChallengeNoticeDto(string Id, PlayerCardDto From, PlayerCardDto To, string Mode,
-    string RulesetId, RoomRulesDto Rules, DateTimeOffset Expires);
+    string RulesetId, RoomRulesDto Rules, DateTimeOffset Expires,
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)] bool Assigned = false,
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)] bool SelfReady = false,
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)] bool OtherReady = false);
 public sealed record ChallengeAnswerDto(string Id, bool Accept, string? HeroId = null, IReadOnlyList<string>? Cards = null,
     IReadOnlyDictionary<string, string[]>? Sideboards = null);
 public sealed record ChallengeEndDto(string Id, string Reason);
@@ -21,6 +25,7 @@ public sealed record ChallengeEndDto(string Id, string Reason);
 // The signed identity identifies a device for invitations on a trusted network. It does not encrypt match traffic.
 public static class PlayerIdentity
 {
+    public const string AssignmentClient = "hou-player-assignments1";
     public const string Prefix = "hou-";
     public static string Id(ECDsa key) =>
         Prefix + Convert.ToHexStringLower(SHA256.HashData(key.ExportSubjectPublicKeyInfo()).AsSpan(0, 16));

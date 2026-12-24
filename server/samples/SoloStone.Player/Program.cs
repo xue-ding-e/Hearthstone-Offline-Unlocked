@@ -17,6 +17,9 @@ try
             SoloStone.Player --probe IP:PORT
             SoloStone.Player --practice IP:PORT RESULT_DIR [standard_casual|classic_casual]
             SoloStone.Player --seat A|B IP:PORT TEST_ID_N GAMES RESULT_DIR MODE
+            SoloStone.Player --secure-seat A|B HOST TEST_ID_N GAMES RESULT_DIR MODE
+            SoloStone.Player --arranged-seat A|B HOST TEST_ID_N 1 RESULT_DIR MODE
+            Secure transports require HOU_TEST_ACCESS_FILE. Do not pass a credential on the command line.
             Use a dedicated test realm and a fresh output directory. TEST_ID_N is a shared 32-digit GUID.
             """);
         return 0;

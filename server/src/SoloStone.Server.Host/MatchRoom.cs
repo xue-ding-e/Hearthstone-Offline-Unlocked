@@ -51,10 +51,7 @@ internal sealed partial class MatchRoom
         mode = MatchModeCodec.Parse(create.Mode);
         var identity = catalog.Identity(mode);
         if (create.RulesetId != identity.RulesetId) throw new MatchException("ruleset_mismatch");
-        var policy = RoomPolicy.Normalize(create.Rules, platform);
-        catalog.ValidateBans(mode, policy);
-        if ((create.Rules?.BannedDecks ?? []).Except(catalog.Presets(mode).Select(d => d.Id)).Any())
-            throw new MatchException("unknown_banned_deck");
+        var policy = EffectivePolicy(mode, create.Rules, platform, catalog);
         if (create.Practice && (mode is not (MatchMode.StandardCasual or MatchMode.ClassicCasual)
             || title != null || policy.NeedsDraft())) throw new MatchException("practice_requires_casual");
         info = new(Id.ToString(), create.Mode, create.RulesetId, policy, identity.EngineBuild, identity.CardDataVersion, create.Practice, projection != null);
@@ -95,16 +92,25 @@ internal sealed partial class MatchRoom
         if (player.DeckCardIds == null || player.DeckCardIds.Count > 40 || player.Sideboards?.Count > 4) throw new MatchException("invalid_deck");
     }
 
+    internal static RoomRulesDto EffectivePolicy(MatchMode mode, RoomRulesDto? requested,
+        RoomRulesDto platform, RulesetCatalog catalog)
+    {
+        var policy = RoomPolicy.Normalize(requested, platform);
+        catalog.ValidateBans(mode, policy);
+        if ((requested?.BannedDecks ?? []).Except(catalog.Presets(mode).Select(d => d.Id)).Any())
+            throw new MatchException("unknown_banned_deck");
+        return policy;
+    }
+
     internal RoomRulesDto Policy => info.Rules;
 
-    public DeckListDto Preview(bool invited = false)
+    public DeckListDto Preview()
     {
         lock (gate)
         {
-            if (closed || !invited && seats[0]!.Peer == null) throw new MatchException("room_unavailable");
+            if (closed || seats[0]!.Peer == null) throw new MatchException("room_unavailable");
             if (seats[1] != null) throw new MatchException("match_full");
-            return new(info.Mode, catalog.Eligible(mode, info.Rules), invited ? null : info, info.EngineBuild,
-                info.CardDataVersion, invited ? info.Rules : null);
+            return new(info.Mode, catalog.Eligible(mode, info.Rules), info, info.EngineBuild, info.CardDataVersion);
         }
     }
 
@@ -117,7 +123,7 @@ internal sealed partial class MatchRoom
         }
     }
 
-    internal void StartChallenge(Peer sender, Peer recipient, JoinMatchRequestDto join, string request)
+    internal void StartChallenge(Peer sender, Peer recipient, JoinMatchRequestDto join, string request, bool senderLast)
     {
         lock (gate)
         {
@@ -125,11 +131,11 @@ internal sealed partial class MatchRoom
             if (closed || sender.Room != null || recipient.Room != null || seats[0]!.Peer != null || seats[1] != null)
                 throw new MatchException("player_busy");
             AdmitGuest(join);
-            Bind(sender, 1, Guid.NewGuid().ToString("N"));
-            Bind(recipient, 2, request);
+            Bind(sender, 1, senderLast ? request : Guid.NewGuid().ToString("N"));
+            Bind(recipient, 2, senderLast ? Guid.NewGuid().ToString("N") : request);
             expires = DateTimeOffset.UtcNow.AddMinutes(60);
-            Publish(sender, null);
-            Publish(recipient, request);
+            Publish(sender, senderLast ? request : null);
+            Publish(recipient, senderLast ? null : request);
         }
     }
 

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<title>炉石传说离线畅玩版 · 联机测试</title>
+<style>
+:root{color-scheme:dark;font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif;background:#081b24;color:#eef3ec}
+*{box-sizing:border-box}
+body{min-height:100vh;min-height:100svh;margin:0;display:grid;place-content:center;background:radial-gradient(ellipse at 68% 12%,#134b4f,transparent 64%),#081b24;padding:24px}
+main{width:min(540px,calc(100vw - 36px));border:1px solid #406266;border-radius:24px;background:#0a202a;padding:clamp(24px,6vw,42px);box-shadow:0 28px 90px #0005}
+.mark{width:40px;height:48px;display:grid;place-items:center;color:#ffc374;font-size:27px;border:1px solid #7cb7af;border-radius:8px;transform:rotate(-9deg)}
+header{display:flex;align-items:center;gap:18px;color:#8ae8d1;font-weight:650;font-size:15px;letter-spacing:.05em}
+h1{font-size:clamp(27px,5.5vw,39px);line-height:1.22;letter-spacing:-.045em;margin:32px 0 12px}
+p{color:#bbd0d4;margin:12px 0 22px}
+label{display:block;font-weight:600;margin-bottom:7px}
+input,button,a.primary{width:100%;font:inherit;border-radius:10px;padding:11px 14px}
+input{background:#0c2a35;color:white;border:1px solid #4d767a}
+button,a.primary{display:block;cursor:pointer;background:#75e8c9;color:#08272a;text-decoration:none;text-align:center;font-weight:750;border:0;margin:14px 0 4px}
+button:hover,a.primary:hover{background:#b0f9df}
+input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #f8ce85;outline-offset:3px}
+footer,small{display:block;font-size:13px;color:#a2bfc4}
+footer{margin-top:28px;padding-top:18px;border-top:1px solid #2a4851}
+code{display:block;user-select:all;font-size:13px;overflow-wrap:anywhere;color:#cee7ec}
+.error{color:#ffc49c;margin:8px 0 0}
+.error:empty{display:none}details{margin:18px 0 0;font-size:14px}summary{cursor:pointer;color:#97decf}
+</style>
+</head>
+<body>
+<main>
+<header><span class="mark" aria-hidden="true">✦</span>炉石传说离线畅玩版</header>
+<h1>加入联机测试</h1>
+<p>粘贴测试负责人提供的测试码。无需输入战网账号或密码。</p>
+<form action="/hs/access" method="post" autocomplete="off">
+<label for="code">测试码</label>
+<input id="code" name="code" maxlength="64" autocomplete="off" type="password" placeholder="粘贴测试码" required autofocus>
+<p class="error" role="alert">{NOTICE}</p>
+<button type="submit">进入下载页</button>
+</form>
+<footer>非官方社区测试 · 基于 SoloStone</footer>
+</main>
+</body>
+</html>

@@ -8,7 +8,13 @@ namespace SoloStone.Server.Host;
 internal sealed partial class MatchRegistry
 {
     // One directory per realm. A pending challenge has no public room number, no resume token and no journal.
-    private sealed record Offer(Peer Sender, Peer Receiver, MatchRoom Room, ChallengeNoticeDto Notice);
+    private sealed class Offer(Peer sender, Peer receiver, MatchRoom? room, ChallengeNoticeDto notice)
+    {
+        internal readonly Peer Sender = sender, Receiver = receiver;
+        internal readonly ChallengeNoticeDto Notice = notice;
+        internal MatchRoom? Room = room;
+        internal ChallengeAnswerDto? Guest;
+    }
     private readonly Dictionary<string, Peer> online = new(StringComparer.Ordinal);
     private readonly Dictionary<Peer, Offer> offers = new();
     internal int OnlineCount { get { lock (admission) return online.Count; } }
@@ -82,12 +88,8 @@ internal sealed partial class MatchRegistry
         var room = new MatchRoom(create, catalog, Platform, options.ReconnectSeconds, log, projection);
         var notice = new ChallengeNoticeDto(Guid.NewGuid().ToString("N"), me, other.Identity!, request.Mode,
             room.RulesetId, room.Policy, now.AddSeconds(90));
-        var offer = new Offer(peer, other, room, notice);
-        offers.Add(peer, offer);
-        offers.Add(other, offer);
         peer.InviteAfter = now.AddSeconds(3);
-        peer.Send(ChallengeNotice, notice, key);
-        other.Send(ChallengeNotice, notice);
+        Register(new Offer(peer, other, room, notice), key);
     }
 
     private void Answer(Peer peer, ChallengeAnswerDto response, string key, DateTimeOffset now)
@@ -95,24 +97,61 @@ internal sealed partial class MatchRegistry
         if (!offers.TryGetValue(peer, out var offer) || response.Id != offer.Notice.Id)
             throw new MatchException("challenge_not_found");
         if (now >= offer.Notice.Expires) { End(offer, "expired", peer, key); return; }
-        if (!response.Accept) { End(offer, peer == offer.Sender ? "cancelled" : "declined", peer, key); return; }
-        if (peer != offer.Receiver) throw new MatchException("challenge_not_recipient");
+        bool creator = peer == offer.Sender;
+        if (!response.Accept)
+        {
+            bool withdrawn = creator ? offer.Room != null : offer.Guest != null;
+            End(offer, withdrawn ? "cancelled" : "declined", peer, key);
+            return;
+        }
+        if (creator && !offer.Notice.Assigned) throw new MatchException("challenge_not_recipient");
+        if (creator ? offer.Room != null : offer.Guest != null) throw new MatchException("already_ready");
         if (!Accepting) throw new MatchException("admissions_paused");
         if (rooms.Count >= 256) throw new MatchException("server_full");
-        var guest = peer.Identity!;
+        if (creator)
+        {
+            var card = peer.Identity!;
+            var setup = new CreateMatchRequestDto(offer.Notice.Mode, card.Id, card.Name, response.HeroId ?? "",
+                response.Cards ?? [], offer.Notice.RulesetId, offer.Notice.Rules, response.Sideboards);
+            offer.Room = new MatchRoom(setup, catalog, Platform, options.ReconnectSeconds, log, projection);
+        }
+        else
+        {
+            if (offer.Room == null && !offer.Notice.Rules.NeedsDraft())
+            {
+                // B can confirm before A. Check B against the same room admission rules without revealing a deck.
+                var card = peer.Identity!;
+                var pending = new CreateMatchRequestDto(offer.Notice.Mode, card.Id, card.Name, response.HeroId ?? "",
+                    response.Cards ?? [], offer.Notice.RulesetId, offer.Notice.Rules, response.Sideboards);
+                _ = new MatchRoom(pending, catalog, Platform, options.ReconnectSeconds, null, null);
+            }
+            offer.Guest = response;
+        }
+        if (offer.Room == null || offer.Guest == null)
+        {
+            Notify(offer, peer, key);
+            return;
+        }
+        var guest = offer.Receiver.Identity!;
         var room = offer.Room;
-        var join = new JoinMatchRequestDto(room.Id.ToString(), guest.Id, guest.Name, response.HeroId ?? "",
-            response.Cards ?? [], response.Sideboards, offer.Notice.Mode);
-        room.StartChallenge(offer.Sender, peer, join, key);
+        var selected = offer.Guest;
+        var join = new JoinMatchRequestDto(room.Id.ToString(), guest.Id, guest.Name, selected.HeroId ?? "",
+            selected.Cards ?? [], selected.Sideboards, offer.Notice.Mode);
+        try { room.StartChallenge(offer.Sender, offer.Receiver, join, key, creator); }
+        catch
+        {
+            if (creator) offer.Room = null;
+            else offer.Guest = null;
+            throw;
+        }
         rooms[room.Id] = room;
-        offers.Remove(offer.Sender);
-        offers.Remove(offer.Receiver);
+        Finish(offer, "started", room.Id);
     }
 
     private void End(Offer offer, string reason, Peer? actor = null, string? request = null)
     {
-        if (!offers.Remove(offer.Sender)) return;
-        offers.Remove(offer.Receiver);
+        if (!offers.ContainsKey(offer.Sender)) return;
+        Finish(offer, reason, null);
         foreach (var p in new[] { offer.Sender, offer.Receiver })
             p.Send(ChallengeEnded, new ChallengeEndDto(offer.Notice.Id, reason), p == actor ? request : null);
     }

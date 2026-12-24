@@ -11,6 +11,8 @@ namespace SoloStone.MatchLab;
 internal sealed partial class SeatForm : Form
 {
     private readonly IPEndPoint endpoint;
+    private readonly GatewayLogin? gateway;
+    private string EndpointLabel => gateway?.Host ?? endpoint.ToString();
     private readonly bool joining;
     private readonly bool offline;
     private readonly string playerId;
@@ -101,17 +103,18 @@ internal sealed partial class SeatForm : Form
     private static TabPage Page(string title) => new(title) { BackColor = Paper };
     private ModeChoice? Mode => mode.SelectedItem as ModeChoice;
 
-    internal SeatForm(IPEndPoint endpoint, bool joining, bool pair, bool offline = false, FriendIdentity? device = null)
+    internal SeatForm(IPEndPoint endpoint, bool joining, bool pair, bool offline = false, FriendIdentity? device = null, GatewayLogin? gateway = null)
     {
         this.endpoint = endpoint;
+        this.gateway = gateway;
         this.joining = joining;
         this.offline = offline;
-        if (offline && (!IPAddress.IsLoopback(endpoint.Address) || joining || pair))
+        if (offline && (!IPAddress.IsLoopback(endpoint.Address) || joining || pair || gateway != null))
             throw new ArgumentException("离线练习只能使用本机对战区。");
         seatName = joining ? "B" : "A";
         playerId = LocalPlayerId(seatName);
         custom = new LocalDeckLibrary(seatName);
-        Text = $"炉石传说离线畅玩版  ·  {seatName}   {(joining ? "加入房间" : "创建房间")}   /   {endpoint}";
+        Text = $"炉石传说离线畅玩版  ·  {seatName}   {(joining ? "加入房间" : "创建房间")}   /   {EndpointLabel}";
         Font = new Font("Microsoft YaHei UI", 10);
         ForeColor = Ink;
         BackColor = Paper;
@@ -239,7 +242,7 @@ internal sealed partial class SeatForm : Form
         editor.DraftChanged += (_, _) => { if (!joining) RefreshButtons(); };
         enter.Click += async (_, _) => await EnterRoom();
         leave.Click += (_, _) => ReturnToLobby();
-        retry.Click += (_, _) => Start();
+        retry.Click += (_, _) => { if (gateway?.Rejected != true || gateway.Prompt(this)) Start(); };
         move.Click += async (_, _) =>
         {
             if (client?.Draft is { Phase: "building" } && choice.SelectedItem is DeckItem selectedDeck)

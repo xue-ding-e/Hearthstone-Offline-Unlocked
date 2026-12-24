@@ -27,6 +27,9 @@ public sealed class GameServer : IDisposable
     public int RoomCount => rooms.Count;
     public int OnlineCount => rooms.OnlineCount;
     public int ChallengeCount => rooms.ChallengeCount;
+    public PairingDesk Pairings() => rooms.Desk();
+    public PairingView Schedule(PairPlayersRequest request) => rooms.Schedule(request);
+    public PairingView CancelPairing(string id) => rooms.CancelPairing(id);
     public bool Accepting => rooms.Accepting;
     public RoomRulesDto Policy => rooms.Platform;
     public int ConnectionCount => clients.Count;

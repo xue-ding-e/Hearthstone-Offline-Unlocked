@@ -26,7 +26,12 @@ internal sealed partial class SeatForm
     private bool wantsPresence;
     private IReadOnlyList<PlayerCardDto> players = [];
     private ChallengeNoticeDto? invitation;
-    private bool Receiving => self != null && invitation?.To.Id == self.Id;
+    private bool Receiving => self != null && invitation != null &&
+        (invitation.Assigned ? !invitation.SelfReady : invitation.To.Id == self.Id);
+    private PlayerCardDto? Rival => invitation == null ? null : invitation.From.Id == self?.Id ? invitation.To : invitation.From;
+    private string InvitationLabel => invitation?.Assigned == true ?
+        (invitation.SelfReady ? "已准备 · 等待对方" : invitation.OtherReady ? "平台约战 · 对方已准备" : "平台约战 · 请确认")
+        : Receiving ? "收到约战" : "等待接受";
     private sealed record Person(PlayerCardDto Card, bool Favorite, bool Online)
     {
         public override string ToString() => (Favorite ? "★   " : "") + Card.Name + "   ·   " +
@@ -150,10 +155,11 @@ internal sealed partial class SeatForm
         enter.Visible = invitation == null;
         if (invitation != null)
         {
-            var other = Receiving ? invitation.From : invitation.To;
-            challengeStatus.Text = (Receiving ? "收到约战  " : "等待接受  ") + other.Name + "  ·  " + other.Id +
+            var other = Rival!;
+            challengeStatus.Text = InvitationLabel + "  " + other.Name + "  ·  " + other.Id +
                 "  ·  " + Mode?.Name + "  ·  " + invitation.Expires.LocalDateTime.ToString("HH:mm:ss") + " 前有效";
             acceptChallenge.Visible = Receiving && saved == null;
+            acceptChallenge.Text = invitation.Assigned ? "确认准备" : "接受并开局";
             acceptChallenge.Enabled = Receiving && idle && ready && !composing;
             declineChallenge.Text = Receiving ? "拒绝" : "撤回约战";
             declineChallenge.Enabled = idle;
@@ -229,11 +235,12 @@ internal sealed partial class SeatForm
                 if (self == null || choice == null || notice.From == null || notice.To == null ||
                     (self.Id != notice.To.Id && self.Id != notice.From.Id) || !Guid.TryParseExact(notice.Id, "N", out _) ||
                     notice.Rules == null) throw new InvalidDataException("invalid_invitation");
+                bool newInvite = invitation?.Id != notice.Id;
                 invitation = notice;
                 this.notice.Text = "";
                 if (pending == msg.RequestId) pending = null;
                 tabs.SelectedTab = lobby;
-                if (Receiving)
+                if (newInvite && Receiving)
                 {
                     binding = true;
                     mode.SelectedItem = choice;
@@ -249,7 +256,7 @@ internal sealed partial class SeatForm
                 invitation = null;
                 pending = null;
                 Note(end.Reason switch { "expired" => "约战已过期。", "declined" => "约战已拒绝。",
-                    "cancelled" => "约战已撤回。", "policy_changed" => "房规已变更，请重新邀请。", _ => "对方已下线。" });
+                    "cancelled" => "约战已撤回。", "operator_cancelled" => "运营方已取消约战。", "policy_changed" => "房规已变更，请重新邀请。", _ => "对方已下线。" });
                 await FetchDecks();
                 await RequestPeople();
                 break;
