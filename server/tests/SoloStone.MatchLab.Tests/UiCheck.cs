@@ -59,7 +59,9 @@ internal static class UiCheck
         if (realWindow) SeatForm.RequirePrivateGame();
         var root = Directory.CreateTempSubdirectory("solo-ui-");
         DisplaySettings.Root = root.FullName;
-        using var stop = new CancellationTokenSource(TimeSpan.FromSeconds(realWindow ? 630 : 420));
+        // There is no common duration for three independent UI games. Only a completed
+        // transition earns more time. Per-step deadlines and the action bound still apply.
+        using var stop = new CancellationTokenSource(realWindow ? TimeSpan.FromSeconds(630) : TimeSpan.FromMinutes(3));
         using var host = new GameServer(new(IPAddress.Loopback, 0, Path.Combine(root.FullName, "runtime")));
         var ep = host.Start();
         var server = Task.Run(() => host.RunAsync(stop.Token));
@@ -84,7 +86,7 @@ internal static class UiCheck
                 try
                 {
                     if (realWindow) await SeatForm.CheckPrivateGame(a, b, root.FullName, stop.Token);
-                    else await SeatForm.Drive(a, b, root.FullName, capture, stop.Token);
+                    else await SeatForm.Drive(a, b, root.FullName, capture, stop);
                 }
                 catch (Exception error) { failure = error; }
                 finally { b.Close(); a.Close(); }
@@ -112,8 +114,9 @@ internal static class UiCheck
 internal sealed partial class SeatForm
 {
     protected override bool ShowWithoutActivation => true;
-    internal static async Task Drive(SeatForm a, SeatForm b, string root, string? capture, CancellationToken token)
+    internal static async Task Drive(SeatForm a, SeatForm b, string root, string? capture, CancellationTokenSource watchdog)
     {
+        var token = watchdog.Token;
         var pair = new[] { a, b };
         void Capture(Control control, string name)
         {
@@ -127,7 +130,11 @@ internal sealed partial class SeatForm
             for (int i = 0; i < 650; i++)
             {
                 await Task.Delay(12, token);
-                if (done()) return;
+                if (done())
+                {
+                    watchdog.CancelAfter(TimeSpan.FromMinutes(3));
+                    return;
+                }
             }
             throw new TimeoutException(phase + " " + string.Join(" / ", pair.Select(p =>
                 p.status.Text + " " + p.notice.Text + " " + p.client?.State?.Phase + " " + p.client?.State?.Version)));
@@ -300,8 +307,10 @@ internal sealed partial class SeatForm
                 else seat.board.AutoPlay();
                 await Until(() => pair.All(p => p.client?.State?.Version > state.Version && p.pending == null), "play");
                 if (a.client.State!.PublicHash != b.client!.State!.PublicHash) throw new InvalidDataException("diverged");
+                if (steps % 40 == 0)
+                    Console.WriteLine($"UI progress variant={variant} actions={steps} turn={state.Turn} phase={state.Phase}");
             }
-            if (!a.ended || !b.ended) throw new InvalidOperationException("unfinished");
+            if (!a.ended || !b.ended) throw new InvalidOperationException($"unfinished {variant}, turn {a.client!.State!.Turn}");
             var id = Guid.Parse(a.saved!.MatchId);
             var replay = MatchJournal.Verify(journal.PathFor(id), new RulesetCatalog());
             if (!draft || heroDraft)
